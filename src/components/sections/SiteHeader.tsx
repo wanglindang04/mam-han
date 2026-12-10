@@ -25,6 +25,7 @@ export function SiteHeader() {
           <a href="/#journey">Hành trình học</a>
           <a href="/#method">Cách học</a>
           <a href="/#practice">Góc luyện tập</a>
+          <Link to="/learn">Vào lớp</Link>
         </div>
         <div className="nav-actions">
           <button className="nav-login" onClick={() => start()}>
@@ -46,6 +47,7 @@ export function SiteHeader() {
       </nav>
       {menu && (
         <div id="mobile-nav" className="mobile-nav">
+          <Link to="/learn" onClick={() => setMenu(false)}>Vào lớp</Link>
           <a href="/#journey" onClick={() => setMenu(false)}>
             Hành trình học
           </a>

@@ -5,6 +5,7 @@ import { App } from "./App";
 import "@fontsource-variable/nunito";
 import "./styles/globals.css";
 import "./styles/adventure.css";
+import "./styles/academy.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

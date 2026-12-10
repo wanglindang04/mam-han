@@ -1,0 +1,10 @@
+{
+  "mode": "built-in image_gen, generation with original project reference",
+  "reference": "public/art/painted/learn-journey.webp",
+  "prompt": "Use case: illustration-story. Asset type: large interactive adventure world map background for Mầm Hán, a Mandarin learning web app. The supplied illustration is project-owned, as a reference for warm gouache texture, vegetation and architecture only. Paint an original, lush, highly legible oblique bird's-eye map of a broad fictional Vietnamese-inspired mountain valley and early Mandarin school hamlet. Think continuous landscape, a jade turquoise river winding from the upper left over rocky falls and across the lower half, mossy limestone mountains at the upper edge, terraced rice fields, bamboo groves, cream-colored stone paths, clusters of orange tiled pavilions with distinctive architecture, thin drifting mist. The bottom-left-middle at x32% y65% is a small broad round pale stone plaza near a timber gate by the river shore; the top-right-middle at x64% y41% is a second broad rounded courtyard outside a roofed reading pavilion among pink flowering trees. These two easily distinguishable landmarks are joined by a visible meandering pale trail and a tiny stone bridge; leave room over both plazas for separately rendered app controls. Clear readable full-bleed game environment map art with detail mainly around the route, gentle atmospheric depth, brush-painted textures, deep ink teal shadows and lively jade, greenery, cream, sunlit gold. The landscape should feel like a whole place, not a cluster of floating islands or a close street-level scene. Landscape aspect ratio 3:2, keep both landmarks within the center area for responsive cropping. No rendered UI, no illustration border, no words, no numbers, no markers or pins, no watermark, no third-party characters.",
+  "source": "assets/painted-source/world-valley-source.png",
+  "outputs": [
+    "public/art/painted/world-valley.webp",
+    "public/art/painted/world-valley-960.webp"
+  ]
+}

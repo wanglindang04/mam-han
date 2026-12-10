@@ -1,4 +1,6 @@
 export { Button, type ButtonProps } from "./ui/Button";
+export { FormInput, type FormInputProps } from "./ui/FormInput";
+export { FormSelect } from "./ui/FormSelect";
 export { Badge } from "./ui/Badge";
 export { Icon, type IconName } from "./ui/Icon";
 export { ProgressBar } from "./ui/ProgressBar";

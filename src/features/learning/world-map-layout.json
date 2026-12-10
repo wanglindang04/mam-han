@@ -1,0 +1,13 @@
+{
+  "landscape": {
+    "src": "/art/painted/world-valley-print.webp",
+    "compactSrc": "/art/painted/world-valley-print-960.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "overview": { "x": 0.5, "y": 0.54 },
+  "pins": [
+    { "lessonId": "tu-gioi-thieu", "x": 0.275, "y": 0.695 },
+    { "lessonId": "chao-hoi", "x": 0.755, "y": 0.39 }
+  ]
+}

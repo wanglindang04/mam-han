@@ -41,7 +41,7 @@ Tạo trước implementation. Stack: Next.js App Router + TypeScript strict, Ta
 
 ```text
 src/app/                  layout, landing page, /showcase, global styles
-src/components/ui/        Button, Badge, Icon, SectionHeading, ProgressBar
+src/components/ui/        Button, FormInput, FormSelect, Badge, Icon, SectionHeading, ProgressBar
 src/components/art/       Landscape, Sprout (SVG nguyên bản)
 src/components/motion/    Reveal (Motion + reduced motion)
 src/components/learning/  LevelPicker, JourneyCard, VocabularyCard, ReviewSession
@@ -60,6 +60,8 @@ evidence/                 chỉ phục vụ nghiên cứu / kiểm thử, không
 | Component | Props/trách nhiệm | State và a11y |
 |---|---|---|
 | Button | Native button props, variant primary/secondary/ghost, size, loading | disabled thật, aria-busy, focus-visible; link dùng anchor riêng |
+| FormInput | Props native của input, thêm `label`, `hint`, `error` | Tự nối nhãn và mô tả với input. Lỗi có `aria-invalid`. Focus nằm sát mép trong của ô và có hỗ trợ forced colors |
+| FormSelect | Select native có nhãn liên kết tự động | Dùng chung kiểu focus của `FormInput`. Truyền `option` và giá trị qua props native |
 | Badge | children, tone jade/peach/neutral | Không gán role tương tác |
 | Icon | name, size, title tùy chọn | SVG nguyên bản; decorative aria-hidden mặc định |
 | SectionHeading | eyebrow, title, description, align | H2 semantic |

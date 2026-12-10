@@ -2,6 +2,10 @@
 .site-v2 {
   overflow: clip;
 }
+.hero-trial-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .site-v2 .site-header {
   padding-top: 16px;
 }

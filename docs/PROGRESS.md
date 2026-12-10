@@ -1,0 +1,80 @@
+# Tiến độ triển khai
+
+Đánh dấu từng tác vụ sau khi kiểm chứng. Phạm vi nghiệm thu và thứ tự triển khai theo [spec](../HanziWorld_Product_Spec.md).
+
+## M0 — Foundation
+
+- [x] ARCH-01/02, API-01, NFR-04 — NestJS, cấu hình, OpenAPI, Problem Details, trace, health và cấu hình CI.
+- [x] DATA-01, SEC-01 — Neon PostgreSQL, pool, migration có khóa và seed có phiên bản.
+- [x] ONB-01, RBAC-01 — Đăng ký, đăng nhập, đăng xuất, session, kiểm quyền và ownership cho luồng học.
+- [x] UI-01/02, DS-01–04, NFR-02 — App shell, giao diện xác thực, keyboard và kiểm tra 360px cho luồng đầu.
+- [x] DS-04, NFR-02 — `FormInput` dùng chung cho đăng nhập, đăng ký và Pinyin. Playwright Edge đạt 9 kiểm tra focus, nhãn, lỗi và kích thước; chạy lại 13 kiểm tra luồng học và 37 kiểm tra landing/showcase đều đạt.
+- [x] DS-01, NFR-04 — Tranh riêng cho đăng nhập, đăng ký, mục tiêu học và Hành trình. Playwright Edge đạt 14 kiểm tra tải đúng ảnh, bố cục 360px và bỏ tải ba tranh cạnh form khi ở mobile.
+- [x] LANG-01 — API lưu preference độc lập, queue chọn nghĩa vi/en theo support locale.
+- [x] LANG-01, NFR-03 — Cài đặt giao diện Việt/Anh cho lớp học, múi giờ, nghĩa Việt/Anh, giản/phồn và Pinyin trên thẻ ôn. Đổi UI giữ nguyên tiến độ và đề đang học (AC03).
+- [x] ONB-01 — Sau đăng ký, chọn hoặc bỏ qua mục tiêu học, trình độ tự đánh giá và thời lượng. Lưu chính chủ, hiển thị ở hành trình, sửa lại được.
+- [ ] LANG-01, HAN-01/02 — Glyph và nét theo biến thể trong Hanzi Lab, tách chứng cứ viết giản/phồn (AC04).
+- [ ] ONB-01, PRIV-01 — Xác minh email, khôi phục mật khẩu, MFA quản trị và consent theo môi trường.
+- [x] ONB-01 — Học thử 3 câu, lưu từng đáp án, chấm trên server và gộp phiên đã hoàn tất vào tài khoản. Retry hoặc claim đồng thời không nhân bản attempt hay XP (AC01–02).
+- [ ] ONB-01 — Kiểm tra đầu vào và gợi ý điểm bắt đầu.
+
+## Lát cắt đầu tiên — Tự giới thiệu
+
+- [x] SEED-02, CUR-01/03, LES-01/02 — Hai bài demo, danh sách node, mở khóa và tiếp tục attempt đã ghim version (AC09, AC13).
+- [x] E05, E08, EX-02/03 — MCQ và nhập Pinyin, tách đáp án, chấm server, hỗ trợ IME (AC15–16, AC18).
+- [x] SEC-02, GAME-01, SRS-01, UI-03 — Chốt kết quả một lần, lưu tiến độ, nhận XP và xem thẻ đến hạn (AC10–11, AC14, AC45).
+
+## M1 — Content
+
+- [ ] LANG-02/03, CUR-01–03, DATA-01, SEED-01 — Dữ liệu chuẩn hóa, source/license, curriculum và seed đủ số lượng.
+- [ ] CMS-01/02/04, UI-05, EVT-01 — CMS, media, review/publish/retire, validate locale/graph/schema, version pin (AC06–08, AC48).
+- [ ] CMS-03 — Dry-run, import draft theo lô và retry theo dòng (AC46).
+
+## M2 — Learning
+
+- [ ] LES-01/02, EX-01–03 — Hoàn thiện player, hint, mandatory/optional, first score và 8–12 renderers đầu (AC10–18, AC50).
+- [x] CUR-03, MAP-01, UI-02 — Bản đồ Làng Khởi Nguyên phủ toàn màn hình với thanh điều hướng nổi. Kéo và zoom, mở trạm, mở bảng tiến độ, đọc trạng thái khóa từ API và bắt đầu bài thật.
+- [x] DS-01, DS-02, MAP-01 — Vẽ lại bản đồ theo nét in khắc gỗ với màu trầm, tiết chế bóng và màu các nút. Kiểm tra ảnh thực tế trên desktop và ở 360px.
+- [ ] CUR-03, MAP-01, UI-02/03, SEED-01 — Mở rộng hành trình đủ ba chapter và nghiệm thu toàn bộ nội dung MVP (AC09–11, AC51).
+- [ ] E01–13, E15, E17, E19–24, E27, E29, E31, E37, E46, E48 — Hoàn thiện các dạng MVP qua M2–M4, theo dependency kỹ năng.
+
+## M3 — Hanzi + Review
+
+- [ ] HAN-01–04 — Hanzi detail, stroke, trace/independent, fallback, confusables (AC04–05, AC19–22).
+- [ ] PIN-01, LIST-01, VOC-01, GRM-01, TRANS-01 — Pinyin, audio, từ điển/sổ tay, grammar, word bank (AC17, AC23).
+- [ ] SRS-01/02, MAS-01, ERR-01 — Session, lịch ôn, race/retry, leech, mastery và sổ lỗi (AC26–30).
+
+## M4 — Engagement + Exam
+
+- [ ] PLAN-01, QUEST-01, GAME-01–04 — Kế hoạch ngày, quest, ledger, streak, badge, coin/cosmetic tối giản (AC40–43).
+- [ ] EXAM-01–05, UI-04, SEED-01 — Checkpoint, boss, practice exam, blueprint, timer, autosave, release (AC31–37, AC39).
+- [ ] NOT-01, ARCH-03, EVT-01 — Inbox, preference, worker/outbox, dedup/retry (AC47, AC52).
+
+## M5 — Beta hardening
+
+- [ ] SEC-01–03, PRIV-01, RBAC-01 — Privacy/export/delete, audit, phân quyền và restore drill (AC45, AC55, AC60).
+- [ ] NFR-02–04, DS-01–04, ANA-01 — QA mobile/keyboard/zoom, locale, rà soát học liệu, logs/metrics, báo cáo tải thực (AC49–51, AC56).
+
+## M6–M8 — Sau gate beta
+
+- [ ] M6 — STORY-01, READ-01, TOUR-01, GAME-05, mock HSK đã đối chiếu nguồn; E14, E16, E18, E25–26, E28, E30, E32–34, E38–40, E43–45, E47, E49 (AC38–39, AC44).
+- [ ] M7 — SPEAK-01/E35, NFR-01, FSRS evaluation, FUN-01–15 ưu tiên theo spec, AI-01/02 tùy cấu hình (AC24–25, AC53–54).
+- [ ] M8 — HAN-05, PVP-01, SOC-01, CLASS-01, BIZ-01, E36, E41–42, E50; speech/tutor nâng cao (AC57–59).
+
+## Kết quả kiểm chứng
+
+**10/12/2026.** Base và lát cắt đầu tiên đã chạy trên Neon PostgreSQL. Gate M0 còn các mục mở nêu trên. Các hệ thống M1–M8 theo thứ tự trong [kế hoạch](IMPLEMENTATION_PLAN.md).
+
+| Kiểm tra | Kết quả |
+|---|---|
+| `npm run build`, `npm run build --prefix backend` | Cả hai thành công |
+| Migration và seed | Áp dụng 001–004 trên Neon. Chạy lại migration báo đã cập nhật, seed chạy lại thành công |
+| `npm test --prefix backend` | 4 unit tests đạt |
+| `npm run test:integration --prefix backend` | 5 nhóm kiểm thử đạt trên Neon, gồm auth, mục tiêu, ownership, race, XP, preference và gộp bài thử |
+| Playwright Edge, `scripts/qa-learning.js` | 23 kiểm tra đạt, gồm onboarding, cài đặt 360px, keyboard, IME, reload, locale, XP và thẻ phồn thể |
+| Playwright Edge, `scripts/qa-trial.js` | 8 kiểm tra đạt, gồm học thử ở 360px, keyboard, tải lại, lời giải và nhận XP sau đăng ký |
+| Playwright Edge, `scripts/qa-world.js` | 13 kiểm tra đạt, gồm phủ viewport, kéo/zoom, mở bảng, trả focus sau Escape, trạng thái khóa nhất quán, 360px và mở bài thật |
+| Playwright Edge, regression landing/showcase | 37 kiểm tra UI và 8 kiểm tra SPA đạt |
+| GitHub Actions | Workflow đã thêm. Các lệnh tương ứng chạy cục bộ, chưa có lượt chạy trên GitHub |
+
+Chưa có báo cáo đo tải hoặc audit accessibility đầy đủ. M0 còn kiểm tra đầu vào, gợi ý điểm bắt đầu và vòng đời tài khoản.

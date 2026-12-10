@@ -1,0 +1,291 @@
+const assert = require("node:assert/strict");
+const { randomUUID } = require("node:crypto");
+const { test } = require("node:test");
+
+process.env.NODE_ENV = "test";
+const { createApp } = require("../dist/app.js");
+const { createPool } = require("../dist/database/pool.js");
+
+test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, async (t) => {
+  const origin = process.env.WEB_ORIGIN ?? "http://127.0.0.1:3000";
+  const app = await createApp();
+  const db = createPool(process.env.DATABASE_URL, 2);
+  const suffix = randomUUID();
+  const credentials = {
+    email: `demo-${suffix}@example.com`,
+    password: "temporary passphrase 123",
+  };
+  const otherEmail = `other-${suffix}@example.com`;
+  const trialEmail = `trial-${suffix}@example.com`;
+  const guestIds = [];
+  t.after(async () => {
+    try {
+      await db.query("DELETE FROM mam_han.guest_attempts WHERE id = ANY($1::uuid[])", [guestIds]);
+      await db.query("DELETE FROM mam_han.users WHERE email = ANY($1::text[])", [[credentials.email, otherEmail, trialEmail]]);
+    } finally {
+      await Promise.all([app.close(), db.end()]);
+    }
+  });
+  await app.listen(0, "127.0.0.1");
+  const base = await app.getUrl();
+
+  async function request(path, { method = "GET", payload, cookie, requestOrigin = origin } = {}) {
+    const headers = { Origin: requestOrigin };
+    if (payload !== undefined) headers["Content-Type"] = "application/json";
+    if (cookie) headers.Cookie = cookie;
+    const response = await fetch(`${base}${path}`, { method, headers, body: JSON.stringify(payload) });
+    return {
+      status: response.status,
+      headers: response.headers,
+      body: response.status === 204 ? null : await response.json(),
+      cookie: response.headers.get("Set-Cookie")?.split(";")[0],
+    };
+  }
+  const api = (path, options) => request(`/api/v1${path}`, options);
+  const withSession = (cookie) => (path, options = {}) => api(path, { ...options, cookie });
+  const post = (payload) => ({ method: "POST", payload });
+
+  let session;
+  let other;
+  let otherCookie;
+  let me;
+  await t.test("health, OpenAPI, cookie auth, CSRF and permission denial", async () => {
+    assert.equal((await request("/health/live")).status, 200);
+    assert.equal((await request("/health/ready")).status, 200);
+    assert.ok((await request("/docs/openapi.json")).body.paths["/api/v1/auth/register"]);
+    const denied = await api("/learning/home");
+    assert.equal(denied.status, 401);
+    assert.equal(denied.body.traceId, denied.headers.get("X-Request-Id"));
+    const csrf = await api("/auth/register", { ...post(credentials), requestOrigin: "https://elsewhere.example" });
+    assert.equal(csrf.status, 403);
+    assert.equal(csrf.body.code, "ORIGIN_DENIED");
+    const invalid = await api("/auth/register", post({ ...credentials, password: "short", displayName: "Test Learner" }));
+    assert.equal(invalid.status, 400);
+    assert.ok(invalid.body.fieldErrors.password);
+
+    const registration = await api("/auth/register", post({ ...credentials, displayName: "Test Learner" }));
+    assert.equal(registration.status, 201, JSON.stringify(registration.body));
+    assert.match(registration.headers.get("Set-Cookie"), /HttpOnly.*SameSite=Lax/i);
+    session = withSession(registration.cookie);
+    me = (await session("/me")).body;
+    assert.deepEqual(me.permissions, ["Learning.Use"]);
+    assert.equal(me.learningProfile, null);
+    assert.equal(me.preferences.uiLocale, "vi-VN");
+    const duplicate = await api("/auth/register", post({ ...credentials, displayName: "Other Name" }));
+    assert.equal(duplicate.status, 409);
+
+    const second = await api("/auth/register", post({ ...credentials, email: otherEmail, displayName: "Other Learner" }));
+    assert.equal(second.status, 201);
+    otherCookie = second.cookie;
+    other = withSession(second.cookie);
+    const otherUser = (await other("/me")).body;
+    await db.query("DELETE FROM mam_han.user_roles WHERE user_id = $1", [otherUser.id]);
+    assert.equal((await other("/learning/home")).status, 403);
+    await db.query("INSERT INTO mam_han.user_roles VALUES ($1, 'Learner')", [otherUser.id]);
+    assert.equal((await api("/auth/login", post({ ...credentials, password: "wrong" }))).status, 401);
+    const login = await api("/auth/login", post({ ...credentials, email: credentials.email.toUpperCase() }));
+    assert.equal(login.status, 200);
+    const loggedIn = withSession(login.cookie);
+    assert.equal((await loggedIn("/me")).body.id, me.id);
+    assert.equal((await loggedIn("/auth/logout", post())).status, 204);
+    assert.equal((await loggedIn("/me")).status, 401);
+  });
+
+  await t.test("ONB-01 — learning goals are validated, scoped and safe to retry", async () => {
+    const payload = { goal: "conversation", level: "beginner", dailyMinutes: 15 };
+    const put = (profile) => ({ method: "PUT", payload: profile });
+    assert.equal((await api("/me/learning-profile", put(payload))).status, 401);
+    assert.equal((await session("/me/learning-profile", put({ ...payload, dailyMinutes: 13 }))).status, 400);
+    assert.equal((await session("/me/learning-profile", put({ ...payload, goal: "custom" }))).status, 400);
+    const updates = await Promise.all([1, 2].map(() => session("/me/learning-profile", put(payload))));
+    for (const update of updates) {
+      assert.equal(update.status, 200);
+      assert.deepEqual(update.body, payload);
+    }
+    assert.deepEqual((await session("/me")).body.learningProfile, payload);
+    assert.equal((await other("/me")).body.learningProfile, null);
+  });
+
+  let attemptId;
+  let exercisePath;
+  const validAnswers = ["q9", "a7", "c5", "shi4", "xue2 xi2"];
+  await t.test("AC09, AC13, AC15, AC45 — locking, resume, private fields and ownership", async () => {
+    assert.equal((await session("/lessons/chao-hoi/attempts", post())).status, 403);
+    const starts = await Promise.all([1, 2].map(() => session("/lessons/tu-gioi-thieu/attempts", post())));
+    assert.equal(starts[0].status, 200);
+    assert.deepEqual(starts[0].body, starts[1].body);
+    attemptId = starts[0].body.attemptId;
+    const path = `/attempts/${attemptId}`;
+    assert.equal((await other(path)).status, 404);
+    assert.equal((await other(`${path}/submit`, post())).status, 404);
+    assert.equal((await session(`${path}/submit`, post())).body.code, "LESSON_INCOMPLETE");
+    const initial = await session(path);
+    assert.equal(initial.body.lessonVersion, 1);
+    assert.equal(initial.body.exercises.length, 5);
+    assert.doesNotMatch(JSON.stringify(initial.body), /expected|privateRubric|correctOption|thanh bốn/);
+    const [first] = initial.body.exercises;
+    exercisePath = `${path}/answers/${first.id}`;
+    const answer = (value) => ({ method: "PUT", payload: { value } });
+    assert.equal((await other(exercisePath, answer("q9"))).status, 404);
+    assert.equal((await session(exercisePath, answer("fake-option"))).status, 422);
+    const saves = await Promise.all([1, 2].map(() => session(exercisePath, answer("q9"))));
+    assert.equal(saves[0].status, 200);
+    assert.deepEqual(saves[0].body, saves[1].body);
+    assert.equal((await session(exercisePath, answer("k3"))).status, 409);
+    const resumed = (await session(path)).body.exercises;
+    assert.deepEqual(resumed[0].options, first.options);
+    assert.equal(resumed[0].answer.value, "q9");
+    await Promise.all(resumed.slice(1).map(async (exercise, index) => {
+      const saved = await session(`${path}/answers/${exercise.id}`, answer(validAnswers[index + 1]));
+      assert.equal(saved.status, 200, JSON.stringify(saved.body));
+      assert.equal(saved.body.correct, true);
+    }));
+  });
+
+  await t.test("AC10–11, AC14 — concurrent submit, replay, unlock and scoped due queue", async () => {
+    const path = `/attempts/${attemptId}`;
+    const replies = await Promise.all([1, 2].map(() => session(`${path}/submit`, post())));
+    assert.equal(replies[0].status, 200, JSON.stringify(replies[0].body));
+    assert.deepEqual(replies[0].body, replies[1].body);
+    assert.equal(replies[0].body.score, 100);
+    assert.equal(replies[0].body.passed, true);
+    assert.equal(replies[0].body.xpAwarded, 40);
+    assert.equal((await other(`${path}/result`)).status, 404);
+    assert.equal((await session(exercisePath, { method: "PUT", payload: { value: "k3" } })).status, 409);
+    const home = (await session("/learning/home")).body;
+    assert.equal(home.xp, 40);
+    assert.equal(home.lessons[1].state, "available");
+    assert.equal((await session("/lessons/chao-hoi/attempts", post())).status, 200);
+    const queue = (await session("/review/queue?page=1&pageSize=2")).body;
+    assert.equal(queue.items.length, 2);
+    assert.equal(queue.hasMore, true);
+    assert.equal((await other("/review/queue")).body.items.length, 0);
+    assert.equal((await session("/review/queue?pageSize=101")).status, 400);
+    const updated = await session("/me/preferences", { method: "PATCH", payload: { supportLocale: "en" } });
+    assert.equal(updated.body.supportLocale, "en");
+    assert.equal(updated.body.uiLocale, "vi-VN");
+    assert.equal((await session("/review/queue")).body.items.find((card) => card.glyph === "你").meaning, "you");
+    const settings = (payload) => session("/me/preferences", { method: "PATCH", payload });
+    assert.equal((await settings({ uiLocale: null })).status, 400);
+    assert.equal((await settings({ timezone: "+07:00" })).body.code, "INVALID_TIMEZONE");
+    const reviewPreferences = await settings({ uiLocale: "en-US", scriptPreference: "traditional", pinyinMode: "onTap" });
+    assert.equal(reviewPreferences.body.supportLocale, "en");
+    const cards = (await session("/review/queue")).body.items;
+    const traditionalCard = cards.find((card) => card.glyph === "學習");
+    assert.equal(traditionalCard.glyphScript, "zh-Hant");
+    assert.equal(traditionalCard.meaning, "to study; to learn");
+    assert.equal(cards.find((card) => card.glyph === "你").glyphScript, "zh-Hans");
+    assert.equal((await settings({ scriptPreference: "both" })).status, 200);
+    const paired = (await session("/review/queue")).body.items.find((card) => card.glyph === "学习");
+    assert.equal(paired.id, traditionalCard.id);
+    assert.equal(paired.alternateGlyph, "學習");
+    const localizedMe = (await session("/me")).body;
+    assert.equal(localizedMe.preferences.uiLocale, "en-US");
+    assert.equal(localizedMe.preferences.pinyinMode, "onTap");
+    assert.equal((await other("/me")).body.preferences.uiLocale, "vi-VN");
+    assert.deepEqual((await session("/learning/home")).body, { ...home, lessons: home.lessons.map((lesson, index) => (
+      index === 1 ? { ...lesson, state: "inProgress" } : lesson
+    )) });
+
+    async function replay(answers) {
+      const start = await session("/lessons/tu-gioi-thieu/attempts", post());
+      const replayPath = `/attempts/${start.body.attemptId}`;
+      const snapshot = (await session(replayPath)).body;
+      for (const [index, option] of answers.entries()) {
+        const saved = await session(`${replayPath}/answers/${snapshot.exercises[index].id}`, {
+          method: "PUT", payload: { value: option },
+        });
+        assert.equal(saved.status, 200);
+      }
+      return (await session(`${replayPath}/submit`, post())).body;
+    }
+    const failed = await replay(["k3", "p4", "g1", "shi1", "xue1 xi1"]);
+    assert.equal(failed.score, 0);
+    assert.equal(failed.passed, false);
+    assert.equal(failed.xpAwarded, 0);
+    assert.equal((await replay(validAnswers)).xpAwarded, 0);
+    const final = (await session("/learning/home")).body;
+    assert.equal(final.xp, 40);
+    assert.equal(final.dueCount, 5);
+    assert.equal(final.lessons[0].bestScore, 100);
+    assert.equal(final.lessons[1].state, "inProgress");
+  });
+
+  await t.test("AC01–02 — guest grading, automatic account merge and concurrent claims", async () => {
+    const answer = (value) => ({ method: "PUT", payload: { value } });
+    const values = ["r4", "w5", "ni3"];
+
+    async function startTrial() {
+      const started = await api("/trial", post());
+      assert.equal(started.status, 201, JSON.stringify(started.body));
+      const { attempt } = started.body;
+      guestIds.push(attempt.id);
+      assert.match(started.headers.get("Set-Cookie"), /HttpOnly.*SameSite=Lax/i);
+      assert.equal(attempt.exercises.length, 3);
+      assert.equal(attempt.result, null);
+      assert.doesNotMatch(JSON.stringify(attempt), /expected|privateRubric|thanh ba/);
+      return { attempt, cookie: started.cookie, guest: withSession(started.cookie) };
+    }
+
+    async function complete({ attempt, guest }) {
+      for (const [index, exercise] of attempt.exercises.entries()) {
+        const saved = await guest(`/trial/answers/${exercise.id}`, answer(values[index]));
+        assert.equal(saved.status, 200, JSON.stringify(saved.body));
+        assert.equal(saved.body.correct, true);
+      }
+      const snapshot = (await guest("/trial")).body.attempt;
+      assert.deepEqual(snapshot.result, { correct: 3, total: 3, score: 100, passed: true });
+      assert.equal(snapshot.exercises[0].answer.value, "r4");
+    }
+
+    assert.equal((await api("/trial")).body.attempt, null);
+    assert.equal((await other("/lessons/hoc-thu-chao-ban/attempts", post())).status, 404);
+    const trial = await startTrial();
+    assert.equal((await trial.guest("/me")).status, 401);
+    assert.equal((await trial.guest("/trial/claim", post())).status, 401);
+    assert.equal((await trial.guest("/trial", post())).body.attempt.id, trial.attempt.id);
+    const firstPath = `/trial/answers/${trial.attempt.exercises[0].id}`;
+    assert.equal((await api(firstPath, answer("r4"))).status, 404);
+    assert.equal((await trial.guest(firstPath, answer("unknown"))).status, 422);
+    assert.equal((await withSession(`${otherCookie}; ${trial.cookie}`)("/trial/claim", post())).body.attempt, null);
+    await complete(trial);
+    assert.equal((await trial.guest(firstPath, answer("k8"))).status, 409);
+
+    const registered = await trial.guest("/auth/register", post({
+      email: trialEmail, password: credentials.password, displayName: "Guest Learner",
+    }));
+    assert.equal(registered.status, 201, JSON.stringify(registered.body));
+    const signedIn = withSession(`${registered.cookie}; ${trial.cookie}`);
+    const imported = (await signedIn(`/attempts/${trial.attempt.id}/result`)).body;
+    assert.equal(imported.xpAwarded, 40);
+    assert.equal((await signedIn("/trial/claim", post())).body.attempt.id, trial.attempt.id);
+    assert.equal((await other(`/attempts/${trial.attempt.id}/result`)).status, 404);
+    assert.equal((await withSession(`${otherCookie}; ${trial.cookie}`)("/trial/claim", post())).body.attempt, null);
+
+    const second = await startTrial();
+    await complete(second);
+    const claims = await Promise.all([1, 2].map(() =>
+      withSession(`${otherCookie}; ${second.cookie}`)("/trial/claim", post()),
+    ));
+    assert.equal(claims[0].status, 200, JSON.stringify(claims[0].body));
+    assert.deepEqual(claims[0].body, claims[1].body);
+    assert.equal(claims[0].body.attempt.xpAwarded, 40);
+    assert.equal((await other("/learning/home")).body.xp, 40);
+    const { rows: [{ attempts, rewards }] } = await db.query(`
+      SELECT (SELECT count(*)::int FROM mam_han.attempts WHERE id = $1) AS attempts,
+             (SELECT count(*)::int FROM mam_han.xp_ledger WHERE attempt_id = $1) AS rewards
+    `, [second.attempt.id]);
+    assert.deepEqual({ attempts, rewards }, { attempts: 1, rewards: 1 });
+
+    const replay = await startTrial();
+    await complete(replay);
+    const login = await replay.guest("/auth/login", post({ ...credentials, email: otherEmail }));
+    assert.equal(login.status, 200);
+    assert.equal((await other(`/attempts/${replay.attempt.id}/result`)).body.xpAwarded, 0);
+    assert.equal((await other("/learning/home")).body.xp, 40);
+
+    await db.query("UPDATE mam_han.guest_attempts SET expires_at = now() WHERE id = $1", [second.attempt.id]);
+    assert.equal((await second.guest("/trial")).body.attempt, null);
+    assert.equal((await other(`/attempts/${second.attempt.id}/result`)).body.xpAwarded, 40);
+  });
+});

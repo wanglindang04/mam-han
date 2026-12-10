@@ -1,0 +1,10 @@
+{
+  "mode": "built-in image_gen, edit for print-style visual direction",
+  "reference": "assets/painted-source/world-valley-source.png (original WebP export used as edit target)",
+  "prompt": "EDIT REQUEST, hand-drawn editorial travel map for a Mandarin-learning game. Keep the reference's 3:2 terrain layout, landmark positions, workshop buildings, river crossing and connecting walkable trail. Landmark one is a clearly readable mostly empty pale round courtyard at x27.5%, y66.5% with one simple gate just above it; landmark two is a pale open courtyard at x75.5%, y37% and a small one-story school pavilion just above it. Retain stone bridge between them. Redraw the entire image from scratch in authentic flat ink-and-gouache travel atlas style with woodblock-print influence, intentionally drawn by hand: simplified shapes and organic irregular thin charcoal-green ink contour lines, broad quiet negative space in rice fields and water, small sparse hand-rendered hatching, subtle uncoated warm paper texture. Only a restrained five-ink palette: muted sage #A1AE8F, dark desaturated pine #52685D, cloudy slate blue #829E9D for river, warm ivory paper #E8DEBF, dusty brick #A46A53 as a tiny accent on 2 roofs. Preserve strong readability with flat colored silhouettes and large quiet matte surfaces, give forests irregular grouped shapes with gaps, let a few drawn contour lines imply the far mountains. Calm, understated, somewhat top-down atlas look, flat diffuse cloudy light, no bright purple/pink/yellow, no strong saturation, no shiny reflections, no cinematic light, no ornate tiling, no photoreal detail, no 3D render, no repetitive tiny decorative elements or glitter, no gradient glows, no text, no labels, no arrows, no markers, no logos, no characters and no ornate frame. The app will draw pins and interface separately.",
+  "source": "assets/painted-source/world-valley-print-source.png",
+  "outputs": [
+    "public/art/painted/world-valley-print.webp",
+    "public/art/painted/world-valley-print-960.webp"
+  ]
+}

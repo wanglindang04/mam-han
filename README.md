@@ -1,10 +1,33 @@
 # Mầm Hán / 汉芽
 
+## Chạy lớp học có tài khoản
+
+Yêu cầu Node.js 22.12+ (khuyến nghị 24) và PostgreSQL. Tạo `backend/.env.local` từ [mẫu](backend/.env.example), đặt `DATABASE_URL` cho Neon và dùng `sslmode=verify-full`. Có thể đặt `MIGRATION_DATABASE_URL` là endpoint trực tiếp của Neon. Giữ cấu hình ở server.
+
+```powershell
+npm ci
+npm ci --prefix backend
+npm run build --prefix backend
+npm run db:migrate --prefix backend
+npm run db:seed --prefix backend
+npm start --prefix backend
+```
+
+Mở terminal khác chạy `npm run dev`. Vào `http://127.0.0.1:3000/learn` để tạo tài khoản, chọn mục tiêu mỗi ngày và học bài **Tự giới thiệu**. Mục **Cài đặt** cho phép đổi ngôn ngữ lớp học và cách hiển thị thẻ ôn. Các câu được chấm trên server, kết quả và XP lưu trong PostgreSQL. API chạy ở cổng 3001, tài liệu OpenAPI ở `http://127.0.0.1:3001/docs/openapi.json`.
+
+Mục **Học thử 3 câu khi chưa có tài khoản** trên landing dẫn tới `/trial`. Trình duyệt giữ phiên học thử trong 24 giờ. Đăng ký hoặc đăng nhập trên cùng trình duyệt sẽ lưu bài thử đã hoàn tất vào tài khoản.
+
+Production phục vụ `dist/` từ static host, proxy `/api/` tới NestJS trên cùng origin và cấu hình fallback các đường dẫn SPA về `index.html`. Đặt `WEB_ORIGIN` theo HTTPS origin công khai và chạy migration trong bước phát hành. Landing và showcase cũng chạy độc lập trên static hosting.
+
+- [Checklist và tiến độ](docs/PROGRESS.md)
+- [Hợp đồng API](docs/API.md)
+- [Kế hoạch kiểm thử](docs/TEST_PLAN.md)
+
 Thư viện React component nội bộ cho website học tiếng Trung, lấy cảm hứng từ cách MaruMori sử dụng minh họa, hình khối mềm và hành trình học. Giao diện là **React + Vite SPA tĩnh**, viết bằng TypeScript/TSX. Thương hiệu, tranh, SVG, nội dung mẫu và logic tương tác được tạo riêng cho dự án.
 
 Phiên bản giao diện thứ hai thay hero SVG phẳng bằng tranh riêng có chiều sâu, thay grid card trên landing bằng `JourneyScene` ảnh/chữ xen kẽ, dùng Nunito. Linh vật hiện tại là **Tiểu Hổ**: bé hổ vàng cam, tai tròn, vằn nâu, khăn đỏ và ba lô xanh; có mặt trong cả bốn tranh, navigation, footer, favicon và trạng thái hoàn thành. `JourneyCard` vẫn có trong showcase như một pattern gọn. Không sử dụng ảnh hoặc mascot của MaruMori.
 
-## Chạy dự án
+## Chạy landing và showcase
 
 Yêu cầu Node.js 20.19+ hoặc 22.12+ (Node 24 đang dùng trên máy) và npm.
 
@@ -23,9 +46,9 @@ Stack: React 19, Vite 8, React Router, TypeScript strict, Tailwind v4 qua Vite p
 
 ## Triển khai tĩnh
 
-Upload toàn bộ **nội dung** thư mục `dist/` lên web root của hosting tĩnh. Không cần Node.js hoặc backend trên hosting. `vite preview` chỉ dùng xem thử cục bộ, không phải production server. Xem [hướng dẫn deploy Vite](https://vite.dev/guide/static-deploy.html).
+Upload toàn bộ **nội dung** thư mục `dist/` lên web root của hosting tĩnh. Landing và showcase tự chạy với bản build này. Khu vực lớp học dùng thêm NestJS qua proxy `/api/`. Dùng `vite preview` để xem thử cục bộ. [Hướng dẫn deploy Vite](https://vite.dev/guide/static-deploy.html).
 
-Entry: `index.html` → `src/main.tsx` → `src/App.tsx`. Hai route React Router: `/` và `/showcase`; showcase được tách thành chunk tải khi cần. Build sao chép cùng SPA shell vào `dist/showcase/index.html`, nên tải lại `/showcase/` hoạt động trên server tĩnh có directory index. File `_redirects` cung cấp fallback cho hosting hỗ trợ cú pháp này; hosting Nginx có thể dùng `try_files $uri $uri/ /index.html;` nếu thêm route khác.
+Entry `index.html` → `src/main.tsx` → `src/App.tsx`. Build sao chép SPA shell cho các route tĩnh trong [bản đồ màn hình](docs/SCREEN_MAP.md). File `_redirects` cung cấp fallback cho route động trên hosting hỗ trợ cú pháp này. Trên Nginx có thể dùng `try_files $uri $uri/ /index.html;` cho route frontend.
 
 Build hiện dành cho domain root `/`. Nếu cần đặt dưới subdirectory, phải chỉnh đồng bộ Vite base, router basename và đường dẫn asset. Không mở `dist/index.html` bằng `file://`; hãy dùng HTTP server tĩnh.
 
@@ -69,8 +92,8 @@ Khi chuyển sang project khác, mang theo `src/styles/tokens.css`, `src/styles/
 
 ## Hành vi và giới hạn
 
-- Chọn HSK 1–6 cập nhật nội dung chapter. Tất cả CTA hiện mở cùng bộ ba từ mẫu; không phải khóa học đầy đủ ở từng cấp độ.
-- Review yêu cầu xem đáp án rồi tự đánh giá. Từ chưa nhớ quay lại trong phiên; hoàn tất lưu số phiên ở localStorage `mam-han-study-v1`. Chưa có tài khoản, backend, đồng bộ hay thuật toán SRS.
+- Trên landing, chọn HSK 1–6 cập nhật nội dung chapter và các nút trải nghiệm mở bộ ba từ mẫu. Mục **Vào lớp** dẫn đến luồng học có tài khoản.
+- Review mẫu trên landing yêu cầu xem đáp án rồi tự đánh giá. Từ chưa nhớ quay lại trong phiên, số phiên hoàn tất lưu ở localStorage `mam-han-study-v1`. Queue có tài khoản nằm ở `/review`, xem trạng thái SRS trong [checklist](docs/PROGRESS.md).
 - Không có thao tác ghi dữ liệu lên MaruMori trong ứng dụng. Không lưu hoặc dùng credential tham chiếu trong source.
 - Phát âm dùng Web Speech API, ưu tiên voice zh-CN; nếu thiết bị thiếu giọng đọc sẽ hiện thông báo. Browser QA xác minh phản hồi UI, không xác minh âm thanh thực tế.
 - Animation CSS dùng transform/opacity, Reveal dùng Motion. Reduced motion tắt floating và transition. Nội dung Reveal không bị ẩn trong HTML ban đầu.

@@ -1,0 +1,60 @@
+.form-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.form-field__label {
+  font-weight: 800;
+}
+
+.form-field__message {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.form-field__message--error {
+  color: var(--color-terracotta);
+}
+
+.form-input {
+  --form-input-focus: var(--color-jade-dark);
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1rem;
+}
+
+.form-select {
+  font-family: inherit;
+}
+
+.form-input[aria-invalid="true"] {
+  --form-input-focus: var(--color-terracotta);
+  border-color: var(--form-input-focus);
+}
+
+.form-input:focus {
+  border-color: var(--form-input-focus);
+  outline: 2px solid var(--form-input-focus);
+  outline-offset: -2px;
+  background: white;
+}
+
+.form-input:disabled {
+  background: var(--color-line);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .form-input:focus {
+    outline-color: Highlight;
+    outline-offset: 2px;
+  }
+}

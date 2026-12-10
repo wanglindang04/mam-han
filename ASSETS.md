@@ -10,6 +10,11 @@ Phiên bản 2 dùng tranh raster được tạo riêng bằng **built-in imageg
 | `public/art/painted/valley-tiger.webp` | Tiểu hổ trước trường học giữa rừng tre | JourneyScene, JourneyCard |
 | `public/art/painted/river-tiger.webp` | Tiểu hổ ngồi thuyền dưới cầu đèn lồng | JourneyScene, JourneyCard, CTA |
 | `public/art/painted/mountain-tiger.webp` | Tiểu hổ khám phá đường núi, đình trà và thác | JourneyScene, JourneyCard |
+| `public/art/painted/login-study.webp` | Tiểu Hổ thắp đèn ở góc đọc sách lúc trời mưa | Đăng nhập |
+| `public/art/painted/register-welcome.webp` | Tiểu Hổ chào người mới ở cổng vòm dưới tán hoa | Đăng ký |
+| `public/art/painted/onboarding-goals.webp` | Tiểu Hổ trải bản đồ, cạnh la bàn và túi hành trang | Mục tiêu học |
+| `public/art/painted/learn-journey.webp` | Tiểu Hổ đi qua làng học ven hồ, nhìn từ trên cao | Tranh tham chiếu cho bản đồ |
+| `public/art/painted/world-valley-print.webp`, `world-valley-print-960.webp` | Bản đồ Làng Khởi Nguyên theo nét in khắc gỗ, nền giấy ngà và bảng màu trầm | Bản đồ Hành trình |
 | `src/components/art/TigerMark.tsx` | Biểu tượng đầu tiểu hổ SVG tự viết | Navigation, footer, review success, showcase |
 | `public/icon.svg` | Favicon tiểu hổ theo cùng thiết kế SVG | Browser tab |
 
@@ -18,6 +23,10 @@ Nguồn PNG `*-tiger-source.png` giữ ở `assets/painted-source/`; không ship
 Prompt và chế độ tạo được ghi đầy đủ tại `public/art/painted/prompts.json`. Dùng **built-in imagegen, chế độ edit**: chỉ thay nhân vật bằng tiểu hổ, giữ bối cảnh, góc nhìn và chất liệu gouache của tranh dự án. Hero được sửa trước để làm mẫu nhân vật cho ba tranh còn lại. Đặc điểm chung: lông vàng cam, vằn nâu sẫm, tai tròn, mõm kem, khăn đỏ và túi xanh; cảnh sông giữ áo xanh của người du hành. Không dùng ảnh MaruMori làm input. Bộ thỏ trước đây được lưu trong lịch sử Git tại commit `5b631c9`, đã gỡ khỏi public và nguồn hiện tại. Các tranh là output AI tạo cho dự án; giấy phép MIT dành cho SVG tự viết bên dưới không được dùng để tuyên bố quyền độc quyền đối với tranh sinh.
 
 Font **Nunito Variable** được self-host qua package `@fontsource-variable/nunito`, SIL Open Font License 1.1. Bản giấy phép nằm trong `node_modules/@fontsource-variable/nunito/LICENSE`. Không có request đến Google Fonts từ trình duyệt.
+
+Bốn tranh lớp học được sinh bằng **built-in imagegen** từ tranh Tiểu Hổ của dự án dùng làm tham chiếu nhân vật và chất liệu. [Manifest nguồn và prompt](assets/painted-source/academy-prompts.json) ghi chi tiết từng cảnh. Chạy `node scripts/prepare-painted-art.mjs` để dựng lại bản WebP từ nguồn PNG. Ba tranh cạnh form chỉ tải trên desktop.
+
+Bản đồ đang dùng bản vẽ lại theo nét in khắc gỗ, thực hiện bằng **built-in imagegen**. Xem [prompt bản hiện tại](assets/painted-source/world-valley-print-prompt.json) và [nguồn tranh đầu tiên](assets/painted-source/world-valley-prompt.json). Trình duyệt chọn bản WebP 960 px hoặc 1536 px. Vị trí trạm nằm trong [layout JSON](src/features/learning/world-map-layout.json) để đồng bộ với hai sân trong tranh. Tên và trạng thái bài lấy từ API.
 
 ## Bộ SVG phiên bản đầu
 

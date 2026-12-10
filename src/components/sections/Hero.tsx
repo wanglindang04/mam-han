@@ -3,6 +3,7 @@ import { Icon } from "../ui/Icon";
 import { Button } from "../ui/Button";
 import { useStudy } from "../learning/StudyProvider";
 import { motion, useReducedMotion } from "motion/react";
+import { Link } from "react-router-dom";
 export function Hero() {
   const { start } = useStudy();
   const reduced = useReducedMotion();
@@ -41,7 +42,7 @@ export function Hero() {
             Gieo mầm đầu tiên <Icon name="leaf" size={20} />
           </Button>
           <p className="hero-small-note">
-            Không cần biết trước. Chỉ cần muốn bắt đầu.
+            <Link to="/trial" className="hero-trial-link">Học thử 3 câu khi chưa có tài khoản</Link>
           </p>
           <a href="#journey" className="hero-explore-link">
             Khám phá thế giới của Mầm <Icon name="chevron" size={17} />

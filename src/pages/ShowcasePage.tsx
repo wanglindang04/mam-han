@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import {
   Button,
+  FormInput,
   Badge,
   Icon,
   ProgressBar,
@@ -127,8 +128,7 @@ function ShowcaseContent() {
         <section id="controls" className="showcase-section">
           <h2>Controls & trạng thái</h2>
           <p>
-            Native buttons, focus ring, loading và disabled. Nhấn nút để kiểm
-            tra callback.
+            Nút, ô nhập và trạng thái tương tác.
           </p>
           <div className="showcase-row">
             <Button onClick={() => setNotice("Primary đã được nhấn.")}>
@@ -152,6 +152,10 @@ function ShowcaseContent() {
             </Button>
             <Button disabled>Disabled</Button>
             <Button loading>Đang tải</Button>
+          </div>
+          <div className="mt-4 grid max-w-sm gap-4">
+            <FormInput label="Email" type="email" placeholder="ban@example.com" />
+            <FormInput label="Tên hiển thị" defaultValue="A" error="Nhập ít nhất 2 ký tự." />
           </div>
           <p role="status">{notice || "Chưa có thao tác."}</p>
           <div className="showcase-row">

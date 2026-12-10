@@ -14,7 +14,11 @@ export type IconName =
   | "menu"
   | "sun"
   | "refresh"
-  | "mountain";
+  | "mountain"
+  | "map"
+  | "list"
+  | "lock"
+  | "locate";
 const paths: Record<IconName, React.ReactNode> = {
   leaf: (
     <>
@@ -75,6 +79,21 @@ const paths: Record<IconName, React.ReactNode> = {
     <>
       <path d="m2 20 8-16 5 10 3-6 5 12H2Z" />
       <path d="m7 10 3 2 3-2" />
+    </>
+  ),
+  map: <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15" />,
+  list: <path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1" />,
+  lock: (
+    <>
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2" />
+    </>
+  ),
+  locate: (
+    <>
+      <circle cx="12" cy="12" r="7" />
+      <circle cx="12" cy="12" r="2" />
+      <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
     </>
   ),
 };

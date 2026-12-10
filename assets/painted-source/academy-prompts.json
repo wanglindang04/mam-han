@@ -1,0 +1,26 @@
+{
+  "mode": "built-in image_gen, generation with an original project image reference",
+  "reference": "public/art/painted/hero-tiger.webp",
+  "scenes": {
+    "login-study": {
+      "prompt": "Use case: illustration-story. Create an original painted storybook illustration for Mầm Hán, an illustrated Mandarin learning web app. The provided image is the app's own art, a character design and medium reference. Keep the recognizable young Tiểu Hổ tiger with orange-gold fur, dark brown stripes, round ears, cream muzzle and brick-red scarf wherever present. Painterly gouache strokes, textured foliage and wood, warm light, rich yet balanced greens. Make a totally new scene and composition. No text, labels, UI, graphic border, watermark, or typography.\nAsset type: square art panel for returning learners on the login page. An intimate indoor reading alcove at blue hour. Tiểu Hổ lights a small amber paper lantern beside an open blank notebook, next to a lattice window looking onto soft rain and silhouettes of bamboo. Comfortable, calm, teal dusk and honey gold. Center the tiger, open notebook and lantern within the safe central area. Square, edge-to-edge art.",
+      "source": "assets/painted-source/login-study-source.png",
+      "webp": "public/art/painted/login-study.webp"
+    },
+    "register-welcome": {
+      "prompt": "Use case: illustration-story. Create an original painted storybook illustration for Mầm Hán, an illustrated Mandarin learning web app. The provided image is the app's own art, a character design and medium reference. Keep the recognizable young Tiểu Hổ tiger with orange-gold fur, dark brown stripes, round ears, cream muzzle and brick-red scarf wherever present. Painterly gouache strokes, textured foliage and wood, warm light, rich yet balanced greens. Make a totally new scene and composition. No text, labels, UI, graphic border, watermark, or typography.\nAsset type: square art panel on the sign-up page. Outdoors in a welcoming small courtyard at early morning among apricot blossoms and warm sandstone, Tiểu Hổ wearing the olive-green daypack stands facing the viewer inside an open rounded wooden gate, small enthusiastic greeting gesture. Apricot, jade and golden sunlight. Center tiger and entry arch for safe square framing. Square, edge-to-edge art.",
+      "source": "assets/painted-source/register-welcome-source.png",
+      "webp": "public/art/painted/register-welcome.webp"
+    },
+    "learn-journey": {
+      "prompt": "Use case: illustration-story. Create an original painted storybook illustration for Mầm Hán, an illustrated Mandarin learning web app. The provided image is the app's own art, a character design and medium reference. Keep the recognizable young Tiểu Hổ tiger with orange-gold fur, dark brown stripes, round ears, cream muzzle and brick-red scarf wherever present. Painterly gouache strokes, textured foliage and wood, warm light, rich yet balanced greens. Make a totally new scene and composition. No text, labels, UI, graphic border, watermark, or typography.\nAsset type: wide landscape banner for the signed-in learning dashboard. High oblique view of a terraced hillside classroom village above a jade pond with stepping stones, bamboo, tiled rooftops and warm early morning cloud. A very small Tiểu Hổ in olive daypack and red scarf is on the path in the central third, moving onward. Let the distinct hamlet, gentle trail and layered trees carry the composition. Wide 16:9 framing, preserve central content for a 16:9 crop. Edge-to-edge art.",
+      "source": "assets/painted-source/learn-journey-source.png",
+      "webp": "public/art/painted/learn-journey.webp"
+    },
+    "onboarding-goals": {
+      "prompt": "Use case: illustration-story. Create an original painted storybook illustration for Mầm Hán, an illustrated Mandarin learning web app. The provided image is the app's own art, a character design and medium reference. Keep the recognizable young Tiểu Hổ tiger with orange-gold fur, dark brown stripes, round ears, cream muzzle and brick-red scarf wherever present. Painterly gouache strokes, textured foliage and wood, warm light, rich yet balanced greens. Make a totally new scene and composition. No text, labels, UI, graphic border, watermark, or typography.\nAsset type: landscape side panel beside a short onboarding form where learners choose a goal. Top-down diagonal view of a tidy wooden study table, Tiểu Hổ's two striped paws laying a blank folded trail map between a brass compass, bamboo sprig and an olive satchel. Map contains hand-painted contour and a few landmark shapes only, no glyphs. Peach parchment, muted green, softly lit wood, restful and tactile. 4:3 composition with essential items in center for crop; edge-to-edge art.",
+      "source": "assets/painted-source/onboarding-goals-source.png",
+      "webp": "public/art/painted/onboarding-goals.webp"
+    }
+  }
+}
