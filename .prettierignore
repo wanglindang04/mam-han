@@ -1,0 +1,7 @@
+# Playwright CLI expects a function expression without a trailing semicolon.
+scripts/inspect-*.js
+scripts/qa-browser.js
+scripts/qa-spa.js
+evidence/
+public/art/
+package-lock.json

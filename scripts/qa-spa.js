@@ -1,0 +1,34 @@
+async (page) => {
+  const checks=[];
+  const assert=(condition,message)=>{if(!condition)throw new Error(message);checks.push(message);};
+  const origin='http://127.0.0.1:3000';
+  await page.goto(origin);
+  await page.getByRole('heading',{level:1}).waitFor();
+  await page.evaluate(()=>{window.__spaNavigationMarker='preserved-across-routes';});
+  const documentRequests=[];
+  const record=request=>{if(request.resourceType()==='document')documentRequests.push(request.url());};
+  page.on('request',record);
+  await page.getByRole('link',{name:'Thư viện giao diện',exact:true}).click();
+  await page.getByRole('heading',{name:'Những mảnh ghép nhỏ.',exact:true}).waitFor();
+  assert(await page.evaluate(()=>window.__spaNavigationMarker)==='preserved-across-routes','Điều hướng showcase giữ nguyên document SPA');
+  assert(documentRequests.length===0,'Link React Router không tải lại HTML');
+  assert((await page.title()).includes('Thư viện giao diện'),'Document title cập nhật theo route');
+  await page.goBack();
+  await page.getByRole('heading',{name:'Học tiếng Trung. Đi xa hơn từng ngày.',exact:false}).waitFor();
+  assert(await page.evaluate(()=>window.__spaNavigationMarker)==='preserved-across-routes','Browser Back trở về trang chủ trong SPA');
+  page.off('request',record);
+  await page.goto(origin+'/showcase/');
+  await page.getByRole('heading',{name:'Những mảnh ghép nhỏ.',exact:true}).waitFor();
+  await page.reload();
+  await page.getByRole('heading',{name:'Những mảnh ghép nhỏ.',exact:true}).waitFor();
+  assert(await page.getByRole('heading',{name:'Những mảnh ghép nhỏ.',exact:true}).isVisible(),'Deep link /showcase/ tải trực tiếp và reload được');
+  await page.goto(origin+'/showcase/#graphics');
+  await page.locator('#graphics').waitFor();
+  await page.waitForFunction(()=>Math.abs(document.querySelector('#graphics').getBoundingClientRect().top)<160);
+  assert(true,'Fragment cuộn đúng sau khi lazy route render');
+  const html=await (await page.request.get(origin+'/showcase/')).text();
+  assert(html.includes('id="root"')&&html.includes('type="module"'),'HTML shell tĩnh chứa React root và module bundle');
+  assert(!html.includes('/_next/'),'HTML build không có tài nguyên Next.js');
+  await page.goto(origin);
+  return {passed:checks.length,checks};
+}
