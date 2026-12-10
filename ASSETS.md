@@ -14,7 +14,9 @@ Phiên bản 2 dùng tranh raster được tạo riêng bằng **built-in imageg
 | `public/art/painted/register-welcome.webp` | Tiểu Hổ chào người mới ở cổng vòm dưới tán hoa | Đăng ký |
 | `public/art/painted/onboarding-goals.webp` | Tiểu Hổ trải bản đồ, cạnh la bàn và túi hành trang | Mục tiêu học |
 | `public/art/painted/learn-journey.webp` | Tiểu Hổ đi qua làng học ven hồ, nhìn từ trên cao | Tranh tham chiếu cho bản đồ |
-| `public/art/painted/world-valley-print.webp`, `world-valley-print-960.webp` | Bản đồ Làng Khởi Nguyên theo nét in khắc gỗ, nền giấy ngà và bảng màu trầm | Bản đồ Hành trình |
+| `public/art/painted/world-valley-print.webp`, `world-valley-print-960.webp` | Tranh Làng Khởi Nguyên theo nét in khắc gỗ | Tham chiếu phong cách cho asset rời |
+| `public/art/world/water.webp` | Nền nước xanh xám, gợn sóng nét mực | Lớp nền bản đồ |
+| `public/art/world/{bank,gate,school,bridge,shore}.webp` | Bãi đất, cổng, lớp học, cầu, đá và lau sậy | Các cảnh vật trong suốt đặt riêng trên bản đồ |
 | `src/components/art/TigerMark.tsx` | Biểu tượng đầu tiểu hổ SVG tự viết | Navigation, footer, review success, showcase |
 | `public/icon.svg` | Favicon tiểu hổ theo cùng thiết kế SVG | Browser tab |
 
@@ -26,7 +28,7 @@ Font **Nunito Variable** được self-host qua package `@fontsource-variable/nu
 
 Bốn tranh lớp học được sinh bằng **built-in imagegen** từ tranh Tiểu Hổ của dự án dùng làm tham chiếu nhân vật và chất liệu. [Manifest nguồn và prompt](assets/painted-source/academy-prompts.json) ghi chi tiết từng cảnh. Chạy `node scripts/prepare-painted-art.mjs` để dựng lại bản WebP từ nguồn PNG. Ba tranh cạnh form chỉ tải trên desktop.
 
-Bản đồ đang dùng bản vẽ lại theo nét in khắc gỗ, thực hiện bằng **built-in imagegen**. Xem [prompt bản hiện tại](assets/painted-source/world-valley-print-prompt.json) và [nguồn tranh đầu tiên](assets/painted-source/world-valley-prompt.json). Trình duyệt chọn bản WebP 960 px hoặc 1536 px. Vị trí trạm nằm trong [layout JSON](src/features/learning/world-map-layout.json) để đồng bộ với hai sân trong tranh. Tên và trạng thái bài lấy từ API.
+Bản đồ ghép nền nước và năm asset rời, tạo bằng **built-in imagegen** theo nét in khắc gỗ. [Nguồn PNG và prompt](assets/world-source/prompts.json) nằm cùng thư mục. Chạy `node scripts/prepare-world-art.mjs` để dựng WebP. [Layout JSON](src/features/learning/world-map-layout.json) lưu vị trí cảnh vật, trạm và điểm uốn đường. Canvas vẽ đường nối các bài có trong API, còn nút HTML mở bài. [Prompt tranh tham chiếu](assets/painted-source/world-valley-print-prompt.json) và [tranh đầu tiên](assets/painted-source/world-valley-prompt.json) được lưu riêng.
 
 ## Bộ SVG phiên bản đầu
 

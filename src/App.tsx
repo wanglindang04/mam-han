@@ -5,7 +5,7 @@ import { protectedPage } from "./features/learning/learner-routes";
 
 const ShowcasePage = lazy(() => import("./pages/ShowcasePage"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
-const LearnPage = lazy(() => import("./pages/LearnPage"));
+const JourneyExperience = lazy(() => import("./features/learning/JourneyExperience"));
 const ReviewPage = lazy(() => import("./pages/ReviewPage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
@@ -22,18 +22,23 @@ const titles: Record<string, string> = {
 };
 
 function RouteEffects() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (!protectedPage(pathname)) {
       const title = titles[pathname.replace(/\/$/, "")];
       document.title = title ? `${title} — Mầm Hán` : "Mầm Hán — Mỗi ngày một chút lớn lên";
     }
     const frame = requestAnimationFrame(() => {
-      if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-      else window.scrollTo(0, 0);
+      if (!hash) {
+        window.scrollTo(0, 0);
+        return;
+      }
+      const target = document.getElementById(hash.slice(1));
+      target?.scrollIntoView();
+      if (target?.getAttribute("tabindex") === "-1") target.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
   return null;
 }
 
@@ -57,12 +62,14 @@ export function App() {
           <Route path="/register" element={<AuthPage key="register" register />} />
           <Route path="/trial" element={<TrialPage />} />
           <Route element={<LearnerShell />}>
-            <Route path="/learn" element={<LearnPage />} />
+            <Route element={<JourneyExperience />}>
+              <Route path="/learn" element={<></>} />
+              <Route path="/lesson/attempt/:id" element={<AttemptPage />} />
+              <Route path="/lesson/attempt/:id/result" element={<ResultPage />} />
+            </Route>
             <Route path="/review" element={<ReviewPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/onboarding" element={<OnboardingPage />} />
-            <Route path="/lesson/attempt/:id" element={<AttemptPage />} />
-            <Route path="/lesson/attempt/:id/result" element={<ResultPage />} />
           </Route>
           <Route
             path="*"

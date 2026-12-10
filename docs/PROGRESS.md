@@ -8,6 +8,7 @@
 - [x] DATA-01, SEC-01 — Neon PostgreSQL, pool, migration có khóa và seed có phiên bản.
 - [x] ONB-01, RBAC-01 — Đăng ký, đăng nhập, đăng xuất, session, kiểm quyền và ownership cho luồng học.
 - [x] UI-01/02, DS-01–04, NFR-02 — App shell, giao diện xác thực, keyboard và kiểm tra 360px cho luồng đầu.
+- [x] UI-01, NFR-02 — Điều hướng trang chủ tách **Học thử 3 câu**, **Đăng nhập** và **Vào lớp**. Menu desktop/mobile dùng cùng đích, cuộn trong SPA, đánh dấu mục đang chọn và trả focus sau Escape.
 - [x] DS-04, NFR-02 — `FormInput` dùng chung cho đăng nhập, đăng ký và Pinyin. Playwright Edge đạt 9 kiểm tra focus, nhãn, lỗi và kích thước; chạy lại 13 kiểm tra luồng học và 37 kiểm tra landing/showcase đều đạt.
 - [x] DS-01, NFR-04 — Tranh riêng cho đăng nhập, đăng ký, mục tiêu học và Hành trình. Playwright Edge đạt 14 kiểm tra tải đúng ảnh, bố cục 360px và bỏ tải ba tranh cạnh form khi ở mobile.
 - [x] LANG-01 — API lưu preference độc lập, queue chọn nghĩa vi/en theo support locale.
@@ -35,6 +36,7 @@
 - [ ] LES-01/02, EX-01–03 — Hoàn thiện player, hint, mandatory/optional, first score và 8–12 renderers đầu (AC10–18, AC50).
 - [x] CUR-03, MAP-01, UI-02 — Bản đồ Làng Khởi Nguyên phủ toàn màn hình với thanh điều hướng nổi. Kéo và zoom, mở trạm, mở bảng tiến độ, đọc trạng thái khóa từ API và bắt đầu bài thật.
 - [x] DS-01, DS-02, MAP-01 — Vẽ lại bản đồ theo nét in khắc gỗ với màu trầm, tiết chế bóng và màu các nút. Kiểm tra ảnh thực tế trên desktop và ở 360px.
+- [x] MAP-01, UI-03 — Tách nền, bãi đất và cảnh vật thành asset rời. Đường đi nối các trạm có dữ liệu thật. Mở bài và kết quả trong bảng trên bản đồ, đóng bảng vẫn giữ câu đã lưu.
 - [ ] CUR-03, MAP-01, UI-02/03, SEED-01 — Mở rộng hành trình đủ ba chapter và nghiệm thu toàn bộ nội dung MVP (AC09–11, AC51).
 - [ ] E01–13, E15, E17, E19–24, E27, E29, E31, E37, E46, E48 — Hoàn thiện các dạng MVP qua M2–M4, theo dependency kỹ năng.
 
@@ -71,10 +73,10 @@
 | Migration và seed | Áp dụng 001–004 trên Neon. Chạy lại migration báo đã cập nhật, seed chạy lại thành công |
 | `npm test --prefix backend` | 4 unit tests đạt |
 | `npm run test:integration --prefix backend` | 5 nhóm kiểm thử đạt trên Neon, gồm auth, mục tiêu, ownership, race, XP, preference và gộp bài thử |
-| Playwright Edge, `scripts/qa-learning.js` | 23 kiểm tra đạt, gồm onboarding, cài đặt 360px, keyboard, IME, reload, locale, XP và thẻ phồn thể |
+| Playwright Edge, `scripts/qa-learning.js` | 24 kiểm tra đạt, gồm onboarding, cài đặt 360px, keyboard, IME, reload, locale, XP, thẻ phồn thể và kết quả trên bản đồ |
 | Playwright Edge, `scripts/qa-trial.js` | 8 kiểm tra đạt, gồm học thử ở 360px, keyboard, tải lại, lời giải và nhận XP sau đăng ký |
-| Playwright Edge, `scripts/qa-world.js` | 13 kiểm tra đạt, gồm phủ viewport, kéo/zoom, mở bảng, trả focus sau Escape, trạng thái khóa nhất quán, 360px và mở bài thật |
-| Playwright Edge, regression landing/showcase | 37 kiểm tra UI và 8 kiểm tra SPA đạt |
+| Playwright Edge, `scripts/qa-world.js` | 17 kiểm tra đạt, gồm nền và asset rời, đường nối, kéo/zoom, trạng thái khóa, 360px, mở bài trên bản đồ, tiếp tục câu đã lưu và mở bài bằng URL riêng |
+| Playwright Edge, regression landing/showcase | 43 kiểm tra UI và 8 kiểm tra SPA đạt |
 | GitHub Actions | Workflow đã thêm. Các lệnh tương ứng chạy cục bộ, chưa có lượt chạy trên GitHub |
 
 Chưa có báo cáo đo tải hoặc audit accessibility đầy đủ. M0 còn kiểm tra đầu vào, gợi ý điểm bắt đầu và vòng đời tài khoản.

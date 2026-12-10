@@ -1,13 +1,25 @@
 {
-  "landscape": {
-    "src": "/art/painted/world-valley-print.webp",
-    "compactSrc": "/art/painted/world-valley-print-960.webp",
-    "width": 1536,
-    "height": 1024
-  },
-  "overview": { "x": 0.5, "y": 0.54 },
+  "size": { "width": 1536, "height": 1024 },
+  "overview": { "x": 0.5, "y": 0.5 },
+  "scenery": [
+    { "id": "start-bank", "asset": "bank", "layer": "ground", "x": 0.245, "y": 0.64, "width": 0.43, "rotation": -8 },
+    { "id": "school-bank", "asset": "bank", "layer": "ground", "x": 0.753, "y": 0.375, "width": 0.43, "rotation": 9, "flip": true },
+    { "id": "north-shore", "asset": "shore", "layer": "ground", "x": 0.19, "y": 0.26, "width": 0.13, "rotation": -6 },
+    { "id": "south-shore", "asset": "shore", "layer": "ground", "x": 0.765, "y": 0.765, "width": 0.15, "rotation": 7, "flip": true },
+    { "id": "gate", "asset": "gate", "layer": "landmark", "x": 0.215, "y": 0.54, "width": 0.175, "rotation": -4 },
+    { "id": "school", "asset": "school", "layer": "landmark", "x": 0.76, "y": 0.278, "width": 0.205, "rotation": 3 },
+    { "id": "bridge", "asset": "bridge", "layer": "landmark", "x": 0.523, "y": 0.5, "width": 0.225, "rotation": -9 }
+  ],
   "pins": [
-    { "lessonId": "tu-gioi-thieu", "x": 0.275, "y": 0.695 },
-    { "lessonId": "chao-hoi", "x": 0.755, "y": 0.39 }
+    { "lessonId": "tu-gioi-thieu", "x": 0.26, "y": 0.653 },
+    { "lessonId": "chao-hoi", "x": 0.737, "y": 0.398 }
+  ],
+  "routes": [
+    {
+      "from": "tu-gioi-thieu",
+      "to": "chao-hoi",
+      "control1": { "x": 0.395, "y": 0.685 },
+      "control2": { "x": 0.61, "y": 0.373 }
+    }
   ]
 }

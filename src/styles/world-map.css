@@ -4,7 +4,7 @@
   --world-ink: #37473a;
   --world-pine: #3c5949;
   --world-sage: #e3e8db;
-  --world-water: #829e9d;
+  --world-water: #83a5a0;
   --world-clay: #8a5e4a;
   --world-shadow: 0 3px 10px #2b35282b;
   --color-jade: var(--world-pine);
@@ -135,14 +135,25 @@
   width: calc(max(100%, 150dvh) * var(--world-zoom, 1));
   aspect-ratio: 3 / 2;
   user-select: none;
+  background: var(--world-water) url("/art/world/water.webp") repeat;
+  background-size: calc(24rem * var(--world-zoom, 1));
 }
 
-.world-map__scene img {
-  display: block;
-  width: 100%;
-  height: 100%;
+.world-scenery,
+.world-route-layer {
+  position: absolute;
   pointer-events: none;
 }
+
+.world-scenery {
+  display: block;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(var(--scenery-rotation)) scaleX(var(--scenery-flip));
+}
+
+.world-scenery[data-layer="ground"] { z-index: 1; }
+.world-scenery[data-layer="landmark"] { z-index: 3; }
+.world-route-layer { z-index: 2; inset: 0; width: 100%; height: 100%; }
 
 .world-map__place,
 .world-map__gesture,
@@ -193,6 +204,7 @@
 
 .world-pin {
   position: absolute;
+  z-index: 4;
   display: grid;
   justify-items: center;
   gap: 0.35rem;
@@ -283,6 +295,37 @@
 .world-sheet[data-panel="stop"] { width: min(24rem, calc(100% - 3rem)); }
 .world-sheet::backdrop { background: #323d324d; }
 
+.world-lesson-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(46rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border: 1px solid var(--world-line);
+  border-radius: var(--radius-panel);
+  color: var(--world-ink);
+  background: var(--world-paper);
+}
+
+.world-lesson-dialog::backdrop { background: #25383276; }
+
+.world-lesson-dialog__content {
+  position: relative;
+  padding: clamp(1rem, 3vw, 1.8rem);
+}
+
+.world-lesson-dialog__close {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 2.75rem;
+}
+
+.world-lesson-dialog :is(.academy-player, .academy-result) h1 { padding-inline-end: 2.75rem; }
+.world-lesson-dialog .academy-result { border: 0; box-shadow: none; background: transparent; }
+
 .world-sheet__body,
 .world-dashboard,
 .world-stop-detail {
@@ -315,7 +358,8 @@
 }
 
 .world-progress { color: #506657; font-size: 0.9rem; }
-.world-progress progress {
+.world-progress progress,
+.world-lesson-dialog .academy-player progress {
   display: block;
   width: 100%;
   height: 0.5rem;
@@ -327,9 +371,9 @@
   accent-color: var(--color-jade-dark);
 }
 
-.world-progress progress::-webkit-progress-bar { background: #e6eee4; }
-.world-progress progress::-webkit-progress-value { background: var(--color-jade-dark); }
-.world-progress progress::-moz-progress-bar { background: var(--color-jade-dark); }
+:is(.world-progress, .world-lesson-dialog) progress::-webkit-progress-bar { background: #e6eee4; }
+:is(.world-progress, .world-lesson-dialog) progress::-webkit-progress-value { background: var(--color-jade-dark); }
+:is(.world-progress, .world-lesson-dialog) progress::-moz-progress-bar { background: var(--color-jade-dark); }
 
 .world-stop-detail__status {
   justify-self: start;

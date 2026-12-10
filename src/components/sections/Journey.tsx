@@ -9,7 +9,7 @@ export function Journey() {
   const [level, setLevel] = useState<Level>(1);
   const { start } = useStudy();
   return (
-    <section id="journey" className="realm-section">
+    <section id="journey" className="realm-section" tabIndex={-1}>
       <div className="container">
         <SectionHeading
           eyebrow="THẾ GIỚI CỦA MẦM"
@@ -26,7 +26,7 @@ export function Journey() {
               <JourneyScene
                 chapter={chapter}
                 index={i}
-                onStart={(c) => start(c.title)}
+                onStart={() => start("Ôn thẻ từ mẫu")}
               />
             </Reveal>
           ))}

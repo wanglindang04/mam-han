@@ -1,8 +1,10 @@
-import type { CSSProperties } from "react";
+import { useMemo, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useLearner } from "./learner-context";
 import type { LessonSummary } from "./types";
 import { useMapViewport } from "./useMapViewport";
+import { WorldRouteLayer } from "./WorldRouteLayer";
+import { WorldScenery } from "./WorldScenery";
 import layout from "./world-map-layout.json";
 
 export function WorldMap({ lessons, selectedId, onSelect }: {
@@ -11,15 +13,24 @@ export function WorldMap({ lessons, selectedId, onSelect }: {
   onSelect: (id: string) => void;
 }) {
   const { copy } = useLearner();
-  const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
-  const pins = layout.pins.flatMap((pin) => {
-    const lesson = byId.get(pin.lessonId);
-    return lesson ? [{ ...pin, lesson }] : [];
-  });
+  const { pins, routes } = useMemo(() => {
+    const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
+    const pins = layout.pins.flatMap((pin) => {
+      const lesson = byId.get(pin.lessonId);
+      return lesson ? [{ ...pin, lesson }] : [];
+    });
+    const points = new Map(pins.map((pin) => [pin.lessonId, pin]));
+    const routes = layout.routes.flatMap(({ from, to, control1, control2 }) => {
+      const start = points.get(from);
+      const end = points.get(to);
+      return start && end ? [{ from: start, to: end, control1, control2, locked: end.lesson.state === "locked" }] : [];
+    });
+    return { pins, routes };
+  }, [lessons]);
   const selectedPoint = pins.find((pin) => pin.lessonId === selectedId) ?? layout.overview;
   const wide = window.matchMedia("(min-width: 60rem)").matches;
   const map = useMapViewport(wide ? layout.overview : selectedPoint);
-  const { src, compactSrc, width, height } = layout.landscape;
+  const { width, height } = layout.size;
 
   return (
     <div className="world-map">
@@ -38,16 +49,8 @@ export function WorldMap({ lessons, selectedId, onSelect }: {
         onLostPointerCapture={map.endDrag}
       >
         <div ref={map.scene} className="world-map__scene" style={{ "--world-zoom": map.zoom } as CSSProperties}>
-          <img
-            src={src}
-            srcSet={`${compactSrc} 960w, ${src} ${width}w`}
-            sizes="(max-width: 60rem) 760px, 1200px"
-            width={width}
-            height={height}
-            alt=""
-            decoding="async"
-            draggable={false}
-          />
+          <WorldScenery />
+          <WorldRouteLayer routes={routes} width={width} height={height} />
           {pins.map(({ x, y, lesson }) => (
             <button
               key={lesson.id}

@@ -1,67 +1,77 @@
-import { Link } from "react-router-dom";
-import { useState } from "react";
-import { useStudy } from "../learning/StudyProvider";
-import { Icon } from "../ui/Icon";
-import { Button } from "../ui/Button";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { TigerMark } from "../art/TigerMark";
+import { ButtonLink } from "../ui/ButtonLink";
+import { Icon } from "../ui/Icon";
+import { landingLinks } from "./landing-links";
+
 export function SiteHeader() {
-  const [menu, setMenu] = useState(false);
-  const { start } = useStudy();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 900px)");
+    const closeMenu = () => setMenuOpen(false);
+
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) closeMenu();
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      closeMenu();
+      toggle.current?.focus();
+    }
+
+    desktop.addEventListener("change", closeMenu);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      desktop.removeEventListener("change", closeMenu);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
+  const sectionLinks = landingLinks.map(({ to, label }) => (
+    <Link key={to} to={to} aria-current={to === `/${hash}` ? "location" : undefined} onClick={() => setMenuOpen(false)}>
+      {label}
+    </Link>
+  ));
+
   return (
-    <header className="site-header">
-      <nav className="nav-shell" aria-label="Điều hướng chính">
-        <Link to="/" className="brand" aria-label="Mầm Hán — Trang chủ">
-          <span className="brand-symbol">
-            <TigerMark />
-          </span>
-          <span>
-            Mầm Hán
-            <span className="brand-chinese" lang="zh-CN">
-              汉芽
-            </span>
-          </span>
+    <header className="site-header" ref={header}>
+      <nav className="nav-shell" aria-label="Điều hướng chính" onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+      }}>
+        <Link to="/" className="brand" aria-label="Mầm Hán — Trang chủ" onClick={() => setMenuOpen(false)}>
+          <span className="brand-symbol"><TigerMark /></span>
+          <span>Mầm Hán<span className="brand-chinese" lang="zh-CN">汉芽</span></span>
         </Link>
-        <div className="nav-desktop">
-          <a href="/#journey">Hành trình học</a>
-          <a href="/#method">Cách học</a>
-          <a href="/#practice">Góc luyện tập</a>
-          <Link to="/learn">Vào lớp</Link>
-        </div>
+        <div className="nav-desktop">{sectionLinks}</div>
         <div className="nav-actions">
-          <button className="nav-login" onClick={() => start()}>
-            Học thử
-          </button>
-          <Button size="sm" onClick={() => start()}>
-            Bắt đầu học
-          </Button>
+          <Link className="nav-account-link" to="/login">Đăng nhập</Link>
+          <ButtonLink size="sm" to="/learn">Vào lớp</ButtonLink>
           <button
+            ref={toggle}
+            type="button"
             className="icon-button mobile-toggle"
-            aria-label={menu ? "Đóng menu" : "Mở menu"}
-            aria-expanded={menu}
+            aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
+            aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            onClick={() => setMenu((v) => !v)}
+            onClick={() => setMenuOpen((open) => !open)}
           >
-            <Icon name={menu ? "close" : "menu"} />
+            <Icon name={menuOpen ? "close" : "menu"} />
           </button>
+        </div>
+        <div id="mobile-nav" className="mobile-nav" hidden={!menuOpen}>
+          {sectionLinks}
+          <Link to="/login" onClick={() => setMenuOpen(false)}>Đăng nhập</Link>
         </div>
       </nav>
-      {menu && (
-        <div id="mobile-nav" className="mobile-nav">
-          <Link to="/learn" onClick={() => setMenu(false)}>Vào lớp</Link>
-          <a href="/#journey" onClick={() => setMenu(false)}>
-            Hành trình học
-          </a>
-          <a href="/#method" onClick={() => setMenu(false)}>
-            Cách học
-          </a>
-          <a href="/#practice" onClick={() => setMenu(false)}>
-            Góc luyện tập
-          </a>
-          <Link to="/showcase" onClick={() => setMenu(false)}>
-            Thư viện component
-          </Link>
-        </div>
-      )}
     </header>
   );
 }

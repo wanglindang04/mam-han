@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { AcademyBrand } from "./AcademyBrand";
 import { ApiError, api, messageFor } from "./api";
 import { learnerCopy } from "./learner-copy";
-import { protectedPage } from "./learner-routes";
+import { isJourneyAttempt, protectedPage } from "./learner-routes";
 import type { LearnerContext } from "./learner-context";
 import type { LearnerPreferences, LearningProfile } from "./learner-settings";
 import { ResourceNotice } from "./ResourceNotice";
@@ -28,6 +28,7 @@ export function LearnerShell() {
   const locale = learner?.preferences?.uiLocale ?? "vi-VN";
   const copy = learnerCopy(locale);
   const page = protectedPage(location.pathname);
+  const mapVisible = page === "journey" || isJourneyAttempt(location.pathname, location.state);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -52,7 +53,7 @@ export function LearnerShell() {
   }
 
   return (
-    <div className={page === "journey" ? "academy academy--journey" : "academy"}>
+    <div className={mapVisible ? "academy academy--journey" : "academy"}>
       <header className="academy-header">
         <AcademyBrand />
         {learner && <>
@@ -65,10 +66,10 @@ export function LearnerShell() {
         </>}
       </header>
       <main id="main" className="academy-main">
-        {logoutError && <p role="alert" className={page === "journey" ? "academy-error world-shell-error" : "academy-error"}>{logoutError}</p>}
+        {logoutError && <p role="alert" className={mapVisible ? "academy-error world-shell-error" : "academy-error"}>{logoutError}</p>}
         {learner
           ? <Outlet context={{ learner, setPreferences, setLearningProfile } satisfies LearnerContext} />
-          : page === "journey"
+          : mapVisible
             ? <div className="world-loading"><ResourceNotice error={session.error} retry={session.reload} /></div>
             : <ResourceNotice error={session.error} retry={session.reload} />}
       </main>

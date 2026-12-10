@@ -1,0 +1,42 @@
+{
+  "mode": "built-in image_gen; transparent cutouts for scenery",
+  "styleReference": "public/art/painted/world-valley-print.webp",
+  "assets": {
+    "water": {
+      "prompt": "Original seamless square repeating ground texture for a quiet map sea. Uniform desaturated sea-glass teal #83a5a0 with sparse, low-contrast hand-drawn arcs arranged in loose staggered bands like woodblock ripples. The decorative ink arcs are just one shade lighter or darker than the paper. Flat uniform lighting to tile with no apparent seams, no vignette, no gradients, no clouds, no waves in perspective, no coastline, no islands, no objects, no foam and no typography. Medium-size simple arcs, mostly quiet negative space. This is a background texture that remains subordinate to separately rendered pieces. Matte hand-inked paper.",
+      "source": "assets/world-source/water.png",
+      "webp": "public/art/world/water.webp",
+      "transparent": false
+    },
+    "bank": {
+      "prompt": "Illustration-story game environment asset for Mầm Hán. The supplied original project illustration is a style reference only. A restrained handmade travel-atlas aesthetic: visibly hand-inked organic contours, broad matte flat gouache shapes, a little irregular hatching or paper tooth; no cinematic light, rendered gradients, gloss, intricate decorative noise, photorealism, text, labels, frame or watermark. Restrained colors: muted pale sage #a8b092, charcoal pine #52685d, warm paper #e8d8b3, tiny faded brick #9e6f52, desaturated slate teal accents. Three-quarter overhead view with the front plane facing the bottom of the screen, same visual scale and ink weight across the kit. Show the full object, horizontally centered with minimal transparent margin all around. Real transparent alpha, no painted background or cast shadow outside the object.\nStandalone rounded ground tile for a small river island. Wide irregular bean-shaped oval in a three-quarter overhead view, broken terraced olive edge with a short warm tan shore immediately below. Main top face is broad and bare parchment sand with a few small pale olive grass patches only. Almost flat center so independently drawn buildings and UI can be placed on it. No building, trees, trails, water, beach scenery, grass spikes, text or markers. Composition wide, about two times wider than tall.",
+      "source": "assets/world-source/bank.png",
+      "webp": "public/art/world/bank.webp",
+      "transparent": true
+    },
+    "gate": {
+      "prompt": "Illustration-story game environment asset for Mầm Hán. The supplied original project illustration is a style reference only. A restrained handmade travel-atlas aesthetic: visibly hand-inked organic contours, broad matte flat gouache shapes, a little irregular hatching or paper tooth; no cinematic light, rendered gradients, gloss, intricate decorative noise, photorealism, text, labels, frame or watermark. Restrained colors: muted pale sage #a8b092, charcoal pine #52685d, warm paper #e8d8b3, tiny faded brick #9e6f52, desaturated slate teal accents. Three-quarter overhead view with the front plane facing the bottom of the screen, same visual scale and ink weight across the kit. Show the full object, horizontally centered with minimal transparent margin all around. Real transparent alpha, no painted background or cast shadow outside the object.\nStandalone small single-storey East Asian timber entrance gate, wide opening underneath a deep muted pine tiled roof, two burnt-clay pillars and a single low cream stone step at the foot. Three-quarter overhead, facing view mostly front, compact recognizable silhouette. Full independent object with absolutely no ground platform, scenery, plants, courtyard, shadow or water. The object's ink texture is modest and matte.",
+      "source": "assets/world-source/gate.png",
+      "webp": "public/art/world/gate.webp",
+      "transparent": true
+    },
+    "school": {
+      "prompt": "Illustration-story game environment asset for Mầm Hán. The supplied original project illustration is a style reference only. A restrained handmade travel-atlas aesthetic: visibly hand-inked organic contours, broad matte flat gouache shapes, a little irregular hatching or paper tooth; no cinematic light, rendered gradients, gloss, intricate decorative noise, photorealism, text, labels, frame or watermark. Restrained colors: muted pale sage #a8b092, charcoal pine #52685d, warm paper #e8d8b3, tiny faded brick #9e6f52, desaturated slate teal accents. Three-quarter overhead view with the front plane facing the bottom of the screen, same visual scale and ink weight across the kit. Show the full object, horizontally centered with minimal transparent margin all around. Real transparent alpha, no painted background or cast shadow outside the object.\nStandalone small traditional learning pavilion with double doors, two simple lattice side windows and a slate pine tiled roof with slightly swept corners. A single cream stone step and subtle russet timber, no writing, no ground platform, no trees, no scenery, no open books, no people. Three-quarter overhead mostly from front. Simple editorial silhouette.",
+      "source": "assets/world-source/school.png",
+      "webp": "public/art/world/school.webp",
+      "transparent": true
+    },
+    "bridge": {
+      "prompt": "Illustration-story game environment asset for Mầm Hán. The supplied original project illustration is a style reference only. A restrained handmade travel-atlas aesthetic: visibly hand-inked organic contours, broad matte flat gouache shapes, a little irregular hatching or paper tooth; no cinematic light, rendered gradients, gloss, intricate decorative noise, photorealism, text, labels, frame or watermark. Restrained colors: muted pale sage #a8b092, charcoal pine #52685d, warm paper #e8d8b3, tiny faded brick #9e6f52, desaturated slate teal accents. Three-quarter overhead view with the front plane facing the bottom of the screen, same visual scale and ink weight across the kit. Show the full object, horizontally centered with minimal transparent margin all around. Real transparent alpha, no painted background or cast shadow outside the object.\nStandalone small gently arched wooden footbridge, runs from lower left to upper right in the image, entirely visible in diagonal three-quarter overhead view. One continuous cream plank walkway with desaturated clay railings, broad readable silhouette, little plank detailing. No land, stone platforms, water, plants, figures, floating base, or scenery.",
+      "source": "assets/world-source/bridge.png",
+      "webp": "public/art/world/bridge.webp",
+      "transparent": true
+    },
+    "shore": {
+      "prompt": "Illustration-story game environment asset for Mầm Hán. The supplied original project illustration is a style reference only. A restrained handmade travel-atlas aesthetic: visibly hand-inked organic contours, broad matte flat gouache shapes, a little irregular hatching or paper tooth; no cinematic light, rendered gradients, gloss, intricate decorative noise, photorealism, text, labels, frame or watermark. Restrained colors: muted pale sage #a8b092, charcoal pine #52685d, warm paper #e8d8b3, tiny faded brick #9e6f52, desaturated slate teal accents. Three-quarter overhead view with the front plane facing the bottom of the screen, same visual scale and ink weight across the kit. Show the full object, horizontally centered with minimal transparent margin all around. Real transparent alpha, no painted background or cast shadow outside the object.\nStandalone little scenery cluster for a hand-drawn map: exactly three uneven blue-grey river stones resting together and a sparse tuft of bent olive reeds at their side. A bottomward three-quarter view, one visually connected compact silhouette with no decorative island platform, water or shadow. Forest green outlines and flat muted color. Easy to read when small.",
+      "source": "assets/world-source/shore.png",
+      "webp": "public/art/world/shore.webp",
+      "transparent": true
+    }
+  }
+}

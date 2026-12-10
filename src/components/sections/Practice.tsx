@@ -45,7 +45,7 @@ export function Practice() {
     setVoiceNote("Đang đọc từ tiếng Trung…");
   }
   return (
-    <section id="practice" className="practice-section section-space">
+    <section id="practice" className="practice-section section-space" tabIndex={-1}>
       <div className="container practice-grid">
         <Reveal className="practice-copy">
           <SectionHeading
@@ -68,7 +68,7 @@ export function Practice() {
               Ôn lại, để kiến thức bén rễ
             </span>
           </div>
-          <Button onClick={() => start()}>Bắt đầu phiên học thử</Button>
+          <Button onClick={() => start("Ôn 3 thẻ từ")}>Ôn 3 thẻ từ</Button>
           <p className="local-progress" aria-live="polite">
             {completed
               ? `Bạn đã hoàn thành ${completed} phiên học trên thiết bị này.`

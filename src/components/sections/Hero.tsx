@@ -1,11 +1,9 @@
 import { PaintedScene } from "../art/PaintedScene";
 import { Icon } from "../ui/Icon";
-import { Button } from "../ui/Button";
-import { useStudy } from "../learning/StudyProvider";
+import { ButtonLink } from "../ui/ButtonLink";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 export function Hero() {
-  const { start } = useStudy();
   const reduced = useReducedMotion();
   return (
     <section className="adventure-hero">
@@ -38,15 +36,14 @@ export function Hero() {
             Từ lời chào đầu tiên đến những câu chuyện của riêng bạn. Cùng Mầm
             khám phá tiếng Trung qua từng chặng phiêu lưu.
           </p>
-          <Button onClick={() => start()} className="adventure-start">
-            Gieo mầm đầu tiên <Icon name="leaf" size={20} />
-          </Button>
-          <p className="hero-small-note">
-            <Link to="/trial" className="hero-trial-link">Học thử 3 câu khi chưa có tài khoản</Link>
-          </p>
-          <a href="#journey" className="hero-explore-link">
-            Khám phá thế giới của Mầm <Icon name="chevron" size={17} />
-          </a>
+          <div className="hero-actions">
+            <ButtonLink to="/trial" className="adventure-start">
+              Học thử 3 câu <Icon name="leaf" size={20} />
+            </ButtonLink>
+            <Link to="/#journey" className="hero-explore-link">
+              Xem lộ trình <Icon name="chevron" size={17} />
+            </Link>
+          </div>
         </motion.div>
       </div>
       <div className="hero-bottom-note">

@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { api, messageFor } from "./api";
 import { ExerciseStep } from "./ExerciseStep";
 import { useLearner } from "./learner-context";
+import { isJourneyAttempt } from "./learner-routes";
 import type { AnswerFeedback, Attempt } from "./types";
 
 export function LessonPlayer({ attempt }: { attempt: Attempt }) {
@@ -11,6 +12,7 @@ export function LessonPlayer({ attempt }: { attempt: Attempt }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const { pathname, state } = useLocation();
   const { locale, copy } = useLearner();
   const exercises = attempt.exercises.filter((exercise) => exercise.answer === null);
   const current = exercises[index];
@@ -23,7 +25,7 @@ export function LessonPlayer({ attempt }: { attempt: Attempt }) {
     setError("");
     try {
       await api(`/attempts/${attempt.id}/submit`, { method: "POST" });
-      navigate(resultPath, { replace: true });
+      navigate(resultPath, { replace: true, state });
     } catch (cause) {
       setError(messageFor(cause, locale));
       setBusy(false);
@@ -32,7 +34,7 @@ export function LessonPlayer({ attempt }: { attempt: Attempt }) {
 
   return (
     <section className="academy-player">
-      <Link to="/learn">{copy.backToJourney}</Link>
+      {!isJourneyAttempt(pathname, state) && <Link to="/learn">{copy.backToJourney}</Link>}
       <h1 lang="vi">{attempt.title}</h1>
       <p id="lesson-progress">{copy.answered(answered, attempt.exercises.length)}</p>
       <progress value={answered} max={attempt.exercises.length} aria-labelledby="lesson-progress" />

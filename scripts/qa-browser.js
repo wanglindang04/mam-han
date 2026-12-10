@@ -42,17 +42,28 @@ async (page) => {
       animations: "disabled",
     });
   }
-  await page.getByRole("button", { name: "Mở menu", exact: true }).click();
-  assert(await page.locator("#mobile-nav").isVisible(), "Menu mobile mở");
-  await page
-    .locator("#mobile-nav")
-    .getByRole("link", { name: "Hành trình học", exact: true })
-    .click();
+  const menuToggle = page.getByRole("button", { name: "Mở menu", exact: true });
+  const menu = page.locator("#mobile-nav");
+  await menuToggle.click();
+  assert(await menu.isVisible(), "Menu mobile mở");
+  assert(await menu.getByRole("link", { name: "Đăng nhập" }).getAttribute("href") === "/login", "Mobile có đường vào trang đăng nhập");
+  await page.keyboard.press("Escape");
+  assert(!(await menu.isVisible()) && await menuToggle.evaluate((element) => document.activeElement === element),
+    "Escape đóng menu và trả focus");
+  await menuToggle.click();
+  await page.evaluate(() => { window.landingNavCheck = true; });
+  await menu.getByRole("link", { name: "Lộ trình", exact: true }).click();
+  await page.waitForFunction(() => document.activeElement?.id === "journey");
   assert(
-    !(await page.locator("#mobile-nav").count()),
-    "Menu đóng sau điều hướng",
+    !(await menu.isVisible()) && await page.evaluate(() => window.landingNavCheck === true),
+    "Mục Lộ trình đóng menu và cuộn trong SPA",
   );
   await page.setViewportSize({ width: 1440, height: 1000 });
+  const header = page.getByRole("navigation", { name: "Điều hướng chính" });
+  assert(await header.getByRole("link", { name: "Vào lớp" }).getAttribute("href") === "/learn", "Vào lớp dẫn đến hành trình có tài khoản");
+  assert(await header.getByRole("link", { name: "Đăng nhập" }).isVisible(), "Desktop có nút đăng nhập riêng");
+  assert(await header.getByRole("link", { name: "Lộ trình" }).getAttribute("aria-current") === "location", "Menu đánh dấu mục đang chọn");
+  assert(await page.getByRole("link", { name: "Học thử 3 câu", exact: true }).getAttribute("href") === "/trial", "CTA học thử dẫn đến bài 3 câu");
   await page.getByRole("radio", { name: "HSK 3", exact: true }).check();
   assert(
     await page
@@ -96,7 +107,8 @@ async (page) => {
     (await practice.locator("[role=status]").innerText()).length > 0,
     "Nghe phát âm có phản hồi trạng thái",
   );
-  await page.getByRole("button", { name: "Gieo mầm đầu tiên" }).click();
+  const flashcardButton = practice.getByRole("button", { name: "Ôn 3 thẻ từ", exact: true });
+  await flashcardButton.click();
   const dialog = page.getByRole("dialog");
   assert(await dialog.isVisible(), "CTA mở dialog");
   assert(
@@ -118,12 +130,10 @@ async (page) => {
   await page.keyboard.press("Escape");
   assert(!(await dialog.isVisible()), "Escape đóng dialog");
   assert(
-    await page
-      .getByRole("button", { name: "Gieo mầm đầu tiên" })
-      .evaluate((e) => document.activeElement === e),
+    await flashcardButton.evaluate((e) => document.activeElement === e),
     "Đóng dialog trả focus về CTA",
   );
-  await page.getByRole("button", { name: "Gieo mầm đầu tiên" }).click();
+  await flashcardButton.click();
   await dialog.getByRole("button", { name: "Xem đáp án", exact: true }).click();
   await dialog
     .getByRole("button", { name: "Cần ôn thêm", exact: true })

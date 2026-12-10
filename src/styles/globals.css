@@ -157,20 +157,13 @@
   align-items: center;
   gap: 28px;
 }
-.nav-desktop a,
-.nav-login {
+.nav-desktop a {
   font-size: 14px;
   font-weight: 600;
   transition: color var(--motion-fast);
 }
-.nav-desktop a:hover,
-.nav-login:hover {
+.nav-desktop a:hover {
   color: var(--color-jade);
-}
-.nav-login {
-  border: 0;
-  background: none;
-  padding: 10px 0;
 }
 .nav-actions {
   gap: 24px;
@@ -1300,9 +1293,6 @@
   }
   .nav-actions {
     gap: 15px;
-  }
-  .nav-login {
-    display: none;
   }
   .brand-chinese {
     display: none;

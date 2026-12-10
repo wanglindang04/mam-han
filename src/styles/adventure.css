@@ -2,11 +2,9 @@
 .site-v2 {
   overflow: clip;
 }
-.hero-trial-link {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
 .site-v2 .site-header {
+  position: sticky;
+  top: 0;
   padding-top: 16px;
 }
 .site-v2 .nav-shell {
@@ -33,16 +31,35 @@
   display: none;
 }
 .site-v2 .nav-desktop {
-  gap: 24px;
+  gap: 0.25rem;
 }
-.site-v2 .nav-desktop a {
+.site-v2 .nav-desktop a,
+.site-v2 .nav-account-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-control);
   font-size: 15px;
   font-weight: 800;
-  color: #7c8994;
+  color: var(--color-muted);
+  white-space: nowrap;
 }
-.site-v2 .nav-login {
+.site-v2 .nav-account-link {
+  color: var(--color-jade-dark);
+}
+.site-v2 .nav-desktop a:hover,
+.site-v2 .nav-account-link:hover,
+.site-v2 .nav-desktop a[aria-current="location"],
+.site-v2 .mobile-nav a[aria-current="location"] {
+  background: var(--color-mint);
+  color: var(--color-jade-dark);
+}
+.site-v2 .mobile-nav[hidden] {
   display: none;
 }
+.site-v2 .mobile-nav a { font-weight: 800; }
+.site-v2 :is(main, section)[tabindex="-1"]:focus { outline: none; }
 .site-v2 .nav-actions {
   gap: 8px;
 }
@@ -105,10 +122,11 @@
   line-height: 1.9;
   max-width: 465px;
 }
-.hero-small-note {
-  font-size: 13px;
-  color: var(--color-muted);
-  margin-top: 16px;
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
 }
 .hero-explore-link {
   display: inline-flex;
@@ -117,7 +135,7 @@
   font-size: 15px;
   font-weight: 800;
   color: var(--color-jade);
-  margin-top: 26px;
+  min-height: 44px;
 }
 .hero-explore-link:hover {
   text-decoration: underline;
@@ -658,9 +676,6 @@
   .site-v2 .nav-shell {
     gap: 15px;
   }
-  .site-v2 .nav-desktop {
-    gap: 17px;
-  }
   .site-v2 .nav-desktop a {
     font-size: 14px;
   }
@@ -700,6 +715,10 @@
   .realm-copy > p:not(.realm-hanzi) {
     font-size: 17px;
   }
+}
+@media (max-width: 899px) {
+  .site-v2 .nav-account-link { display: none; }
+  .site-v2 .mobile-toggle { width: 44px; height: 44px; }
 }
 @media (max-width: 899px) {
   .site-v2 .nav-shell {
@@ -869,12 +888,12 @@
     height: 38px;
   }
   .site-v2 .nav-actions > .button {
-    min-height: 37px;
+    min-height: 44px;
     font-size: 12px;
     padding: 9px 14px;
   }
   .site-v2 .nav-actions {
-    gap: 3px;
+    gap: 6px;
   }
   .adventure-hero {
     margin-top: -74px;
@@ -937,13 +956,9 @@
     font-size: 16px;
     padding: 13px 25px;
   }
-  .hero-small-note {
-    font-size: 12px;
-    margin-top: 14px;
-  }
+  .hero-actions { justify-content: center; }
   .hero-explore-link {
     font-size: 14px;
-    margin-top: 22px;
   }
   .hero-bottom-note {
     position: static;

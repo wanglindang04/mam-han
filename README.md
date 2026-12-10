@@ -15,7 +15,7 @@ npm start --prefix backend
 
 Mở terminal khác chạy `npm run dev`. Vào `http://127.0.0.1:3000/learn` để tạo tài khoản, chọn mục tiêu mỗi ngày và học bài **Tự giới thiệu**. Mục **Cài đặt** cho phép đổi ngôn ngữ lớp học và cách hiển thị thẻ ôn. Các câu được chấm trên server, kết quả và XP lưu trong PostgreSQL. API chạy ở cổng 3001, tài liệu OpenAPI ở `http://127.0.0.1:3001/docs/openapi.json`.
 
-Mục **Học thử 3 câu khi chưa có tài khoản** trên landing dẫn tới `/trial`. Trình duyệt giữ phiên học thử trong 24 giờ. Đăng ký hoặc đăng nhập trên cùng trình duyệt sẽ lưu bài thử đã hoàn tất vào tài khoản.
+Mục **Học thử 3 câu** trên landing dẫn tới `/trial`. Trình duyệt giữ phiên học thử trong 24 giờ. Đăng ký hoặc đăng nhập trên cùng trình duyệt sẽ lưu bài thử đã hoàn tất vào tài khoản.
 
 Production phục vụ `dist/` từ static host, proxy `/api/` tới NestJS trên cùng origin và cấu hình fallback các đường dẫn SPA về `index.html`. Đặt `WEB_ORIGIN` theo HTTPS origin công khai và chạy migration trong bước phát hành. Landing và showcase cũng chạy độc lập trên static hosting.
 
@@ -92,7 +92,7 @@ Khi chuyển sang project khác, mang theo `src/styles/tokens.css`, `src/styles/
 
 ## Hành vi và giới hạn
 
-- Trên landing, chọn HSK 1–6 cập nhật nội dung chapter và các nút trải nghiệm mở bộ ba từ mẫu. Mục **Vào lớp** dẫn đến luồng học có tài khoản.
+- Trên landing, chọn HSK 1–6 cập nhật các chặng giới thiệu. **Ôn từ mẫu** mở bộ ba thẻ từ. **Học thử 3 câu** mở bài khách, còn **Vào lớp** dẫn đến luồng học có tài khoản.
 - Review mẫu trên landing yêu cầu xem đáp án rồi tự đánh giá. Từ chưa nhớ quay lại trong phiên, số phiên hoàn tất lưu ở localStorage `mam-han-study-v1`. Queue có tài khoản nằm ở `/review`, xem trạng thái SRS trong [checklist](docs/PROGRESS.md).
 - Không có thao tác ghi dữ liệu lên MaruMori trong ứng dụng. Không lưu hoặc dùng credential tham chiếu trong source.
 - Phát âm dùng Web Speech API, ưu tiên voice zh-CN; nếu thiết bị thiếu giọng đọc sẽ hiện thông báo. Browser QA xác minh phản hồi UI, không xác minh âm thanh thực tế.

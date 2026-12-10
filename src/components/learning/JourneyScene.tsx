@@ -44,7 +44,7 @@ export function JourneyScene({
           {chapter.minutes} phút cho một khám phá mới
         </div>
         <Button variant="secondary" onClick={() => onStart(chapter)}>
-          Khám phá chương này <Icon name="play" size={14} />
+          Ôn từ mẫu <Icon name="play" size={14} />
         </Button>
       </div>
     </article>

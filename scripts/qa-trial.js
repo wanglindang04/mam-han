@@ -11,7 +11,7 @@ async (page) => {
   await page.goto(base);
   const email = await page.evaluate(() => sessionStorage.getItem("mam-han-qa-email")) ?? `trial-qa-${Date.now()}@example.com`;
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.getByRole("link", { name: "Học thử 3 câu khi chưa có tài khoản", exact: true }).click();
+  await page.getByRole("link", { name: "Học thử 3 câu", exact: true }).click();
   await heading("Học thử tiếng Trung").waitFor();
   assert(page.url().endsWith("/trial"), "Landing leads to the guest trial");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Trial fits at 360px");

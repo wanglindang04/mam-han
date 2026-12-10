@@ -13,7 +13,7 @@ export default function Home() {
     <StudyProvider>
       <div className="site-v2">
         <SiteHeader />
-        <main id="main">
+        <main id="main" tabIndex={-1}>
           <Hero />
           <Method />
           <Journey />

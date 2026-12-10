@@ -3,7 +3,7 @@ import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
 export function Method() {
   return (
-    <section id="method" className="discovery-method container">
+    <section id="method" className="discovery-method container" tabIndex={-1}>
       <SectionHeading
         eyebrow="CÁCH CHÚNG MÌNH HỌC"
         title="Hiểu từng chút. Nhớ thật lâu."

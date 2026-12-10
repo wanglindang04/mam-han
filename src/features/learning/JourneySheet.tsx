@@ -23,7 +23,9 @@ export function JourneySheet({ panel, home, active, pending, error, onClose, onS
 
   useEffect(() => {
     const element = dialog.current;
-    if (panel && element && !element.open) element.showModal();
+    if (!element) return;
+    if (panel && !element.open) element.showModal();
+    else if (!panel && element.open) element.close();
   }, [panel]);
 
   return (

@@ -28,9 +28,11 @@ export function JourneyWorkspace({ home }: { home: LearningHome }) {
       const { attemptId } = await api<{ attemptId: string }>(
         `/lessons/${encodeURIComponent(lessonId)}/attempts`, { method: "POST" },
       );
-      navigate(`/lesson/attempt/${attemptId}`);
+      setPanel(undefined);
+      navigate(`/lesson/attempt/${attemptId}`, { state: { fromJourney: true } });
     } catch (cause) {
       setError(messageFor(cause, locale));
+    } finally {
       setPending(undefined);
     }
   }

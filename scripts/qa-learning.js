@@ -13,7 +13,7 @@ async (page) => {
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("http://127.0.0.1:3000/");
-  await page.getByRole("link", { name: "Vào lớp" }).click();
+  await page.getByRole("navigation", { name: "Điều hướng chính" }).getByRole("link", { name: "Vào lớp" }).click();
   await heading("Đăng nhập").waitFor();
   assert(page.url().endsWith("/login"), "Guest redirected to sign in");
   await page.getByRole("link", { name: "Tạo tài khoản" }).click();
@@ -71,6 +71,7 @@ async (page) => {
 
   await button("Nộp bài").click();
   await heading("Đã hoàn thành bài học!").waitFor();
+  assert(await page.getByRole("dialog", { name: "Kết quả" }).isVisible(), "Result stays above the journey map");
   assert(await page.getByText("+40 XP", { exact: true }).isVisible(), "Result shows authoritative XP");
   await page.getByRole("link", { name: "Xem thẻ đến hạn" }).click();
   await heading("Thẻ đến hạn").waitFor();

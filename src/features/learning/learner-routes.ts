@@ -11,3 +11,9 @@ export function protectedPage(pathname: string) {
 export function learnerReturnPath(path: unknown) {
   return typeof path === "string" && protectedPage(path) ? path : "/learn";
 }
+
+export function isJourneyAttempt(pathname: string, state: unknown) {
+  const page = protectedPage(pathname);
+  return (page === "lesson" || page === "result") &&
+    typeof state === "object" && state !== null && "fromJourney" in state && state.fromJourney === true;
+}

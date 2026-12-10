@@ -1,8 +1,6 @@
-import { useStudy } from "../learning/StudyProvider";
-import { Button } from "../ui/Button";
+import { ButtonLink } from "../ui/ButtonLink";
 import { PaintedScene } from "../art/PaintedScene";
 export function CTA() {
-  const { start } = useStudy();
   return (
     <section className="adventure-cta container">
       <div>
@@ -12,7 +10,7 @@ export function CTA() {
           <br />
           bắt đầu từ đây.
         </h2>
-        <Button onClick={() => start()}>Cùng Mầm bắt đầu</Button>
+        <ButtonLink to="/learn">Vào lớp</ButtonLink>
       </div>
       <PaintedScene variant="river" alt="Phố đèn lồng bên dòng sông" />
     </section>
