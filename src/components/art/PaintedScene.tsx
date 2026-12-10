@@ -14,7 +14,7 @@ export function PaintedScene({
     <div className={`painted-scene painted-${variant} ${className}`}>
       {/* Local illustration. Layout and movement belong to the React wrapper. */}
       <img
-        src={`/art/painted/${variant}.webp`}
+        src={`/art/painted/${variant}-tiger.webp`}
         width={variant === "hero" ? 1536 : 1024}
         height="1024"
         alt={alt}

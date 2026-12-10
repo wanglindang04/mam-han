@@ -1,5 +1,7 @@
 # Bằng chứng và ảnh đối chiếu
 
+Linh vật hiện tại là **Tiểu Hổ**. Bộ `implementation-*.png`, `showcase-*.png` và `redesign-*.png` đã được chụp lại sau khi thay bốn tranh, icon và favicon. [Icon tiểu hổ](tiger-mark.png), [kiểm tra asset runtime](tiger-assets.json). Ảnh `v2-*.png` là lịch sử trước khi đổi linh vật, không phải giao diện đang chạy.
+
 Kết quả QA hiện tại được chạy trên **React + Vite SPA build tĩnh**. Các ảnh reference giữ nguyên; bộ implementation giữ thiết kế phiên bản 2. Báo cáo riêng về routing/static hosting: `spa-results.json`.
 
 `implementation-*.png`, `showcase-*.png` và `qa-results.json` hiện là **phiên bản thiết kế 2**: tranh riêng, Nunito, khung hữu cơ và journey xen kẽ. File `v2-*.png` là bản chụp trung gian trong quá trình chỉnh; nên xem các ảnh implementation hiện tại. Script decode lazy image trước khi chụp toàn trang.

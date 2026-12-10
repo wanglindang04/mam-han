@@ -2,7 +2,7 @@
 
 Thư viện React component nội bộ cho website học tiếng Trung, lấy cảm hứng từ cách MaruMori sử dụng minh họa, hình khối mềm và hành trình học. Giao diện là **React + Vite SPA tĩnh**, viết bằng TypeScript/TSX. Thương hiệu, tranh, SVG, nội dung mẫu và logic tương tác được tạo riêng cho dự án.
 
-Phiên bản giao diện thứ hai thay hero SVG phẳng bằng tranh riêng có chiều sâu, thay grid card trên landing bằng `JourneyScene` ảnh/chữ xen kẽ, dùng Nunito và biểu tượng thỏ. `JourneyCard` vẫn có trong showcase như một pattern gọn. Không sử dụng ảnh hoặc mascot của MaruMori.
+Phiên bản giao diện thứ hai thay hero SVG phẳng bằng tranh riêng có chiều sâu, thay grid card trên landing bằng `JourneyScene` ảnh/chữ xen kẽ, dùng Nunito. Linh vật hiện tại là **Tiểu Hổ**: bé hổ vàng cam, tai tròn, vằn nâu, khăn đỏ và ba lô xanh; có mặt trong cả bốn tranh, navigation, footer, favicon và trạng thái hoàn thành. `JourneyCard` vẫn có trong showcase như một pattern gọn. Không sử dụng ảnh hoặc mascot của MaruMori.
 
 ## Chạy dự án
 
@@ -74,7 +74,7 @@ Khi chuyển sang project khác, mang theo `src/styles/tokens.css`, `src/styles/
 - Không có thao tác ghi dữ liệu lên MaruMori trong ứng dụng. Không lưu hoặc dùng credential tham chiếu trong source.
 - Phát âm dùng Web Speech API, ưu tiên voice zh-CN; nếu thiết bị thiếu giọng đọc sẽ hiện thông báo. Browser QA xác minh phản hồi UI, không xác minh âm thanh thực tế.
 - Animation CSS dùng transform/opacity, Reveal dùng Motion. Reduced motion tắt floating và transition. Nội dung Reveal không bị ẩn trong HTML ban đầu.
-- Ba phong cảnh hiện tại là ba tranh khác nhau, được tạo bằng built-in imagegen; nguồn PNG ở `assets/painted-source`, WebP tối ưu ở `public/art/painted`. Prompt đầy đủ ở `public/art/painted/prompts.json`. `node scripts/prepare-painted-art.mjs` tạo lại WebP từ nguồn. SVG v1 giữ trong showcase để đối chiếu; `node scripts/generate-art.mjs` chỉ sinh lại bộ SVG v1.
+- Ba phong cảnh hiện tại là ba tranh khác nhau, được sửa bằng built-in imagegen để cùng dùng linh vật Tiểu Hổ; nguồn `*-tiger-source.png` ở `assets/painted-source`, WebP `*-tiger.webp` ở `public/art/painted`. Prompt đầy đủ ở `public/art/painted/prompts.json`. `node scripts/prepare-painted-art.mjs` tạo lại WebP từ nguồn. SVG phong cảnh v1 giữ trong showcase để đối chiếu; `node scripts/generate-art.mjs` chỉ sinh lại bộ SVG v1.
 
 ## Kiểm thử trình duyệt
 

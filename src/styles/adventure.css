@@ -615,11 +615,16 @@
   border-radius: 40% 50% 45% 48%;
   overflow: hidden;
 }
-.review-rabbit {
+.review-tiger {
   display: block;
   width: 120px;
   height: 132px;
   margin: 10px auto 25px;
+}
+.showcase-art > .tiger-mark {
+  width: 140px;
+  height: 154px;
+  margin: auto;
 }
 @keyframes leaf-drift {
   0%,

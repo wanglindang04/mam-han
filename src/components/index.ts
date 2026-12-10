@@ -6,7 +6,7 @@ export { SectionHeading } from "./ui/SectionHeading";
 export { Landscape } from "./art/Landscape";
 export { Sprout } from "./art/Sprout";
 export { PaintedScene } from "./art/PaintedScene";
-export { RabbitMark } from "./art/RabbitMark";
+export { TigerMark } from "./art/TigerMark";
 export { JourneyScene } from "./learning/JourneyScene";
 export { Reveal } from "./motion/Reveal";
 export { LevelPicker } from "./learning/LevelPicker";

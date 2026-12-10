@@ -2,6 +2,8 @@
 
 ## Stack hiện tại: React + Vite SPA tĩnh
 
+Linh vật hiện tại: **Tiểu Hổ**. `TigerMark` là SVG dùng chung ở navigation/footer/review; `PaintedScene` dùng bốn file `*-tiger.webp`. Nhân vật, nguồn PNG, WebP, favicon và showcase đã cập nhật đồng bộ. Xem `ASSETS.md` và prompt edit để biết nguồn ảnh. Các nhắc đến linh vật cũ ở đặc tả lịch sử bên dưới không áp dụng cho UI hiện tại.
+
 Theo yêu cầu chuyển đổi, Next.js đã được gỡ. Các phần mô tả Next.js bên dưới chỉ là lịch sử thiết kế ban đầu, không phải hướng dẫn chạy hiện tại.
 
 ```text
@@ -19,14 +21,14 @@ dist/                    Chỉ HTML, CSS, JS, ảnh, font và cấu hình fallba
 
 Điều hướng dùng `react-router-dom`, không import API Next.js. Tài nguyên `public/` được copy vào dist; font self-host được Vite bundle. Logic học tiếp tục chạy ở trình duyệt và localStorage. Không có SSR, API routes hoặc server runtime. Build tích hợp kiểm tra TypeScript trước khi bundle. Hướng dẫn dùng hiện tại nằm trong README.
 
-> Cập nhật sau phản hồi thiết kế: phần đặc tả ban đầu được giữ bên dưới làm lịch sử. Giao diện hiện tại dùng bổ sung `PaintedScene`, `RabbitMark`, `JourneyScene` và `src/app/adventure.css`. Token đang chạy nằm trong `src/styles/tokens.css`; các mã màu của đặc tả v1 bên dưới đã được thay.
+> Cập nhật sau phản hồi thiết kế: phần đặc tả ban đầu được giữ bên dưới làm lịch sử. Giao diện hiện tại dùng bổ sung `PaintedScene`, `TigerMark`, `JourneyScene` và `src/styles/adventure.css`. Token đang chạy nằm trong `src/styles/tokens.css`; các mã màu của đặc tả v1 bên dưới đã được thay.
 
 ## Lịch sử điều chỉnh thiết kế phiên bản 2 (trước khi chuyển Vite)
 
 - React/TSX + Next.js được giữ. `src/app/page.tsx` compose Hero → Method → Journey → Practice → CTA.
 - `PaintedScene`: typed variant `hero | valley | river | mountain`, alt, eager; chứa ảnh WebP local. CSS wrapper làm hình cắt, layout và hover. Hero high priority, các vùng khác lazy load.
 - `JourneyScene`: chapter, index, onStart. Bố cục ảnh/chữ xen kẽ ở desktop, xếp dọc mobile. Không dựng hành trình bằng ba card cùng một hình đổi palette nữa.
-- `RabbitMark`: SVG tự viết; navigation, footer, review success. Sprout v1 vẫn export để đối chiếu trong showcase.
+- `TigerMark`: SVG tự viết; navigation, footer, review success và showcase. Sprout v1 vẫn export cho khả năng dùng lại component cũ, không còn hiển thị trong showcase.
 - Method giữ details/summary native, bổ sung ví dụ thanh điệu, tách nghĩa 日 + 月 = 明 và preview ôn tập bằng HTML/SVG.
 - Font Nunito Variable self-host, OFL-1.1. Ink `#34424c`, muted `#657783`, jade `#278b83`, paper `#fbfcfe`. Tranh dùng màu xanh ngọc/cam tự nhiên; không thêm gradient trang trí UI.
 - Tranh có nguồn PNG và prompt riêng, được tạo bằng built-in imagegen, không lấy từ reference. Xem `ASSETS.md`.

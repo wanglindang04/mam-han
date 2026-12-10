@@ -6,15 +6,16 @@ Phiên bản 2 dùng tranh raster được tạo riêng bằng **built-in imageg
 
 | Asset | Nội dung | Nơi sử dụng |
 |---|---|---|
-| `public/art/painted/hero.webp` | Thỏ đọc sách trên cành cây, núi đá vôi và sông xanh | Hero |
-| `public/art/painted/valley.webp` | Trường học nhỏ giữa rừng tre | JourneyScene, JourneyCard |
-| `public/art/painted/river.webp` | Phố đèn lồng, cầu đá và thuyền nhỏ | JourneyScene, JourneyCard, CTA |
-| `public/art/painted/mountain.webp` | Đảo núi, đường mòn, đình trà và thác | JourneyScene, JourneyCard |
-| `src/components/art/RabbitMark.tsx` | Biểu tượng đầu thỏ SVG tự viết | Navigation, footer, review success |
+| `public/art/painted/hero-tiger.webp` | Tiểu hổ đọc sách trên cành cây, núi đá vôi và sông xanh | Hero |
+| `public/art/painted/valley-tiger.webp` | Tiểu hổ trước trường học giữa rừng tre | JourneyScene, JourneyCard |
+| `public/art/painted/river-tiger.webp` | Tiểu hổ ngồi thuyền dưới cầu đèn lồng | JourneyScene, JourneyCard, CTA |
+| `public/art/painted/mountain-tiger.webp` | Tiểu hổ khám phá đường núi, đình trà và thác | JourneyScene, JourneyCard |
+| `src/components/art/TigerMark.tsx` | Biểu tượng đầu tiểu hổ SVG tự viết | Navigation, footer, review success, showcase |
+| `public/icon.svg` | Favicon tiểu hổ theo cùng thiết kế SVG | Browser tab |
 
-Nguồn PNG giữ ở `assets/painted-source/`; không ship các file PNG lớn qua public. WebP hiện khoảng 353–461 KiB mỗi ảnh. Hero tải ưu tiên cao; các cảnh bên dưới lazy load. `PaintedScene` tách raster khỏi hình cắt và layout; React/CSS dựng khung hữu cơ, layer nền và lá chuyển động.
+Nguồn PNG `*-tiger-source.png` giữ ở `assets/painted-source/`; không ship các file PNG lớn qua public. WebP hiện khoảng 309–361 KiB mỗi ảnh. Hero tải ưu tiên cao; các cảnh bên dưới lazy load. `PaintedScene` tách raster khỏi hình cắt và layout; React/CSS dựng khung hữu cơ, layer nền và lá chuyển động. Tên file mới tránh dùng cache ảnh linh vật cũ sau triển khai.
 
-Prompt và chế độ tạo được ghi đầy đủ tại `public/art/painted/prompts.json`. Brief chung: tranh gouache phong cách bối cảnh hoạt hình, bóng xanh ngọc và nắng cam, nhân vật thỏ nguyên bản, bối cảnh Trung Quốc, không chữ/UI/logo. Không dùng ảnh MaruMori làm input. Các tranh là output AI tạo cho dự án; giấy phép MIT dành cho SVG tự viết bên dưới không được dùng để tuyên bố quyền độc quyền đối với tranh sinh.
+Prompt và chế độ tạo được ghi đầy đủ tại `public/art/painted/prompts.json`. Dùng **built-in imagegen, chế độ edit**: chỉ thay nhân vật bằng tiểu hổ, giữ bối cảnh, góc nhìn và chất liệu gouache của tranh dự án. Hero được sửa trước để làm mẫu nhân vật cho ba tranh còn lại. Đặc điểm chung: lông vàng cam, vằn nâu sẫm, tai tròn, mõm kem, khăn đỏ và túi xanh; cảnh sông giữ áo xanh của người du hành. Không dùng ảnh MaruMori làm input. Bộ thỏ trước đây được lưu trong lịch sử Git tại commit `5b631c9`, đã gỡ khỏi public và nguồn hiện tại. Các tranh là output AI tạo cho dự án; giấy phép MIT dành cho SVG tự viết bên dưới không được dùng để tuyên bố quyền độc quyền đối với tranh sinh.
 
 Font **Nunito Variable** được self-host qua package `@fontsource-variable/nunito`, SIL Open Font License 1.1. Bản giấy phép nằm trong `node_modules/@fontsource-variable/nunito/LICENSE`. Không có request đến Google Fonts từ trình duyệt.
 
@@ -25,8 +26,7 @@ Font **Nunito Variable** được self-host qua package `@fontsource-variable/nu
 | `public/art/valley.svg` | Landscape valley, Hero, JourneyCard | Vector nguyên bản được tạo trong dự án |
 | `public/art/river.svg` | Landscape river, JourneyCard | Biến thể palette của tranh nguyên bản |
 | `public/art/mountain.svg` | Landscape mountain, JourneyCard | Biến thể palette của tranh nguyên bản |
-| `public/art/sprout.svg` | Sprout, Hero, Method, ReviewSession | Linh vật mầm cây nguyên bản; không phải mascot gấu trúc đỏ |
-| `public/icon.svg` | Site favicon | Biểu tượng lá nguyên bản |
+| `public/art/sprout.svg` | Sprout (component cũ, không xuất hiện trong trang hiện tại) | Linh vật mầm cây nguyên bản của bản v1 |
 | `src/components/ui/Icon.tsx` | 15 UI icons | Các path/shape tự viết, không dựa trên bộ icon trả phí |
 
 Các SVG nguyên bản trong `public/` và path icon nêu trên được cung cấp theo giấy phép MIT tại `LICENSE-ASSETS.txt`. Không áp dụng giấy phép này cho ảnh khảo sát hoặc tài nguyên của bên thứ ba được nhắc trong báo cáo. Không khẳng định quyền độc quyền đối với hình học đơn giản.

@@ -8,9 +8,8 @@ import {
   SectionHeading,
   Landscape,
   PaintedScene,
-  RabbitMark,
+  TigerMark,
   JourneyScene,
-  Sprout,
   LevelPicker,
   JourneyCard,
   VocabularyCard,
@@ -193,14 +192,14 @@ function ShowcaseContent() {
         <section id="graphics" className="showcase-section">
           <h2>Đồ họa nguyên bản</h2>
           <p>
-            Tranh cho từng vùng học, biểu tượng thỏ và SVG. Tài nguyên tạo riêng
-            cho dự án; không ảnh lấy từ MaruMori.
+            Tranh cho từng vùng học, linh vật tiểu hổ và SVG. Tài nguyên tạo
+            riêng cho dự án; không ảnh lấy từ MaruMori.
           </p>
           <div className="showcase-art">
             <Landscape variant="valley" alt="Thung lũng" />
             <Landscape variant="river" alt="Dòng sông" />
             <Landscape variant="mountain" alt="Núi xa" />
-            <Sprout />
+            <TigerMark />
           </div>
           <p className="mt-4 text-sm text-muted">
             SVG hình học của phiên bản đầu được giữ như asset tham khảo. Trang
@@ -212,9 +211,9 @@ function ShowcaseContent() {
             <PaintedScene variant="mountain" alt="Núi trên mây" />
           </div>
           <div className="showcase-row">
-            <RabbitMark />
+            <TigerMark />
             <span>
-              RabbitMark · SVG độc lập cho navigation và trạng thái hoàn tất.
+              TigerMark · SVG độc lập cho navigation và trạng thái hoàn tất.
             </span>
           </div>
           <Reveal className="mt-6">

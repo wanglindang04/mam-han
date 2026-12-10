@@ -4,7 +4,7 @@ import { VocabularyCard } from "./VocabularyCard";
 import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { ProgressBar } from "../ui/ProgressBar";
-import { RabbitMark } from "../art/RabbitMark";
+import { TigerMark } from "../art/TigerMark";
 export function ReviewSession({
   open,
   onClose,
@@ -130,7 +130,7 @@ export function ReviewSession({
         </>
       ) : done ? (
         <div className="review-success">
-          <RabbitMark className="review-rabbit" />
+          <TigerMark className="review-tiger" />
           <h2>Một bước nhỏ, thật đáng nhớ.</h2>
           <p>
             Bạn đã ghi nhớ {words.length} từ trong phiên học này. Hẹn gặp lại

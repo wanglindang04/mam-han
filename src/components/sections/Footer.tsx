@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import { RabbitMark } from "../art/RabbitMark";
+import { TigerMark } from "../art/TigerMark";
 export function Footer() {
   return (
     <footer className="container site-footer">
       <div>
         <Link className="brand" to="/">
           <span className="brand-symbol">
-            <RabbitMark />
+            <TigerMark />
           </span>
           Mầm Hán{" "}
           <span className="brand-chinese" lang="zh-CN">

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useStudy } from "../learning/StudyProvider";
 import { Icon } from "../ui/Icon";
 import { Button } from "../ui/Button";
-import { RabbitMark } from "../art/RabbitMark";
+import { TigerMark } from "../art/TigerMark";
 export function SiteHeader() {
   const [menu, setMenu] = useState(false);
   const { start } = useStudy();
@@ -12,7 +12,7 @@ export function SiteHeader() {
       <nav className="nav-shell" aria-label="Điều hướng chính">
         <Link to="/" className="brand" aria-label="Mầm Hán — Trang chủ">
           <span className="brand-symbol">
-            <RabbitMark />
+            <TigerMark />
           </span>
           <span>
             Mầm Hán
