@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { PaintedIcon } from "@/components/art/PaintedIcon";
-import { layoutJourney, type JourneyLayout } from "./journey-path";
+import { depthOf, layoutJourney, type JourneyLayout } from "./journey-path";
 import { useLearner } from "./learner-context";
+import { TigerGuide } from "./TigerGuide";
 import type { LessonSummary } from "./types";
 
 // #region Ảnh node theo trạng thái
@@ -132,6 +133,14 @@ export function WorldMap({
             style={{ height: layout.height, "--node-size": `${Math.round(layout.chunkWidth * 0.085)}px` } as CSSProperties}
           >
             <JourneyTiles layout={layout} />
+            {currentStop && (
+              <TigerGuide
+                trail={layout.trail}
+                trailIndex={currentStop.trailIndex}
+                nodeSize={Math.round(layout.chunkWidth * 0.085)}
+                centerX={layout.width / 2}
+              />
+            )}
             {layout.stops.map(({ x, y, lesson }) => {
               const current = isCurrent(lesson);
               return (
@@ -141,7 +150,7 @@ export function WorldMap({
                   className="world-pin"
                   data-state={lesson.state}
                   data-current={current || undefined}
-                  style={{ left: x, top: y }}
+                  style={{ left: x, top: y, zIndex: depthOf(y) }}
                   aria-label={`${copy.selectStop(lesson.title)} · ${copy.lessonState[lesson.state]}`}
                   aria-pressed={lesson.id === selectedId}
                   aria-haspopup="dialog"
@@ -153,9 +162,6 @@ export function WorldMap({
                     <span className="world-pin__icon">
                       <PaintedIcon name={lesson.state === "completed" ? "done" : "lesson"} size={46} />
                     </span>
-                  )}
-                  {current && (
-                    <img className="world-pin__guide" src="/art/stickers/tiger-map.webp" alt="" />
                   )}
                   <span className="world-pin__title" lang="vi">
                     {lesson.title}

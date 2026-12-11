@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-11",
+  "tool": "Built-in image_gen",
+  "use_case": "stylized-concept / precise-object-edit",
+  "references": [
+    {
+      "path": "public/art/world/chunk-start.webp",
+      "role": "Map painting style, warm upper-left light and elevated camera"
+    },
+    {
+      "path": "public/art/world/chunk-bamboo.webp",
+      "role": "Map painting style and camera"
+    },
+    {
+      "path": "public/art/stickers/tiger-map.webp",
+      "role": "Tiểu Hổ identity only"
+    },
+    {
+      "path": "public/art/stickers/tiger-cheer.webp",
+      "role": "Tiểu Hổ identity only"
+    }
+  ],
+  "background_mode": {
+    "requested": "transparent_background=true for every imagegen call",
+    "exported": "RGBA PNG, true alpha; no chroma key or magenta background used",
+    "cleanup": "Generator alpha <=8 removed before registration"
+  },
+  "generations": [
+    {
+      "file": "originals/full-generated.png",
+      "prompt": "Paint original game mascot Tiểu Hổ, complete single tiger, on transparent background, square 1024x1024 canvas. Use attached map images as STRICT painterly style/camera references and tiger stickers as identity only. Soft hand-painted 2.5D map art, warm upper-left sunlight, thin warm brown contours, soft brush shading, never black heavy outlines, never flat vector. Cute chubby orange tiger cub with cream muzzle/belly, dark brown stripes, huge friendly brown eyes, red neck scarf. QUADRUPED on ALL FOUR legs, facing RIGHT, side view with camera elevated about 35 degrees, head turned slightly toward viewer. Big head ~45% total height. Horizontal rounded torso, four distinct straight neutral downward legs, two far legs offset visibly to right of near legs and cooler shaded. Tail emerges at LEFT rump raised in gentle S curve extending left/up. Scarf wrapped around neck, one loose end flowing back LEFT above back, not overlapping face. No bag, map, brush or accessories. Entire tiger centered horizontally approximately x150..870, feet at y900, ears around y350. All paws flat at same approximate ground line, no stepping pose. Clear silhouette separable into head, torso, four legs, raised tail and scarf end. Transparent background only, no ground shadow, no scenery, no text. Full painted animal only.",
+      "role": "Original full painting; visible pixels cut for all appendages"
+    },
+    {
+      "file": "originals/body-generated.png",
+      "prompt": "Precise rig underpainting edit of this exact tiger. Output ONLY the headless limbless tailless TORSO in the SAME square canvas coordinate positions, same scale, lighting and fur brushwork. Keep torso exactly where it is x270..740 y545..742, INCLUDING wrapped red scarf around neck x490..740 y548..657. REMOVE the entire head above scarf, remove loose trailing red scarf end, remove tail, remove all four legs. Reconstruct the orange-striped hip where near hind leg covered it and cream belly/chest where front leg covered it; torso should be a smooth rounded horizontal oval, underside near y740. No stumps protruding below torso, no ears eyes legs or tail. Real transparent background. This is an underpainting for a cutout rig; DO NOT recenter or enlarge the body, retain original full 1024x1024 coordinate frame.",
+      "role": "Torso underpainting, registered to source; lower belly compressed to fit neutral silhouette"
+    },
+    {
+      "file": "originals/blink-generated.png",
+      "prompt": "Edit ONLY the two eyes of this exact tiger to be closed in happy gentle upward cheek smile curves for a blink frame. Preserve EVERY other part pixel-for-pixel as closely as possible: identical head shape, ears, eyebrows, muzzle, nose, mouth, fur markings, whiskers, lighting, scarf, body, pose, scale and canvas placement. Same 1024x1024 transparent canvas. No new tears, text or effects. The eyes are at approximately (644,470) and (752,452) in the provided square image. Change open eyes to closed happy curves, retaining cream eyelids.",
+      "role": "Two registered eye-socket patches only; head silhouette and remaining pixels preserved"
+    },
+    {
+      "file": "originals/head-generated.png",
+      "prompt": "Cutout-rig precise edit. Keep ONLY this tiger's head, both ears, whiskers and face in exactly the SAME position scale camera and expression on the full 1024x1024 canvas. Remove entire body, ALL red scarf cloth, tail and legs. Add a short rounded cream-fur NECK STUB continuing 45 pixels down from beneath the head at (660,580) to (660,625), width90; this hidden fur stub is for animation. Keep head visible outline and fur colors absolutely unchanged, eye centers around (643,470),(751,450). Do not recenter, enlarge, shrink or rotate. Transparent canvas. No red cloth anywhere in result. Preserve original painterly fur, friendly open eyes.",
+      "role": "Alternative isolated head/neck study, retained for provenance; final uses original head silhouette and natural neck overlap"
+    }
+  ],
+  "alignment_fixes": [
+    "Normalize working full painting to 1024 frame; final shared affine normalizes visible width to 720 pixels and near feet to y=900.",
+    "All masks and pivots created in one working coordinate frame; final affine applied identically to every part.",
+    "Rounded leg caps extend approximately 40-60 working pixels above their joint pivots; near caps feathered in hidden upper overlap to soften rotated fur transitions.",
+    "Tail base rounded and overlaps rump; scarf-colored crossing removed from tail mask.",
+    "Body uses generated limbless underpainting, lower belly registration, and feathered original torso/upper joint pixels.",
+    "Remove head fur from scarf-end; extend scarf root with a rounded crop of painted red neck cloth.",
+    "Blink eye patches translated by +8,+7 working pixels; only eye socket interiors replaced; alpha silhouette identical.",
+    "Head retains original neck/jaw overlap with scarf/torso; neck pivot sits at base of jaw.",
+    "Reviewed final A/B/C composite on meadow green, individual layer sheet, and open/closed blink comparison. No open joint gaps visible at specified preview rotations.",
+    "Neutral stack is closely aligned but not byte-identical to original full painting because of reconstructed torso paint and alpha edges; see validation.json.",
+    "Additional ±6 degree head stress check revealed a left neck gap; expanded rounded attachment using original painted neck/collar pixels, then rechecked both directions with no open gap.",
+    "After final affine resampling, cleared alpha <=8 again to remove interpolation fringe pixels."
+  ],
+  "export": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "composite_canvas": [
+      3072,
+      1024
+    ],
+    "composite_background": "#87AD42",
+    "ground_line_y": 900,
+    "script": "export_rig.py",
+    "metadata": "rig.json",
+    "validation": "validation.json"
+  },
+  "scope": "Source art only. No src/ or backend/ files edited. Runtime map animation/integration not included.",
+  "validation_summary": {
+    "mean_absolute_rgba_error_visible": 1.6431,
+    "blink_alpha_identical": true,
+    "dimension_alpha_corner_magenta_and_joint_overlap_assertions": "passed",
+    "reviewed": [
+      "tiger-rig-composite.png",
+      "layers-check.png",
+      "blink-check.png",
+      "stress-check.png"
+    ]
+  }
+}

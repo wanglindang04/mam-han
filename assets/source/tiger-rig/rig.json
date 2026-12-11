@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "canvas": [
+    1024,
+    1024
+  ],
+  "coordinate_system": "top-left origin; +x right; +y down; pivots in canvas pixels",
+  "ground_line_y": 900,
+  "bounding_box": [
+    152,
+    273,
+    872,
+    900
+  ],
+  "bounding_box_format": "left, top, right exclusive, bottom exclusive",
+  "draw_order": [
+    "leg-back-far",
+    "leg-front-far",
+    "tail",
+    "body",
+    "leg-back-near",
+    "leg-front-near",
+    "scarf-end",
+    "head"
+  ],
+  "layers": {
+    "leg-back-far": {
+      "file": "leg-back-far.png",
+      "pivot": [
+        408.84,
+        766.75
+      ],
+      "draw_order": 0
+    },
+    "leg-front-far": {
+      "file": "leg-front-far.png",
+      "pivot": [
+        664.6,
+        757.07
+      ],
+      "draw_order": 1
+    },
+    "tail": {
+      "file": "tail.png",
+      "pivot": [
+        300.3,
+        622.75
+      ],
+      "draw_order": 2
+    },
+    "body": {
+      "file": "body.png",
+      "pivot": [
+        508.78,
+        781.79
+      ],
+      "draw_order": 3
+    },
+    "leg-back-near": {
+      "file": "leg-back-near.png",
+      "pivot": [
+        316.42,
+        726.99
+      ],
+      "draw_order": 4
+    },
+    "leg-front-near": {
+      "file": "leg-front-near.png",
+      "pivot": [
+        541.01,
+        722.69
+      ],
+      "draw_order": 5
+    },
+    "scarf-end": {
+      "file": "scarf-end.png",
+      "pivot": [
+        520.6,
+        585.13
+      ],
+      "draw_order": 6
+    },
+    "head": {
+      "file": "head.png",
+      "pivot": [
+        680.72,
+        619.52
+      ],
+      "draw_order": 7
+    },
+    "head-blink": {
+      "file": "head-blink.png",
+      "pivot": [
+        680.72,
+        619.52
+      ],
+      "draw_order": 7,
+      "replaces": "head"
+    }
+  },
+  "preview_rotations_degrees": {
+    "leg-back-far": 20,
+    "leg-front-far": -20,
+    "leg-back-near": -20,
+    "leg-front-near": 20,
+    "tail": 12
+  }
+}

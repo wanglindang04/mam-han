@@ -11,6 +11,9 @@ import type { LessonSummary } from "./types";
 // #region Danh mục khúc tranh
 export type ChunkName = keyof typeof chunkCatalog.chunks;
 
+/** Một khúc tranh: bãi dừng, đường lối mòn (tọa độ ảnh gốc) và vị trí bãi dừng trên đường đó. */
+type ChunkData = { stops: { x: number; y: number }[]; trail: number[][]; stopIndexes: number[] };
+
 /** Khúc mở đầu, các khúc lặp vòng ở giữa, khúc sương "còn tiếp" ở cuối. */
 const START_CHUNK: ChunkName = "chunk-start";
 const LOOP_CHUNKS: readonly ChunkName[] = ["chunk-bamboo", "chunk-stream", "chunk-teahouse", "chunk-pagoda"];
@@ -44,6 +47,13 @@ export interface JourneyStop {
   lesson: LessonSummary;
   x: number;
   y: number;
+  /** Vị trí của bãi dừng trên `trail`. */
+  trailIndex: number;
+}
+
+export interface TrailPoint {
+  x: number;
+  y: number;
 }
 
 /** Bãi dừng còn trống ở khúc cuối: chỗ dành cho bài sẽ mở sau. */
@@ -51,6 +61,7 @@ export interface JourneySlot {
   key: string;
   x: number;
   y: number;
+  trailIndex: number;
 }
 
 export interface JourneyLayout {
@@ -61,8 +72,15 @@ export interface JourneyLayout {
   tiles: JourneyTile[];
   stops: JourneyStop[];
   emptySlots: JourneySlot[];
+  /** Đường lối mòn liền mạch qua mọi khúc (px hiển thị), để mascot đi theo. */
+  trail: TrailPoint[];
 }
 // #endregion
+
+/** Thứ tự chồng lớp theo chiều sâu: vật ở thấp hơn trên màn hình thì gần người xem hơn. */
+export function depthOf(y: number) {
+  return 10 + Math.round(y);
+}
 
 // #region Chọn khúc
 function chunkSequence(lessonCount: number) {
@@ -93,21 +111,39 @@ export function layoutJourney(lessons: LessonSummary[], viewportWidth: number): 
   const emptySlots: JourneySlot[] = [];
   let lessonIndex = 0;
 
-  chunkSequence(lessons.length).forEach(({ chunk, mirrored }, order) => {
+  const sequence = chunkSequence(lessons.length);
+  const trail: TrailPoint[] = [];
+
+  sequence.forEach(({ chunk, mirrored }, order) => {
     const top = order * (chunkHeight - overlap);
     const tileOverlap = order === 0 ? 0 : overlap;
     tiles.push({ key: `${order}-${chunk}`, chunk, left, top, width: chunkWidth, height: chunkHeight, mirrored, overlap: tileOverlap });
+    const toScreen = (x: number, y: number) => ({
+      x: left + ((mirrored ? sourceWidth - x : x) / sourceWidth) * chunkWidth,
+      y: top + (y / sourceHeight) * chunkHeight,
+    });
 
-    chunkCatalog.chunks[chunk].stops.forEach((point, slotIndex) => {
-      const relativeX = mirrored ? sourceWidth - point.x : point.x;
-      const x = left + (relativeX / sourceWidth) * chunkWidth;
-      const y = top + (point.y / sourceHeight) * chunkHeight;
+    // Lối mòn: bỏ nửa dải chồng ở mỗi mép để đoạn của khúc trước nối vào khúc sau.
+    const entry: ChunkData = chunkCatalog.chunks[chunk];
+    const minY = order === 0 ? -1 : SEAM_OVERLAP / 2;
+    const maxY = order === sequence.length - 1 ? sourceHeight + 1 : sourceHeight - SEAM_OVERLAP / 2;
+    const trailIndexOf = new Map<number, number>();
+    entry.trail.forEach(([x, y], index) => {
+      const isStop = entry.stopIndexes.includes(index);
+      if (!isStop && (y < minY || y > maxY)) return;
+      trailIndexOf.set(index, trail.length);
+      trail.push(toScreen(x, y));
+    });
+
+    entry.stops.forEach((point, slotIndex) => {
+      const { x, y } = toScreen(point.x, point.y);
+      const trailIndex = trailIndexOf.get(entry.stopIndexes[slotIndex]) ?? 0;
       const lesson = lessons[lessonIndex];
       if (lesson) {
-        stops.push({ lesson, x, y });
+        stops.push({ lesson, x, y, trailIndex });
         lessonIndex += 1;
       } else {
-        emptySlots.push({ key: `${order}-${slotIndex}`, x, y });
+        emptySlots.push({ key: `${order}-${slotIndex}`, x, y, trailIndex });
       }
     });
   });
@@ -119,5 +155,6 @@ export function layoutJourney(lessons: LessonSummary[], viewportWidth: number): 
     tiles,
     stops,
     emptySlots,
+    trail,
   };
 }

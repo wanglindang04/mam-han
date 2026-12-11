@@ -1,0 +1,71 @@
+{
+  "source": "assets/source/tiger-rig (Codex image_gen, xem prompts.json)",
+  "width": 816,
+  "height": 723,
+  "ground": 0.9336,
+  "parts": [
+    {
+      "name": "leg-back-far",
+      "pivot": [
+        0.3736,
+        0.7493
+      ]
+    },
+    {
+      "name": "leg-front-far",
+      "pivot": [
+        0.687,
+        0.7359
+      ]
+    },
+    {
+      "name": "tail",
+      "pivot": [
+        0.2406,
+        0.5501
+      ]
+    },
+    {
+      "name": "body",
+      "pivot": [
+        0.4961,
+        0.7701
+      ]
+    },
+    {
+      "name": "leg-back-near",
+      "pivot": [
+        0.2603,
+        0.6943
+      ]
+    },
+    {
+      "name": "leg-front-near",
+      "pivot": [
+        0.5356,
+        0.6884
+      ]
+    },
+    {
+      "name": "scarf-end",
+      "pivot": [
+        0.5105,
+        0.4981
+      ]
+    },
+    {
+      "name": "head",
+      "pivot": [
+        0.7068,
+        0.5457
+      ]
+    },
+    {
+      "name": "head-blink",
+      "pivot": [
+        0.7068,
+        0.5457
+      ]
+    }
+  ]
+}

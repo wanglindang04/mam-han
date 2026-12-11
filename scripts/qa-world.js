@@ -52,6 +52,24 @@ async (page) => {
   assert(desktop.width === 1440 && desktop.height === 1000, "Desktop map fills the viewport behind the navigation");
   assert(!(await page.getByRole("dialog").isVisible()), "Map opens with the dashboard closed");
   assert(await pinInView("Xem trạm · Tự giới thiệu · Sẵn sàng"), "Map opens at the current stop");
+  const tiger = page.locator(".tiger-guide");
+  await tiger.waitFor();
+  assert(await tiger.evaluate((element) => {
+    const pin = document.querySelector(".world-pin[data-current]").getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    const partsLoaded = [...element.querySelectorAll("img")].every((image) => image.complete && image.naturalWidth > 0);
+    return partsLoaded && element.querySelectorAll(".tiger-part").length === 9
+      && Math.abs(box.left + box.width / 2 - (pin.left + pin.width / 2)) < pin.width * 1.6
+      && element.getAttribute("aria-hidden") === "true";
+  }), "Painted 2.5D tiger rig stands beside the current stop and stays out of the accessibility tree");
+  await page.evaluate(() => localStorage.setItem("mam-han-tiger-trail", "8"));
+  await page.reload();
+  await tiger.waitFor();
+  await page.waitForTimeout(1100);
+  const walkStart = await tiger.evaluate((element) => ({ pose: element.dataset.pose, top: parseFloat(element.style.top) }));
+  await page.waitForFunction(() => document.querySelector(".tiger-guide")?.dataset.pose === "idle", null, { timeout: 8000 });
+  const walkEnd = await tiger.evaluate((element) => parseFloat(element.style.top));
+  assert(walkStart.pose === "walk" && walkEnd > walkStart.top, "Tiger walks down the trail from the remembered stop to the current one");
   assert(await map.evaluate((element) => element.scrollWidth <= element.clientWidth), "Map scrolls only along the trail, never sideways");
   const screenshotDirectory = await page.evaluate(() => sessionStorage.getItem("mam-han-qa-screenshots"));
   if (screenshotDirectory) await page.screenshot({ path: screenshotDirectory + "/desktop.png", fullPage: true });

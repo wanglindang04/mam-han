@@ -1,6 +1,6 @@
 // Xuất tranh gốc (assets/source/...) thành WebP phục vụ web.
 // Chạy: node scripts/prepare-landing-art.mjs
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 
 const stickerPoses = ["wave", "read", "cheer", "think", "sleep", "write", "map", "shield", "lantern"];
@@ -139,4 +139,42 @@ for (const { name, width, keepPadding } of journeyPieces) {
   const input = keepPadding ? source : await sharp(source).trim().toBuffer();
   await sharp(input).resize({ width, withoutEnlargement: true }).webp({ quality: 86, alphaQuality: 90 }).toFile(`public/art/world/${name}.webp`);
 }
+// #region Tiểu Hổ 2.5D: cắt mọi lớp theo cùng một khung để vẫn chồng khớp, ghi điểm xoay dạng tỉ lệ
+const tigerRigFile = "assets/source/tiger-rig/rig.json";
+if (existsSync(tigerRigFile)) {
+  const rig = JSON.parse(readFileSync(tigerRigFile, "utf8"));
+  const [boxLeft, boxTop, boxRight, boxBottom] = rig.bounding_box;
+  const padding = 48; // chỗ cho chân/đuôi xoay ra ngoài khung đứng yên
+  const crop = {
+    left: Math.max(0, boxLeft - padding),
+    top: Math.max(0, boxTop - padding),
+    width: Math.min(rig.canvas[0], boxRight + padding) - Math.max(0, boxLeft - padding),
+    height: Math.min(rig.canvas[1], boxBottom + padding) - Math.max(0, boxTop - padding),
+  };
+  const exportWidth = 400;
+  const order = [...rig.draw_order];
+  order.splice(order.indexOf("head") + 1, 0, "head-blink");
+  mkdirSync("public/art/tiger", { recursive: true });
+  for (const name of order) {
+    await sharp(`assets/source/tiger-rig/${rig.layers[name].file}`)
+      .extract(crop)
+      .resize({ width: exportWidth })
+      .webp({ quality: 88, alphaQuality: 92 })
+      .toFile(`public/art/tiger/${name}.webp`);
+  }
+  const round = (value) => Math.round(value * 10000) / 10000;
+  const appRig = {
+    source: "assets/source/tiger-rig (Codex image_gen, xem prompts.json)",
+    width: crop.width,
+    height: crop.height,
+    ground: round((rig.ground_line_y - crop.top) / crop.height),
+    parts: order.map((name) => ({
+      name,
+      pivot: [round((rig.layers[name].pivot[0] - crop.left) / crop.width), round((rig.layers[name].pivot[1] - crop.top) / crop.height)],
+    })),
+  };
+  writeFileSync("src/features/learning/tiger-rig.json", `${JSON.stringify(appRig, null, 2)}\n`);
+}
+// #endregion
+
 console.log("Đã xuất sticker và cảnh vào public/art/");
