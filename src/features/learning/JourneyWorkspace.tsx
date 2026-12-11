@@ -42,7 +42,7 @@ export function JourneyWorkspace({ home }: { home: LearningHome }) {
   return (
     <section className="world-workspace" aria-labelledby="world-title">
       <h1 id="world-title" className="sr-only">{copy.worldTitle}</h1>
-      <WorldMap lessons={lessons} selectedId={active?.id} onSelect={(id) => {
+      <WorldMap lessons={lessons} journeys={home.journeys} selectedId={active?.id} onSelect={(id) => {
         setSelection(id);
         setError("");
         setPanel("stop");

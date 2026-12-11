@@ -4,13 +4,13 @@
   "background": "village-map",
   "scenery": [],
   "pins": [
-    { "lessonId": "tu-gioi-thieu", "x": 0.25, "y": 0.76 },
-    { "lessonId": "chao-hoi", "x": 0.3743, "y": 0.6572 }
+    { "lessonId": "hsk1-j01-v1", "x": 0.25, "y": 0.76 },
+    { "lessonId": "hsk1-j01-v2", "x": 0.3743, "y": 0.6572 }
   ],
   "routes": [
     {
-      "from": "tu-gioi-thieu",
-      "to": "chao-hoi",
+      "from": "hsk1-j01-v1",
+      "to": "hsk1-j01-v2",
       "control1": { "x": 0.3, "y": 0.73 },
       "control2": { "x": 0.34, "y": 0.69 }
     }

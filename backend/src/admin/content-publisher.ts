@@ -104,7 +104,9 @@ export async function publishContent(
       ],
     );
     await client.query(
-      "INSERT INTO mam_han.lesson_versions(lesson_id,version,pass_percent,source,title,summary) VALUES($1,$2,$3,$4,$5,$6)",
+      // Thẻ từ mới (intro) không sửa trong CMS: mang sang từ phiên bản trước để không mất.
+      `INSERT INTO mam_han.lesson_versions(lesson_id,version,pass_percent,source,title,summary,intro)
+    SELECT $1,$2,$3,$4,$5,$6,COALESCE((SELECT intro FROM mam_han.lesson_versions WHERE lesson_id=$1 ORDER BY version DESC LIMIT 1),'[]'::jsonb)`,
       [
         record.slug,
         version,

@@ -1,0 +1,548 @@
+{
+  "lessons": {
+    "j05-v1": {
+      "title": "Ăn gì, uống gì",
+      "titleEn": "What to eat and drink"
+    },
+    "j05-v2": {
+      "title": "Bữa ăn và cơn đói",
+      "titleEn": "Meals and hunger"
+    },
+    "j05-v3": {
+      "title": "Món ăn quen thuộc",
+      "titleEn": "Everyday foods"
+    },
+    "j05-v4": {
+      "title": "Gọi đồ, xin đồ",
+      "titleEn": "Asking for things"
+    },
+    "j05-v5": {
+      "title": "Nhà hàng và nấu nướng",
+      "titleEn": "Restaurants and cooking"
+    },
+    "j05-v6": {
+      "title": "Có thể, biết, thử xem",
+      "titleEn": "Can, know how, try"
+    },
+    "j05-v7": {
+      "title": "Còn, hoặc, đừng, thế nào",
+      "titleEn": "Still, or, don't, how"
+    }
+  },
+  "words": {
+    "w046": {
+      "meaningVi": "ăn",
+      "meaningEn": "to eat",
+      "example": {
+        "zh": "我想吃米饭。",
+        "pinyin": "Wǒ xiǎng chī mǐfàn.",
+        "vi": "Tôi muốn ăn cơm.",
+        "en": "I want to eat rice."
+      }
+    },
+    "w144": {
+      "meaningVi": "uống",
+      "meaningEn": "to drink",
+      "example": {
+        "zh": "你喝茶吗？",
+        "pinyin": "Nǐ hē chá ma?",
+        "vi": "Bạn uống trà không?",
+        "en": "Do you drink tea?"
+      }
+    },
+    "w099": {
+      "meaningVi": "cơm, bữa ăn",
+      "meaningEn": "meal; cooked rice",
+      "example": {
+        "zh": "我们家的饭很好吃。",
+        "pinyin": "Wǒmen jiā de fàn hěn hǎochī.",
+        "vi": "Cơm nhà chúng tôi rất ngon.",
+        "en": "The food at our home is delicious."
+      }
+    },
+    "w242": {
+      "meaningVi": "cơm (gạo nấu chín)",
+      "meaningEn": "cooked rice",
+      "example": {
+        "zh": "我今天吃米饭。",
+        "pinyin": "Wǒ jīntiān chī mǐfàn.",
+        "vi": "Hôm nay tôi ăn cơm.",
+        "en": "I eat rice today."
+      }
+    },
+    "w035": {
+      "meaningVi": "món ăn, rau",
+      "meaningEn": "dish; vegetable",
+      "example": {
+        "zh": "这个菜很好吃。",
+        "pinyin": "Zhège cài hěn hǎochī.",
+        "vi": "Món này rất ngon.",
+        "en": "This dish is very tasty."
+      }
+    },
+    "w345": {
+      "meaningVi": "nước",
+      "meaningEn": "water",
+      "example": {
+        "zh": "我想喝水。",
+        "pinyin": "Wǒ xiǎng hē shuǐ.",
+        "vi": "Tôi muốn uống nước.",
+        "en": "I want to drink water."
+      }
+    },
+    "w036": {
+      "meaningVi": "trà",
+      "meaningEn": "tea",
+      "example": {
+        "zh": "他爱喝茶。",
+        "pinyin": "Tā ài hē chá.",
+        "vi": "Anh ấy thích uống trà.",
+        "en": "He loves drinking tea."
+      }
+    },
+    "w458": {
+      "meaningVi": "bữa sáng",
+      "meaningEn": "breakfast",
+      "example": {
+        "zh": "我早上吃早饭。",
+        "pinyin": "Wǒ zǎoshang chī zǎofàn.",
+        "vi": "Buổi sáng tôi ăn sáng.",
+        "en": "I have breakfast in the morning."
+      }
+    },
+    "w383": {
+      "meaningVi": "bữa trưa",
+      "meaningEn": "lunch",
+      "example": {
+        "zh": "我们十一点吃午饭。",
+        "pinyin": "Wǒmen shíyī diǎn chī wǔfàn.",
+        "vi": "Mười một giờ chúng tôi ăn trưa.",
+        "en": "We have lunch at eleven."
+      }
+    },
+    "w373": {
+      "meaningVi": "bữa tối",
+      "meaningEn": "dinner",
+      "example": {
+        "zh": "晚饭你想吃什么？",
+        "pinyin": "Wǎnfàn nǐ xiǎng chī shénme?",
+        "vi": "Bữa tối bạn muốn ăn gì?",
+        "en": "What do you want for dinner?"
+      }
+    },
+    "w047": {
+      "meaningVi": "ăn cơm",
+      "meaningEn": "to eat a meal",
+      "example": {
+        "zh": "我们去吃饭吧。",
+        "pinyin": "Wǒmen qù chīfàn ba.",
+        "vi": "Chúng ta đi ăn cơm nhé.",
+        "en": "Let's go eat."
+      }
+    },
+    "w096": {
+      "meaningVi": "đói",
+      "meaningEn": "hungry",
+      "example": {
+        "zh": "我很饿，想吃饭。",
+        "pinyin": "Wǒ hěn è, xiǎng chīfàn.",
+        "vi": "Tôi rất đói, muốn ăn cơm.",
+        "en": "I am very hungry and want to eat."
+      }
+    },
+    "w198": {
+      "meaningVi": "khát",
+      "meaningEn": "thirsty",
+      "example": {
+        "zh": "我很渴，想喝水。",
+        "pinyin": "Wǒ hěn kě, xiǎng hē shuǐ.",
+        "vi": "Tôi rất khát, muốn uống nước.",
+        "en": "I am very thirsty and want some water."
+      }
+    },
+    "w139": {
+      "meaningVi": "ngon (khi ăn)",
+      "meaningEn": "delicious",
+      "example": {
+        "zh": "妈妈做的菜很好吃。",
+        "pinyin": "Māma zuò de cài hěn hǎochī.",
+        "vi": "Món mẹ nấu rất ngon.",
+        "en": "The food Mom cooks is delicious."
+      }
+    },
+    "w243": {
+      "meaningVi": "bánh mì",
+      "meaningEn": "bread",
+      "example": {
+        "zh": "我早上吃面包。",
+        "pinyin": "Wǒ zǎoshang chī miànbāo.",
+        "vi": "Buổi sáng tôi ăn bánh mì.",
+        "en": "I eat bread in the morning."
+      }
+    },
+    "w244": {
+      "meaningVi": "mì sợi",
+      "meaningEn": "noodles",
+      "note": "Âm cuối \"r\" (儿化) là cách nói kiểu Bắc Kinh, viết liền sau âm tiết trước.",
+      "example": {
+        "zh": "我想吃面条儿。",
+        "pinyin": "Wǒ xiǎng chī miàntiáor.",
+        "vi": "Tôi muốn ăn mì.",
+        "en": "I want to eat noodles."
+      }
+    },
+    "w016": {
+      "meaningVi": "bánh bao",
+      "meaningEn": "steamed stuffed bun",
+      "example": {
+        "zh": "我爱吃肉包子。",
+        "pinyin": "Wǒ ài chī ròu bāozi.",
+        "vi": "Tôi thích ăn bánh bao nhân thịt.",
+        "en": "I love eating meat buns."
+      }
+    },
+    "w164": {
+      "meaningVi": "trứng gà",
+      "meaningEn": "egg",
+      "example": {
+        "zh": "我早上吃两个鸡蛋。",
+        "pinyin": "Wǒ zǎoshang chī liǎng gè jīdàn.",
+        "vi": "Buổi sáng tôi ăn hai quả trứng.",
+        "en": "I eat two eggs in the morning."
+      }
+    },
+    "w310": {
+      "meaningVi": "thịt",
+      "meaningEn": "meat",
+      "example": {
+        "zh": "弟弟爱吃肉。",
+        "pinyin": "Dìdi ài chī ròu.",
+        "vi": "Em trai thích ăn thịt.",
+        "en": "My younger brother loves meat."
+      }
+    },
+    "w346": {
+      "meaningVi": "trái cây, hoa quả",
+      "meaningEn": "fruit",
+      "example": {
+        "zh": "我喜欢吃水果。",
+        "pinyin": "Wǒ xǐhuan chī shuǐguǒ.",
+        "vi": "Tôi thích ăn trái cây.",
+        "en": "I like eating fruit."
+      }
+    },
+    "w275": {
+      "meaningVi": "sữa bò",
+      "meaningEn": "milk",
+      "example": {
+        "zh": "我早上喝牛奶。",
+        "pinyin": "Wǒ zǎoshang hē niúnǎi.",
+        "vi": "Buổi sáng tôi uống sữa.",
+        "en": "I drink milk in the morning."
+      }
+    },
+    "w259": {
+      "meaningVi": "sữa",
+      "meaningEn": "milk",
+      "note": "Hay gặp trong từ ghép: 牛奶 (sữa bò); 奶奶 là bà nội.",
+      "example": {
+        "zh": "你想喝奶吗？",
+        "pinyin": "Nǐ xiǎng hē nǎi ma?",
+        "vi": "Bạn muốn uống sữa không?",
+        "en": "Do you want some milk?"
+      }
+    },
+    "w017": {
+      "meaningVi": "cốc, ly (lượng từ)",
+      "meaningEn": "cup; glass (measure word)",
+      "note": "Dùng như lượng từ: 一杯水, 一杯茶.",
+      "example": {
+        "zh": "我要一杯水。",
+        "pinyin": "Wǒ yào yì bēi shuǐ.",
+        "vi": "Tôi muốn một cốc nước.",
+        "en": "I want a glass of water."
+      }
+    },
+    "w018": {
+      "meaningVi": "cái cốc, cái ly",
+      "meaningEn": "cup; glass",
+      "example": {
+        "zh": "这个杯子很好看。",
+        "pinyin": "Zhège bēizi hěn hǎokàn.",
+        "vi": "Cái cốc này rất đẹp.",
+        "en": "This cup is very nice."
+      }
+    },
+    "w423": {
+      "meaningVi": "muốn, cần, gọi (món)",
+      "meaningEn": "to want; to need",
+      "note": "Khi gọi món hay mua đồ: 我要…, nghĩa là \"tôi lấy…\".",
+      "example": {
+        "zh": "我要这个。",
+        "pinyin": "Wǒ yào zhège.",
+        "vi": "Tôi lấy cái này.",
+        "en": "I want this one."
+      }
+    },
+    "w121": {
+      "meaningVi": "đưa cho, cho",
+      "meaningEn": "to give",
+      "example": {
+        "zh": "请给我一杯水。",
+        "pinyin": "Qǐng gěi wǒ yì bēi shuǐ.",
+        "vi": "Xin đưa tôi một cốc nước.",
+        "en": "Please give me a glass of water."
+      }
+    },
+    "w358": {
+      "meaningVi": "quá, rất",
+      "meaningEn": "too; so; very",
+      "note": "Hay đi với 了 ở cuối câu để cảm thán: 太…了.",
+      "example": {
+        "zh": "太好吃了！",
+        "pinyin": "Tài hǎochī le!",
+        "vi": "Ngon quá!",
+        "en": "So delicious!"
+      }
+    },
+    "w108": {
+      "meaningVi": "rất, vô cùng",
+      "meaningEn": "very; extremely",
+      "example": {
+        "zh": "这个菜非常好吃。",
+        "pinyin": "Zhège cài fēicháng hǎochī.",
+        "vi": "Món này vô cùng ngon.",
+        "en": "This dish is extremely tasty."
+      }
+    },
+    "w100": {
+      "meaningVi": "nhà hàng, quán ăn",
+      "meaningEn": "restaurant",
+      "note": "饭店 cũng có thể chỉ khách sạn lớn, nhưng ở đây học nghĩa nhà hàng.",
+      "example": {
+        "zh": "我们去饭店吃饭吧。",
+        "pinyin": "Wǒmen qù fàndiàn chīfàn ba.",
+        "vi": "Chúng ta đến nhà hàng ăn cơm nhé.",
+        "en": "Let's go eat at a restaurant."
+      }
+    },
+    "w500": {
+      "meaningVi": "làm, nấu",
+      "meaningEn": "to do; to make; to cook",
+      "example": {
+        "zh": "妈妈做饭。",
+        "pinyin": "Māma zuòfàn.",
+        "vi": "Mẹ nấu cơm.",
+        "en": "Mom cooks."
+      }
+    },
+    "w486": {
+      "meaningVi": "chuẩn bị",
+      "meaningEn": "to prepare",
+      "example": {
+        "zh": "我在准备晚饭。",
+        "pinyin": "Wǒ zài zhǔnbèi wǎnfàn.",
+        "vi": "Tôi đang chuẩn bị bữa tối.",
+        "en": "I am preparing dinner."
+      }
+    },
+    "w068": {
+      "meaningVi": "đợi, chờ",
+      "meaningEn": "to wait",
+      "example": {
+        "zh": "请你等我。",
+        "pinyin": "Qǐng nǐ děng wǒ.",
+        "vi": "Xin bạn đợi tôi.",
+        "en": "Please wait for me."
+      }
+    },
+    "w204": {
+      "meaningVi": "nhanh",
+      "meaningEn": "fast; quick",
+      "example": {
+        "zh": "快吃饭吧！",
+        "pinyin": "Kuài chīfàn ba!",
+        "vi": "Mau ăn cơm đi!",
+        "en": "Hurry up and eat!"
+      }
+    },
+    "w229": {
+      "meaningVi": "chậm",
+      "meaningEn": "slow",
+      "example": {
+        "zh": "请慢点吃。",
+        "pinyin": "Qǐng màn diǎn chī.",
+        "vi": "Xin cứ ăn từ từ.",
+        "en": "Please eat slowly."
+      }
+    },
+    "w492": {
+      "meaningVi": "nhất (mức cao nhất)",
+      "meaningEn": "most",
+      "example": {
+        "zh": "我最爱吃米饭。",
+        "pinyin": "Wǒ zuì ài chī mǐfàn.",
+        "vi": "Tôi thích ăn cơm nhất.",
+        "en": "I like rice the most."
+      }
+    },
+    "w493": {
+      "meaningVi": "tốt nhất là",
+      "meaningEn": "had better; it is best to",
+      "example": {
+        "zh": "你最好多喝水。",
+        "pinyin": "Nǐ zuìhǎo duō hē shuǐ.",
+        "vi": "Bạn tốt nhất nên uống nhiều nước.",
+        "en": "You had better drink more water."
+      }
+    },
+    "w270": {
+      "meaningVi": "có thể, có khả năng",
+      "meaningEn": "can; to be able to",
+      "example": {
+        "zh": "你能等我吗？",
+        "pinyin": "Nǐ néng děng wǒ ma?",
+        "vi": "Bạn có thể đợi tôi không?",
+        "en": "Can you wait for me?"
+      }
+    },
+    "w160": {
+      "meaningVi": "biết (do học), sẽ",
+      "meaningEn": "can (learned skill); will",
+      "note": "会 chỉ kỹ năng học được; 能 chỉ khả năng hoặc điều kiện cho phép.",
+      "example": {
+        "zh": "我会做饭。",
+        "pinyin": "Wǒ huì zuòfàn.",
+        "vi": "Tôi biết nấu ăn.",
+        "en": "I can cook."
+      }
+    },
+    "w416": {
+      "meaningVi": "được, ổn",
+      "meaningEn": "okay; all right",
+      "note": "Trả lời 行 là \"được\", 不行 là \"không được\".",
+      "example": {
+        "zh": "今天去饭店，行吗？",
+        "pinyin": "Jīntiān qù fàndiàn, xíng ma?",
+        "vi": "Hôm nay đi nhà hàng, được không?",
+        "en": "Going to a restaurant today, okay?"
+      }
+    },
+    "w140": {
+      "meaningVi": "đẹp, ưa nhìn",
+      "meaningEn": "good-looking; pretty",
+      "example": {
+        "zh": "她做的菜很好看。",
+        "pinyin": "Tā zuò de cài hěn hǎokàn.",
+        "vi": "Món cô ấy nấu rất đẹp mắt.",
+        "en": "The dish she made looks beautiful."
+      }
+    },
+    "w141": {
+      "meaningVi": "nghe hay",
+      "meaningEn": "pleasant to hear",
+      "example": {
+        "zh": "这个名字很好听。",
+        "pinyin": "Zhège míngzi hěn hǎotīng.",
+        "vi": "Cái tên này nghe rất hay.",
+        "en": "This name sounds lovely."
+      }
+    },
+    "w434": {
+      "meaningVi": "một chút, thử chút",
+      "meaningEn": "a bit; for a moment",
+      "note": "Đặt sau động từ để làm nhẹ ngữ khí: 等一下儿, 看一下儿.",
+      "example": {
+        "zh": "请你等一下儿。",
+        "pinyin": "Qǐng nǐ děng yíxiàr.",
+        "vi": "Xin bạn đợi một chút.",
+        "en": "Please wait a moment."
+      }
+    },
+    "w336": {
+      "meaningVi": "thử",
+      "meaningEn": "to try",
+      "example": {
+        "zh": "我想试试这个。",
+        "pinyin": "Wǒ xiǎng shìshi zhège.",
+        "vi": "Tôi muốn thử cái này.",
+        "en": "I want to try this one."
+      }
+    },
+    "w132": {
+      "meaningVi": "vẫn, còn",
+      "meaningEn": "still; also",
+      "note": "Chữ 还 đọc hái là \"vẫn, còn\"; đọc huán mới là \"trả lại\".",
+      "example": {
+        "zh": "他还在家。",
+        "pinyin": "Tā hái zài jiā.",
+        "vi": "Anh ấy vẫn ở nhà.",
+        "en": "He is still at home."
+      }
+    },
+    "w133": {
+      "meaningVi": "hay là, hoặc",
+      "meaningEn": "or",
+      "note": "Dùng trong câu hỏi lựa chọn \"A hay B\".",
+      "example": {
+        "zh": "你喝茶还是喝水？",
+        "pinyin": "Nǐ hē chá háishi hē shuǐ?",
+        "vi": "Bạn uống trà hay uống nước?",
+        "en": "Do you drink tea or water?"
+      }
+    },
+    "w134": {
+      "meaningVi": "còn có, ngoài ra",
+      "meaningEn": "also; in addition",
+      "example": {
+        "zh": "我有水，还有茶。",
+        "pinyin": "Wǒ yǒu shuǐ, háiyǒu chá.",
+        "vi": "Tôi có nước, còn có trà.",
+        "en": "I have water, and also tea."
+      }
+    },
+    "w025": {
+      "meaningVi": "đừng",
+      "meaningEn": "don't",
+      "note": "Dùng để ngăn cản, khuyên: 别 + động từ.",
+      "example": {
+        "zh": "别太快，慢点吃。",
+        "pinyin": "Bié tài kuài, màn diǎn chī.",
+        "vi": "Đừng nhanh quá, ăn chậm thôi.",
+        "en": "Don't be too fast; eat slowly."
+      }
+    },
+    "w033": {
+      "meaningVi": "không cần",
+      "meaningEn": "no need",
+      "example": {
+        "zh": "不用给我水，谢谢。",
+        "pinyin": "Búyòng gěi wǒ shuǐ, xièxie.",
+        "vi": "Không cần đưa nước cho tôi, cảm ơn.",
+        "en": "No need to give me water, thanks."
+      }
+    },
+    "w030": {
+      "meaningVi": "không … lắm",
+      "meaningEn": "not very",
+      "note": "Đứng trước tính từ, mang nghĩa phủ định nhẹ.",
+      "example": {
+        "zh": "我今天不大饿。",
+        "pinyin": "Wǒ jīntiān búdà è.",
+        "vi": "Hôm nay tôi không đói lắm.",
+        "en": "I am not very hungry today."
+      }
+    },
+    "w460": {
+      "meaningVi": "thế nào, sao (cách làm)",
+      "meaningEn": "how",
+      "note": "怎么 + động từ để hỏi cách làm.",
+      "example": {
+        "zh": "这个菜怎么做？",
+        "pinyin": "Zhège cài zěnme zuò?",
+        "vi": "Món này làm thế nào?",
+        "en": "How do you make this dish?"
+      }
+    }
+  }
+}

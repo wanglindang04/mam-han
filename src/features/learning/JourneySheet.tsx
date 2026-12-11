@@ -7,15 +7,34 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { journeyCopy } from "./journey-copy";
 import { useLearner } from "./learner-context";
+import { journeyOf, kindSpot } from "./journey-groups";
 import { LessonAction, LessonList } from "./LessonList";
 import type { LearningHome, LessonSummary } from "./types";
 
 export type JourneyPanel = "stop" | "dashboard";
 
-function stopSpot(state: LessonSummary["state"]): SpotName {
+function stopSpot({ state, kind }: LessonSummary): SpotName {
   if (state === "completed") return "medal";
   if (state === "locked") return "gate";
-  return "flag";
+  return kind ? kindSpot[kind] : "flag";
+}
+
+/** Dòng "Hành trình X · 3/10 bài" kèm thanh tiến độ của hành trình chứa bài. */
+function JourneyMeter({ lesson, home }: { lesson: LessonSummary; home: LearningHome }) {
+  const { locale } = useLearner();
+  const journey = journeyOf(lesson, home.journeys);
+  if (!journey) return null;
+  const words = journeyCopy(locale);
+  return (
+    <div className="journey-meter">
+      <span className="journey-meter__label">
+        <span className="dash-label">{words.journeyLabel}</span>
+        <strong lang="vi">{journey.title}</strong>
+      </span>
+      <span className="journey-meter__count">{words.journeyProgress(journey.completed, journey.total)}</span>
+      <progress value={journey.completed} max={journey.total} aria-label={`${words.journeyLabel} ${journey.title}`} />
+    </div>
+  );
 }
 
 export function JourneySheet({ panel, home, active, pending, error, onClose, onStart }: {
@@ -70,9 +89,13 @@ export function JourneySheet({ panel, home, active, pending, error, onClose, onS
           {panel === "stop" && active ? (
             <div className="world-stop-detail" data-state={active.state}>
               <div className="world-stop-detail__head">
-                <Spot name={stopSpot(active.state)} size="5.5rem" />
-                <span className="world-stop-detail__status" data-state={active.state}>{copy.lessonState[active.state]}</span>
+                <Spot name={stopSpot(active)} size="5.5rem" />
+                <span className="world-stop-detail__status" data-state={active.state}>
+                  {active.kind && <span className="world-stop-detail__kind">{journey.lessonKind[active.kind]}</span>}
+                  {copy.lessonState[active.state]}
+                </span>
               </div>
+              <JourneyMeter lesson={active} home={home} />
               <p lang="vi">{active.summary}</p>
               {active.bestScore !== null && <p className="world-stop-detail__score">{copy.bestScore(active.bestScore)}</p>}
               <LessonAction lesson={active} pending={pending} onStart={onStart} />
@@ -97,6 +120,7 @@ export function JourneySheet({ panel, home, active, pending, error, onClose, onS
                   <span className="dash-label" id="dash-here">{journey.whereAmI}</span>
                   <strong className="dash-here__title" lang="vi">{current.title}</strong>
                   <p lang="vi">{current.summary}</p>
+                  <JourneyMeter lesson={current} home={home} />
                   <Button
                     type="button"
                     className="dash-continue"
@@ -147,7 +171,7 @@ export function JourneySheet({ panel, home, active, pending, error, onClose, onS
                   <progress value={done} max={lessons.length} aria-label={copy.stops} />
                 </div>
               )}
-              <LessonList lessons={lessons} pending={pending} onStart={onStart} />
+              <LessonList lessons={lessons} journeys={home.journeys} pending={pending} onStart={onStart} />
             </div>
           )}
         </div>

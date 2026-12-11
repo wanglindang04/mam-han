@@ -1,0 +1,537 @@
+{
+  "lessons": {
+    "j06-v1": {
+      "title": "Đến trường học tập",
+      "titleEn": "Going to school"
+    },
+    "j06-v2": {
+      "title": "Giờ học và chữ Hán",
+      "titleEn": "Class time and characters"
+    },
+    "j06-v3": {
+      "title": "Đọc, nói, nghe",
+      "titleEn": "Reading, speaking, listening"
+    },
+    "j06-v4": {
+      "title": "Nghe thấy, hỏi, hiểu",
+      "titleEn": "Hearing, asking, understanding"
+    },
+    "j06-v5": {
+      "title": "Nhớ, quên và thi cử",
+      "titleEn": "Remember, forget, exams"
+    },
+    "j06-v6": {
+      "title": "Các cấp học và lớp",
+      "titleEn": "School levels and classes"
+    },
+    "j06-v7": {
+      "title": "Thư viện và đồ dùng học",
+      "titleEn": "Library and study supplies"
+    }
+  },
+  "words": {
+    "w418": {
+      "meaningVi": "học",
+      "meaningEn": "to study; to learn",
+      "example": {
+        "zh": "我在北京学汉语。",
+        "pinyin": "Wǒ zài Běijīng xué Hànyǔ.",
+        "vi": "Tôi học tiếng Trung ở Bắc Kinh.",
+        "en": "I study Chinese in Beijing."
+      }
+    },
+    "w420": {
+      "meaningVi": "học tập",
+      "meaningEn": "to study",
+      "example": {
+        "zh": "我喜欢学习汉语。",
+        "pinyin": "Wǒ xǐhuan xuéxí Hànyǔ.",
+        "vi": "Tôi thích học tiếng Trung.",
+        "en": "I like studying Chinese."
+      }
+    },
+    "w421": {
+      "meaningVi": "trường học",
+      "meaningEn": "school",
+      "example": {
+        "zh": "我们的学校很大。",
+        "pinyin": "Wǒmen de xuéxiào hěn dà.",
+        "vi": "Trường của chúng tôi rất lớn.",
+        "en": "Our school is very big."
+      }
+    },
+    "w323": {
+      "meaningVi": "đi học",
+      "meaningEn": "to go to school",
+      "example": {
+        "zh": "弟弟明天不上学。",
+        "pinyin": "Dìdi míngtiān bú shàngxué.",
+        "vi": "Ngày mai em trai không đi học.",
+        "en": "My younger brother has no school tomorrow."
+      }
+    },
+    "w105": {
+      "meaningVi": "tan học",
+      "meaningEn": "school is over",
+      "example": {
+        "zh": "我四点放学。",
+        "pinyin": "Wǒ sì diǎn fàngxué.",
+        "vi": "Bốn giờ tôi tan học.",
+        "en": "School ends at four for me."
+      }
+    },
+    "w341": {
+      "meaningVi": "sách",
+      "meaningEn": "book",
+      "example": {
+        "zh": "这本书很好看。",
+        "pinyin": "Zhè běn shū hěn hǎokàn.",
+        "vi": "Quyển sách này rất hay.",
+        "en": "This book is very good."
+      }
+    },
+    "w488": {
+      "meaningVi": "chữ",
+      "meaningEn": "character; word",
+      "example": {
+        "zh": "这个字怎么读？",
+        "pinyin": "Zhège zì zěnme dú?",
+        "vi": "Chữ này đọc thế nào?",
+        "en": "How do you read this character?"
+      }
+    },
+    "w199": {
+      "meaningVi": "tiết học, bài học",
+      "meaningEn": "class; lesson",
+      "example": {
+        "zh": "我们今天有汉语课。",
+        "pinyin": "Wǒmen jīntiān yǒu Hànyǔ kè.",
+        "vi": "Hôm nay chúng tôi có tiết tiếng Trung.",
+        "en": "We have a Chinese class today."
+      }
+    },
+    "w320": {
+      "meaningVi": "vào học, lên lớp",
+      "meaningEn": "to attend class",
+      "example": {
+        "zh": "我们八点上课。",
+        "pinyin": "Wǒmen bā diǎn shàngkè.",
+        "vi": "Tám giờ chúng tôi vào học.",
+        "en": "Our class starts at eight."
+      }
+    },
+    "w394": {
+      "meaningVi": "tan học, hết tiết",
+      "meaningEn": "class is over",
+      "example": {
+        "zh": "下课了，我们去吃饭吧。",
+        "pinyin": "Xiàkè le, wǒmen qù chīfàn ba.",
+        "vi": "Tan học rồi, chúng ta đi ăn nhé.",
+        "en": "Class is over; let's go eat."
+      }
+    },
+    "w200": {
+      "meaningVi": "sách giáo khoa",
+      "meaningEn": "textbook",
+      "example": {
+        "zh": "我的汉语课本很新。",
+        "pinyin": "Wǒ de Hànyǔ kèběn hěn xīn.",
+        "vi": "Sách giáo khoa tiếng Trung của tôi rất mới.",
+        "en": "My Chinese textbook is very new."
+      }
+    },
+    "w201": {
+      "meaningVi": "bài khóa",
+      "meaningEn": "text of a lesson",
+      "example": {
+        "zh": "请读课文。",
+        "pinyin": "Qǐng dú kèwén.",
+        "vi": "Xin hãy đọc bài khóa.",
+        "en": "Please read the text."
+      }
+    },
+    "w137": {
+      "meaningVi": "chữ Hán",
+      "meaningEn": "Chinese character",
+      "example": {
+        "zh": "我喜欢汉字。",
+        "pinyin": "Wǒ xǐhuan Hànzì.",
+        "vi": "Tôi thích chữ Hán.",
+        "en": "I like Chinese characters."
+      }
+    },
+    "w409": {
+      "meaningVi": "viết",
+      "meaningEn": "to write",
+      "example": {
+        "zh": "请写你的名字。",
+        "pinyin": "Qǐng xiě nǐ de míngzi.",
+        "vi": "Xin hãy viết tên của bạn.",
+        "en": "Please write your name."
+      }
+    },
+    "w090": {
+      "meaningVi": "đọc",
+      "meaningEn": "to read; to read aloud",
+      "example": {
+        "zh": "请读这个字。",
+        "pinyin": "Qǐng dú zhège zì.",
+        "vi": "Xin hãy đọc chữ này.",
+        "en": "Please read this character."
+      }
+    },
+    "w091": {
+      "meaningVi": "đọc sách, học",
+      "meaningEn": "to read; to study",
+      "example": {
+        "zh": "他爱读书。",
+        "pinyin": "Tā ài dúshū.",
+        "vi": "Anh ấy thích đọc sách.",
+        "en": "He loves reading."
+      }
+    },
+    "w349": {
+      "meaningVi": "nói",
+      "meaningEn": "to speak; to say",
+      "example": {
+        "zh": "你会说汉语吗？",
+        "pinyin": "Nǐ huì shuō Hànyǔ ma?",
+        "vi": "Bạn biết nói tiếng Trung không?",
+        "en": "Can you speak Chinese?"
+      }
+    },
+    "w151": {
+      "meaningVi": "lời nói, câu chuyện",
+      "meaningEn": "words; speech",
+      "example": {
+        "zh": "他的话很多。",
+        "pinyin": "Tā de huà hěn duō.",
+        "vi": "Anh ấy nói rất nhiều.",
+        "en": "He talks a lot."
+      }
+    },
+    "w350": {
+      "meaningVi": "nói chuyện",
+      "meaningEn": "to speak; to talk",
+      "example": {
+        "zh": "上课别说话。",
+        "pinyin": "Shàngkè bié shuōhuà.",
+        "vi": "Đang học đừng nói chuyện.",
+        "en": "Don't talk during class."
+      }
+    },
+    "w361": {
+      "meaningVi": "nghe",
+      "meaningEn": "to listen; to hear",
+      "example": {
+        "zh": "请听老师说。",
+        "pinyin": "Qǐng tīng lǎoshī shuō.",
+        "vi": "Xin hãy nghe thầy cô nói.",
+        "en": "Please listen to the teacher."
+      }
+    },
+    "w364": {
+      "meaningVi": "chép chính tả",
+      "meaningEn": "dictation",
+      "note": "Thầy cô đọc, học sinh nghe rồi viết lại.",
+      "example": {
+        "zh": "明天我们有听写。",
+        "pinyin": "Míngtiān wǒmen yǒu tīngxiě.",
+        "vi": "Ngày mai chúng ta có bài chính tả.",
+        "en": "We have a dictation tomorrow."
+      }
+    },
+    "w362": {
+      "meaningVi": "nghe được, nghe thấy",
+      "meaningEn": "to hear",
+      "example": {
+        "zh": "我听到老师说话了。",
+        "pinyin": "Wǒ tīngdào lǎoshī shuōhuà le.",
+        "vi": "Tôi nghe thấy thầy cô nói rồi.",
+        "en": "I heard the teacher speaking."
+      }
+    },
+    "w363": {
+      "meaningVi": "nghe thấy",
+      "meaningEn": "to hear",
+      "example": {
+        "zh": "你听见了吗？",
+        "pinyin": "Nǐ tīngjiàn le ma?",
+        "vi": "Bạn nghe thấy chưa?",
+        "en": "Did you hear it?"
+      }
+    },
+    "w379": {
+      "meaningVi": "hỏi",
+      "meaningEn": "to ask",
+      "example": {
+        "zh": "我想问老师。",
+        "pinyin": "Wǒ xiǎng wèn lǎoshī.",
+        "vi": "Tôi muốn hỏi thầy cô.",
+        "en": "I want to ask the teacher."
+      }
+    },
+    "w155": {
+      "meaningVi": "trả lời",
+      "meaningEn": "to answer",
+      "example": {
+        "zh": "请你回答。",
+        "pinyin": "Qǐng nǐ huídá.",
+        "vi": "Mời bạn trả lời.",
+        "en": "Please answer."
+      }
+    },
+    "w474": {
+      "meaningVi": "biết",
+      "meaningEn": "to know",
+      "example": {
+        "zh": "我不知道他叫什么。",
+        "pinyin": "Wǒ bù zhīdào tā jiào shénme.",
+        "vi": "Tôi không biết anh ấy tên gì.",
+        "en": "I don't know what he is called."
+      }
+    },
+    "w246": {
+      "meaningVi": "hiểu, rõ ràng",
+      "meaningEn": "to understand; clear",
+      "example": {
+        "zh": "我明白了，谢谢老师！",
+        "pinyin": "Wǒ míngbai le, xièxie lǎoshī!",
+        "vi": "Em hiểu rồi, cảm ơn thầy cô!",
+        "en": "I understand now, thank you, teacher!"
+      }
+    },
+    "w168": {
+      "meaningVi": "nhớ kỹ",
+      "meaningEn": "to remember; to memorize",
+      "note": "住 sau động từ chỉ kết quả: giữ chắc, nhớ chắc.",
+      "example": {
+        "zh": "我记住你的名字了。",
+        "pinyin": "Wǒ jìzhu nǐ de míngzi le.",
+        "vi": "Tôi nhớ tên bạn rồi.",
+        "en": "I have remembered your name."
+      }
+    },
+    "w166": {
+      "meaningVi": "ghi nhớ, ghi chép",
+      "meaningEn": "to remember; to record",
+      "example": {
+        "zh": "请记这个字。",
+        "pinyin": "Qǐng jì zhège zì.",
+        "vi": "Xin hãy ghi nhớ chữ này.",
+        "en": "Please remember this character."
+      }
+    },
+    "w167": {
+      "meaningVi": "nhớ, còn nhớ",
+      "meaningEn": "to remember",
+      "example": {
+        "zh": "你还记得我吗？",
+        "pinyin": "Nǐ hái jìde wǒ ma?",
+        "vi": "Bạn còn nhớ tôi không?",
+        "en": "Do you still remember me?"
+      }
+    },
+    "w377": {
+      "meaningVi": "quên",
+      "meaningEn": "to forget",
+      "example": {
+        "zh": "我忘了他的名字。",
+        "pinyin": "Wǒ wàng le tā de míngzi.",
+        "vi": "Tôi quên tên anh ấy rồi.",
+        "en": "I forgot his name."
+      }
+    },
+    "w378": {
+      "meaningVi": "quên",
+      "meaningEn": "to forget",
+      "example": {
+        "zh": "我忘记那个字了。",
+        "pinyin": "Wǒ wàngjì nàge zì le.",
+        "vi": "Tôi quên chữ đó rồi.",
+        "en": "I forgot that character."
+      }
+    },
+    "w196": {
+      "meaningVi": "thi, kiểm tra",
+      "meaningEn": "to take or give an exam",
+      "example": {
+        "zh": "明天我们考汉语。",
+        "pinyin": "Míngtiān wǒmen kǎo Hànyǔ.",
+        "vi": "Ngày mai chúng tôi thi tiếng Trung.",
+        "en": "We have a Chinese exam tomorrow."
+      }
+    },
+    "w197": {
+      "meaningVi": "kỳ thi, bài thi",
+      "meaningEn": "exam; test",
+      "example": {
+        "zh": "明天有考试。",
+        "pinyin": "Míngtiān yǒu kǎoshì.",
+        "vi": "Ngày mai có kỳ thi.",
+        "en": "There is an exam tomorrow."
+      }
+    },
+    "w268": {
+      "meaningVi": "khó",
+      "meaningEn": "difficult",
+      "example": {
+        "zh": "这个字很难写。",
+        "pinyin": "Zhège zì hěn nán xiě.",
+        "vi": "Chữ này rất khó viết.",
+        "en": "This character is hard to write."
+      }
+    },
+    "w062": {
+      "meaningVi": "đại học",
+      "meaningEn": "university",
+      "example": {
+        "zh": "我哥哥在大学学习。",
+        "pinyin": "Wǒ gēge zài dàxué xuéxí.",
+        "vi": "Anh trai tôi học ở đại học.",
+        "en": "My older brother studies at a university."
+      }
+    },
+    "w481": {
+      "meaningVi": "trung học (cấp 2, cấp 3)",
+      "meaningEn": "middle or high school",
+      "example": {
+        "zh": "他是中学老师。",
+        "pinyin": "Tā shì zhōngxué lǎoshī.",
+        "vi": "Anh ấy là giáo viên trung học.",
+        "en": "He is a secondary school teacher."
+      }
+    },
+    "w406": {
+      "meaningVi": "tiểu học",
+      "meaningEn": "primary school",
+      "example": {
+        "zh": "弟弟在小学学习。",
+        "pinyin": "Dìdi zài xiǎoxué xuéxí.",
+        "vi": "Em trai học ở trường tiểu học.",
+        "en": "My younger brother studies at a primary school."
+      }
+    },
+    "w422": {
+      "meaningVi": "học viện",
+      "meaningEn": "institute; college",
+      "example": {
+        "zh": "他在这个学院学汉语。",
+        "pinyin": "Tā zài zhège xuéyuàn xué Hànyǔ.",
+        "vi": "Anh ấy học tiếng Trung ở học viện này.",
+        "en": "He studies Chinese at this institute."
+      }
+    },
+    "w009": {
+      "meaningVi": "lớp",
+      "meaningEn": "class (group of students)",
+      "example": {
+        "zh": "我们班有二十个人。",
+        "pinyin": "Wǒmen bān yǒu èrshí gè rén.",
+        "vi": "Lớp chúng tôi có hai mươi người.",
+        "en": "Our class has twenty people."
+      }
+    },
+    "w175": {
+      "meaningVi": "dạy",
+      "meaningEn": "to teach",
+      "note": "Đọc jiāo (thanh 1) là \"dạy\".",
+      "example": {
+        "zh": "她教我们汉语。",
+        "pinyin": "Tā jiāo wǒmen Hànyǔ.",
+        "vi": "Cô ấy dạy chúng tôi tiếng Trung.",
+        "en": "She teaches us Chinese."
+      }
+    },
+    "w177": {
+      "meaningVi": "tòa nhà học",
+      "meaningEn": "classroom building",
+      "example": {
+        "zh": "我们的教学楼很大。",
+        "pinyin": "Wǒmen de jiàoxuélóu hěn dà.",
+        "vi": "Tòa nhà học của chúng tôi rất lớn.",
+        "en": "Our classroom building is very big."
+      }
+    },
+    "w366": {
+      "meaningVi": "thư viện",
+      "meaningEn": "library",
+      "example": {
+        "zh": "我常去图书馆读书。",
+        "pinyin": "Wǒ cháng qù túshūguǎn dúshū.",
+        "vi": "Tôi thường đến thư viện đọc sách.",
+        "en": "I often go to the library to read."
+      }
+    },
+    "w342": {
+      "meaningVi": "cặp sách",
+      "meaningEn": "schoolbag",
+      "example": {
+        "zh": "我的书包很新。",
+        "pinyin": "Wǒ de shūbāo hěn xīn.",
+        "vi": "Cặp sách của tôi rất mới.",
+        "en": "My schoolbag is very new."
+      }
+    },
+    "w023": {
+      "meaningVi": "quyển vở",
+      "meaningEn": "notebook",
+      "example": {
+        "zh": "这个本子是我的。",
+        "pinyin": "Zhège běnzi shì wǒ de.",
+        "vi": "Quyển vở này là của tôi.",
+        "en": "This notebook is mine."
+      }
+    },
+    "w370": {
+      "meaningVi": "ngoại ngữ",
+      "meaningEn": "foreign language",
+      "example": {
+        "zh": "你会说外语吗？",
+        "pinyin": "Nǐ huì shuō wàiyǔ ma?",
+        "vi": "Bạn biết nói ngoại ngữ không?",
+        "en": "Can you speak a foreign language?"
+      }
+    },
+    "w475": {
+      "meaningVi": "kiến thức",
+      "meaningEn": "knowledge",
+      "example": {
+        "zh": "书里有很多知识。",
+        "pinyin": "Shū lǐ yǒu hěn duō zhīshi.",
+        "vi": "Trong sách có rất nhiều kiến thức.",
+        "en": "Books hold a lot of knowledge."
+      }
+    },
+    "w307": {
+      "meaningVi": "chăm chỉ, nghiêm túc",
+      "meaningEn": "serious; conscientious",
+      "example": {
+        "zh": "他学习很认真。",
+        "pinyin": "Tā xuéxí hěn rènzhēn.",
+        "vi": "Anh ấy học hành rất nghiêm túc.",
+        "en": "He studies very conscientiously."
+      }
+    },
+    "w440": {
+      "meaningVi": "dùng, sử dụng",
+      "meaningEn": "to use",
+      "example": {
+        "zh": "我用这个本子写字。",
+        "pinyin": "Wǒ yòng zhège běnzi xiě zì.",
+        "vi": "Tôi dùng quyển vở này để viết chữ.",
+        "en": "I use this notebook to write."
+      }
+    },
+    "w446": {
+      "meaningVi": "có ích",
+      "meaningEn": "useful",
+      "example": {
+        "zh": "汉语很有用。",
+        "pinyin": "Hànyǔ hěn yǒuyòng.",
+        "vi": "Tiếng Trung rất có ích.",
+        "en": "Chinese is very useful."
+      }
+    }
+  }
+}

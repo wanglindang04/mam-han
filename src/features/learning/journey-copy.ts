@@ -25,6 +25,16 @@ const vi = {
   dueBadge: (count: number) => `${count} thẻ`,
   question: (n: number, total: number) => `Câu ${n}/${total}`,
   mapHere: "Học tiếp",
+  lessonKind: { vocab: "Học từ mới", quiz: "Luyện tập", test: "Kiểm tra" },
+  journeyProgress: (done: number, total: number) => `${done}/${total} bài trong hành trình`,
+  journeyLabel: "Hành trình",
+  introTitle: "Từ mới trong bài",
+  introCount: (n: number, total: number) => `Thẻ ${n}/${total}`,
+  introPrevious: "Thẻ trước",
+  introNext: "Thẻ tiếp",
+  introPractice: "Bắt đầu luyện tập",
+  introExample: "Ví dụ",
+  introTraditional: "Phồn thể",
 };
 
 const en: typeof vi = {
@@ -51,6 +61,16 @@ const en: typeof vi = {
   dueBadge: (count) => `${count} cards`,
   question: (n, total) => `Question ${n}/${total}`,
   mapHere: "Continue",
+  lessonKind: { vocab: "New words", quiz: "Practice", test: "Test" },
+  journeyProgress: (done, total) => `${done}/${total} lessons in this journey`,
+  journeyLabel: "Journey",
+  introTitle: "New words in this lesson",
+  introCount: (n, total) => `Card ${n}/${total}`,
+  introPrevious: "Previous card",
+  introNext: "Next card",
+  introPractice: "Start practising",
+  introExample: "Example",
+  introTraditional: "Traditional",
 };
 
 export function journeyCopy(locale: LearnerPreferences["uiLocale"]) {

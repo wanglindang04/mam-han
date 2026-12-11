@@ -1,0 +1,553 @@
+{
+  "lessons": {
+    "j04-v1": {
+      "title": "Bố mẹ, anh chị em",
+      "titleEn": "Parents and siblings"
+    },
+    "j04-v2": {
+      "title": "Ông bà, con cái",
+      "titleEn": "Grandparents and children"
+    },
+    "j04-v3": {
+      "title": "Nam, nữ và trẻ em",
+      "titleEn": "Male, female and children"
+    },
+    "j04-v4": {
+      "title": "Bạn trai, bạn gái, bạn bè",
+      "titleEn": "Boyfriend, girlfriend, friends"
+    },
+    "j04-v5": {
+      "title": "Cách gọi và nghề nghiệp",
+      "titleEn": "Forms of address and jobs"
+    },
+    "j04-v6": {
+      "title": "Học sinh và cảm xúc",
+      "titleEn": "Students and feelings"
+    },
+    "j04-v7": {
+      "title": "Ở nhà cùng nhau",
+      "titleEn": "At home together"
+    }
+  },
+  "words": {
+    "w169": {
+      "meaningVi": "nhà, gia đình",
+      "meaningEn": "home; family",
+      "example": {
+        "zh": "我家在北京。",
+        "pinyin": "Wǒ jiā zài Běijīng.",
+        "vi": "Nhà tôi ở Bắc Kinh.",
+        "en": "My home is in Beijing."
+      }
+    },
+    "w004": {
+      "meaningVi": "bố",
+      "meaningEn": "dad",
+      "note": "Có thể nói gọn là 爸.",
+      "example": {
+        "zh": "我爸爸是老师。",
+        "pinyin": "Wǒ bàba shì lǎoshī.",
+        "vi": "Bố tôi là giáo viên.",
+        "en": "My dad is a teacher."
+      }
+    },
+    "w224": {
+      "meaningVi": "mẹ",
+      "meaningEn": "mom",
+      "note": "Có thể nói gọn là 妈.",
+      "example": {
+        "zh": "我妈妈很高兴。",
+        "pinyin": "Wǒ māma hěn gāoxìng.",
+        "vi": "Mẹ tôi rất vui.",
+        "en": "My mom is very happy."
+      }
+    },
+    "w118": {
+      "meaningVi": "anh trai",
+      "meaningEn": "older brother",
+      "note": "Có thể nói gọn là 哥.",
+      "example": {
+        "zh": "我有一个哥哥。",
+        "pinyin": "Wǒ yǒu yí gè gēge.",
+        "vi": "Tôi có một anh trai.",
+        "en": "I have an older brother."
+      }
+    },
+    "w178": {
+      "meaningVi": "chị gái",
+      "meaningEn": "older sister",
+      "note": "Có thể nói gọn là 姐.",
+      "example": {
+        "zh": "我姐姐在北京。",
+        "pinyin": "Wǒ jiějie zài Běijīng.",
+        "vi": "Chị gái tôi ở Bắc Kinh.",
+        "en": "My older sister is in Beijing."
+      }
+    },
+    "w074": {
+      "meaningVi": "em trai",
+      "meaningEn": "younger brother",
+      "example": {
+        "zh": "我弟弟八岁。",
+        "pinyin": "Wǒ dìdi bā suì.",
+        "vi": "Em trai tôi tám tuổi.",
+        "en": "My younger brother is eight."
+      }
+    },
+    "w237": {
+      "meaningVi": "em gái",
+      "meaningEn": "younger sister",
+      "example": {
+        "zh": "我妹妹十六岁。",
+        "pinyin": "Wǒ mèimei shíliù suì.",
+        "vi": "Em gái tôi mười sáu tuổi.",
+        "en": "My younger sister is sixteen."
+      }
+    },
+    "w424": {
+      "meaningVi": "ông nội",
+      "meaningEn": "paternal grandfather",
+      "note": "Chỉ ông bên nội (cha của bố).",
+      "example": {
+        "zh": "爷爷，您好！",
+        "pinyin": "Yéye, nín hǎo!",
+        "vi": "Ông ơi, chào ông ạ!",
+        "en": "Hello, Grandpa!"
+      }
+    },
+    "w260": {
+      "meaningVi": "bà nội",
+      "meaningEn": "paternal grandmother",
+      "note": "Chỉ bà bên nội (mẹ của bố).",
+      "example": {
+        "zh": "我奶奶六十岁。",
+        "pinyin": "Wǒ nǎinai liùshí suì.",
+        "vi": "Bà nội tôi sáu mươi tuổi.",
+        "en": "My grandmother is sixty."
+      }
+    },
+    "w171": {
+      "meaningVi": "người nhà",
+      "meaningEn": "family members",
+      "example": {
+        "zh": "我家人都在北京。",
+        "pinyin": "Wǒ jiārén dōu zài Běijīng.",
+        "vi": "Người nhà tôi đều ở Bắc Kinh.",
+        "en": "My family are all in Beijing."
+      }
+    },
+    "w135": {
+      "meaningVi": "con, trẻ con",
+      "meaningEn": "child",
+      "example": {
+        "zh": "你有几个孩子？",
+        "pinyin": "Nǐ yǒu jǐ gè háizi?",
+        "vi": "Bạn có mấy đứa con?",
+        "en": "How many children do you have?"
+      }
+    },
+    "w097": {
+      "meaningVi": "con trai",
+      "meaningEn": "son",
+      "example": {
+        "zh": "我有一个儿子。",
+        "pinyin": "Wǒ yǒu yí gè érzi.",
+        "vi": "Tôi có một con trai.",
+        "en": "I have a son."
+      }
+    },
+    "w277": {
+      "meaningVi": "con gái",
+      "meaningEn": "daughter",
+      "example": {
+        "zh": "她有两个女儿。",
+        "pinyin": "Tā yǒu liǎng gè nǚ'ér.",
+        "vi": "Cô ấy có hai con gái.",
+        "en": "She has two daughters."
+      }
+    },
+    "w067": {
+      "meaningVi": "trợ từ chỉ sở hữu, của",
+      "meaningEn": "possessive particle",
+      "note": "的 nối từ chỉ người sở hữu với danh từ: 我的家. Với người thân thiết có thể bỏ: 我妈妈.",
+      "example": {
+        "zh": "这是我的家。",
+        "pinyin": "Zhè shì wǒ de jiā.",
+        "vi": "Đây là nhà của tôi.",
+        "en": "This is my home."
+      }
+    },
+    "w261": {
+      "meaningVi": "nam",
+      "meaningEn": "male",
+      "note": "男 đứng trước danh từ để chỉ giới tính.",
+      "example": {
+        "zh": "他是男学生。",
+        "pinyin": "Tā shì nán xuésheng.",
+        "vi": "Cậu ấy là nam sinh.",
+        "en": "He is a male student."
+      }
+    },
+    "w276": {
+      "meaningVi": "nữ",
+      "meaningEn": "female",
+      "note": "女 đứng trước danh từ để chỉ giới tính.",
+      "example": {
+        "zh": "她是女老师。",
+        "pinyin": "Tā shì nǚ lǎoshī.",
+        "vi": "Cô ấy là giáo viên nữ.",
+        "en": "She is a female teacher."
+      }
+    },
+    "w264": {
+      "meaningVi": "đàn ông",
+      "meaningEn": "man",
+      "example": {
+        "zh": "那个男人是我爸爸。",
+        "pinyin": "Nàge nánrén shì wǒ bàba.",
+        "vi": "Người đàn ông kia là bố tôi.",
+        "en": "That man is my dad."
+      }
+    },
+    "w280": {
+      "meaningVi": "phụ nữ",
+      "meaningEn": "woman",
+      "example": {
+        "zh": "这个女人很高。",
+        "pinyin": "Zhège nǚrén hěn gāo.",
+        "vi": "Người phụ nữ này rất cao.",
+        "en": "This woman is very tall."
+      }
+    },
+    "w262": {
+      "meaningVi": "bé trai, con trai (trẻ)",
+      "meaningEn": "boy",
+      "example": {
+        "zh": "他是一个男孩儿。",
+        "pinyin": "Tā shì yí gè nánháir.",
+        "vi": "Cậu ấy là một cậu bé.",
+        "en": "He is a boy."
+      }
+    },
+    "w278": {
+      "meaningVi": "bé gái, con gái (trẻ)",
+      "meaningEn": "girl",
+      "example": {
+        "zh": "那个女孩儿是我妹妹。",
+        "pinyin": "Nàge nǚháir shì wǒ mèimei.",
+        "vi": "Cô bé kia là em gái tôi.",
+        "en": "That girl is my younger sister."
+      }
+    },
+    "w402": {
+      "meaningVi": "trẻ nhỏ, em bé",
+      "meaningEn": "small child",
+      "example": {
+        "zh": "这个小孩儿几岁？",
+        "pinyin": "Zhège xiǎoháir jǐ suì?",
+        "vi": "Đứa bé này mấy tuổi?",
+        "en": "How old is this child?"
+      }
+    },
+    "w263": {
+      "meaningVi": "bạn trai",
+      "meaningEn": "boyfriend",
+      "example": {
+        "zh": "他是我男朋友。",
+        "pinyin": "Tā shì wǒ nánpéngyou.",
+        "vi": "Anh ấy là bạn trai tôi.",
+        "en": "He is my boyfriend."
+      }
+    },
+    "w279": {
+      "meaningVi": "bạn gái",
+      "meaningEn": "girlfriend",
+      "example": {
+        "zh": "你有女朋友吗？",
+        "pinyin": "Nǐ yǒu nǚpéngyou ma?",
+        "vi": "Bạn có bạn gái chưa?",
+        "en": "Do you have a girlfriend?"
+      }
+    },
+    "w265": {
+      "meaningVi": "nam sinh, bạn nam",
+      "meaningEn": "boy; male student",
+      "example": {
+        "zh": "这个同学是男生。",
+        "pinyin": "Zhège tóngxué shì nánshēng.",
+        "vi": "Bạn học này là con trai.",
+        "en": "This classmate is a boy."
+      }
+    },
+    "w281": {
+      "meaningVi": "nữ sinh, bạn nữ",
+      "meaningEn": "girl; female student",
+      "example": {
+        "zh": "我们有三个女生。",
+        "pinyin": "Wǒmen yǒu sān gè nǚshēng.",
+        "vi": "Chúng tôi có ba bạn nữ.",
+        "en": "We have three girls."
+      }
+    },
+    "w404": {
+      "meaningVi": "bạn nhỏ, em nhỏ",
+      "meaningEn": "child; little friend",
+      "note": "Cách gọi thân mật với trẻ em.",
+      "example": {
+        "zh": "小朋友，你好！",
+        "pinyin": "Xiǎopéngyǒu, nǐ hǎo!",
+        "vi": "Chào bạn nhỏ!",
+        "en": "Hello, little friend!"
+      }
+    },
+    "w376": {
+      "meaningVi": "bạn trên mạng",
+      "meaningEn": "online friend",
+      "example": {
+        "zh": "他是我的网友。",
+        "pinyin": "Tā shì wǒ de wǎngyǒu.",
+        "vi": "Anh ấy là bạn qua mạng của tôi.",
+        "en": "He is my online friend."
+      }
+    },
+    "w027": {
+      "meaningVi": "người khác",
+      "meaningEn": "other people",
+      "example": {
+        "zh": "我不认识别人。",
+        "pinyin": "Wǒ bú rènshi biéren.",
+        "vi": "Tôi không quen người khác.",
+        "en": "I do not know the others."
+      }
+    },
+    "w398": {
+      "meaningVi": "ông, ngài; chồng",
+      "meaningEn": "Mr.; sir",
+      "note": "Cũng là cách gọi lịch sự một người đàn ông.",
+      "example": {
+        "zh": "先生，请坐。",
+        "pinyin": "Xiānsheng, qǐng zuò.",
+        "vi": "Thưa ông, mời ngồi.",
+        "en": "Sir, please sit down."
+      }
+    },
+    "w403": {
+      "meaningVi": "cô, tiểu thư",
+      "meaningEn": "Miss; young lady",
+      "note": "Dùng để gọi lịch sự một cô gái trẻ.",
+      "example": {
+        "zh": "小姐，请进。",
+        "pinyin": "Xiǎojie, qǐngjìn.",
+        "vi": "Cô ơi, mời vào.",
+        "en": "Miss, please come in."
+      }
+    },
+    "w208": {
+      "meaningVi": "người già",
+      "meaningEn": "elderly person",
+      "example": {
+        "zh": "那个老人是我爷爷。",
+        "pinyin": "Nàge lǎorén shì wǒ yéye.",
+        "vi": "Cụ ông kia là ông tôi.",
+        "en": "That old man is my grandfather."
+      }
+    },
+    "w207": {
+      "meaningVi": "già",
+      "meaningEn": "old",
+      "note": "Thường nói về tuổi tác của người: 爷爷老了 (ông đã già).",
+      "example": {
+        "zh": "爷爷老了。",
+        "pinyin": "Yéye lǎo le.",
+        "vi": "Ông đã già rồi.",
+        "en": "Grandpa has grown old."
+      }
+    },
+    "w429": {
+      "meaningVi": "bác sĩ",
+      "meaningEn": "doctor",
+      "example": {
+        "zh": "我妈妈是医生。",
+        "pinyin": "Wǒ māma shì yīshēng.",
+        "vi": "Mẹ tôi là bác sĩ.",
+        "en": "My mom is a doctor."
+      }
+    },
+    "w123": {
+      "meaningVi": "công nhân",
+      "meaningEn": "worker",
+      "example": {
+        "zh": "我爸爸是工人。",
+        "pinyin": "Wǒ bàba shì gōngrén.",
+        "vi": "Bố tôi là công nhân.",
+        "en": "My dad is a worker."
+      }
+    },
+    "w029": {
+      "meaningVi": "bệnh nhân",
+      "meaningEn": "patient",
+      "example": {
+        "zh": "医生有三个病人。",
+        "pinyin": "Yīshēng yǒu sān gè bìngrén.",
+        "vi": "Bác sĩ có ba bệnh nhân.",
+        "en": "The doctor has three patients."
+      }
+    },
+    "w063": {
+      "meaningVi": "sinh viên đại học",
+      "meaningEn": "university student",
+      "example": {
+        "zh": "我哥哥是大学生。",
+        "pinyin": "Wǒ gēge shì dàxuéshēng.",
+        "vi": "Anh trai tôi là sinh viên đại học.",
+        "en": "My older brother is a university student."
+      }
+    },
+    "w482": {
+      "meaningVi": "học sinh trung học",
+      "meaningEn": "middle or high school student",
+      "example": {
+        "zh": "我妹妹是中学生。",
+        "pinyin": "Wǒ mèimei shì zhōngxuéshēng.",
+        "vi": "Em gái tôi là học sinh trung học.",
+        "en": "My younger sister is a middle school student."
+      }
+    },
+    "w407": {
+      "meaningVi": "học sinh tiểu học",
+      "meaningEn": "primary school student",
+      "example": {
+        "zh": "我弟弟是小学生。",
+        "pinyin": "Wǒ dìdi shì xiǎoxuéshēng.",
+        "vi": "Em trai tôi là học sinh tiểu học.",
+        "en": "My younger brother is a primary school student."
+      }
+    },
+    "w001": {
+      "meaningVi": "yêu, thương",
+      "meaningEn": "to love",
+      "example": {
+        "zh": "我爱我的家人。",
+        "pinyin": "Wǒ ài wǒ de jiārén.",
+        "vi": "Tôi yêu gia đình tôi.",
+        "en": "I love my family."
+      }
+    },
+    "w388": {
+      "meaningVi": "thích",
+      "meaningEn": "to like",
+      "example": {
+        "zh": "你喜欢汉语吗？",
+        "pinyin": "Nǐ xǐhuan Hànyǔ ma?",
+        "vi": "Bạn có thích tiếng Hán không?",
+        "en": "Do you like Chinese?"
+      }
+    },
+    "w400": {
+      "meaningVi": "muốn; nhớ; nghĩ",
+      "meaningEn": "to want; to miss; to think",
+      "note": "想 + động từ = muốn làm gì; 想 + người = nhớ ai.",
+      "example": {
+        "zh": "我想去北京。",
+        "pinyin": "Wǒ xiǎng qù Běijīng.",
+        "vi": "Tôi muốn đi Bắc Kinh.",
+        "en": "I want to go to Beijing."
+      }
+    },
+    "w145": {
+      "meaningVi": "và, với",
+      "meaningEn": "and; with",
+      "note": "和 nối hai danh từ hoặc đại từ, không nối hai câu.",
+      "example": {
+        "zh": "我和妈妈都很高兴。",
+        "pinyin": "Wǒ hé māma dōu hěn gāoxìng.",
+        "vi": "Tôi và mẹ đều rất vui.",
+        "en": "Mom and I are both very happy."
+      }
+    },
+    "w456": {
+      "meaningVi": "ở nhà",
+      "meaningEn": "at home",
+      "example": {
+        "zh": "我今天在家。",
+        "pinyin": "Wǒ jīntiān zài jiā.",
+        "vi": "Hôm nay tôi ở nhà.",
+        "en": "I am at home today."
+      }
+    },
+    "w170": {
+      "meaningVi": "trong nhà",
+      "meaningEn": "at home; inside the house",
+      "example": {
+        "zh": "我家里有五个人。",
+        "pinyin": "Wǒ jiālǐ yǒu wǔ gè rén.",
+        "vi": "Nhà tôi có năm người.",
+        "en": "There are five people in my home."
+      }
+    },
+    "w485": {
+      "meaningVi": "ở, cư trú",
+      "meaningEn": "to live; to stay",
+      "example": {
+        "zh": "我住在北京。",
+        "pinyin": "Wǒ zhù zài Běijīng.",
+        "vi": "Tôi sống ở Bắc Kinh.",
+        "en": "I live in Beijing."
+      }
+    },
+    "w122": {
+      "meaningVi": "cùng với, theo",
+      "meaningEn": "with; to follow",
+      "note": "跟 + người + động từ: làm việc gì cùng ai.",
+      "example": {
+        "zh": "我跟朋友去北京。",
+        "pinyin": "Wǒ gēn péngyou qù Běijīng.",
+        "vi": "Tôi đi Bắc Kinh cùng bạn.",
+        "en": "I am going to Beijing with a friend."
+      }
+    },
+    "w438": {
+      "meaningVi": "cùng nhau",
+      "meaningEn": "together",
+      "note": "一起 đứng trước động từ.",
+      "example": {
+        "zh": "我们一起去吧。",
+        "pinyin": "Wǒmen yìqǐ qù ba.",
+        "vi": "Chúng ta cùng đi nhé.",
+        "en": "Let's go together."
+      }
+    },
+    "w433": {
+      "meaningVi": "cùng nhau, một chỗ",
+      "meaningEn": "together",
+      "note": "Nghĩa như 一起, hay dùng trong khẩu ngữ phương Bắc.",
+      "example": {
+        "zh": "我和你一块儿去。",
+        "pinyin": "Wǒ hé nǐ yíkuàir qù.",
+        "vi": "Tôi và bạn cùng đi.",
+        "en": "You and I will go together."
+      }
+    },
+    "w470": {
+      "meaningVi": "thật, rất",
+      "meaningEn": "really; very",
+      "note": "真 + tính từ để nhấn mạnh cảm xúc.",
+      "example": {
+        "zh": "今天真高兴！",
+        "pinyin": "Jīntiān zhēn gāoxìng!",
+        "vi": "Hôm nay vui thật!",
+        "en": "I am so happy today!"
+      }
+    },
+    "w471": {
+      "meaningVi": "thật sự, quả thật",
+      "meaningEn": "really; indeed",
+      "example": {
+        "zh": "他真的是医生吗？",
+        "pinyin": "Tā zhēnde shì yīshēng ma?",
+        "vi": "Anh ấy thật sự là bác sĩ à?",
+        "en": "Is he really a doctor?"
+      }
+    }
+  }
+}

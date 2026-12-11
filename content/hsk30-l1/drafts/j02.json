@@ -1,0 +1,563 @@
+{
+  "lessons": {
+    "j02-v1": {
+      "title": "Số từ một đến bảy",
+      "titleEn": "Numbers one to seven"
+    },
+    "j02-v2": {
+      "title": "Tám, chín, mười, trăm, hai",
+      "titleEn": "Eight to ten, hundred, two"
+    },
+    "j02-v3": {
+      "title": "Lượng từ, tuổi, số thứ tự",
+      "titleEn": "Measure words, age, ordinals"
+    },
+    "j02-v4": {
+      "title": "Nhiều, ít, có và không",
+      "titleEn": "Many, few, have and not have"
+    },
+    "j02-v5": {
+      "title": "Lớn, nhỏ, một chút",
+      "titleEn": "Big, small, a little"
+    },
+    "j02-v6": {
+      "title": "Cái này, cái kia, cái nào",
+      "titleEn": "This, that, which"
+    },
+    "j02-v7": {
+      "title": "Đúng sai, sách và so sánh",
+      "titleEn": "Right, wrong, books, comparing"
+    }
+  },
+  "words": {
+    "w427": {
+      "meaningVi": "một",
+      "meaningEn": "one",
+      "note": "Đổi thanh: trước thanh 4 đọc yí (yí gè), trước thanh 1-2-3 đọc yì.",
+      "example": {
+        "zh": "我有一个朋友。",
+        "pinyin": "Wǒ yǒu yí gè péngyou.",
+        "vi": "Tôi có một người bạn.",
+        "en": "I have a friend."
+      }
+    },
+    "w098": {
+      "meaningVi": "hai (số đếm)",
+      "meaningEn": "two",
+      "note": "Dùng khi đọc số; trước lượng từ thường dùng 两.",
+      "example": {
+        "zh": "他二十岁。",
+        "pinyin": "Tā èrshí suì.",
+        "vi": "Anh ấy hai mươi tuổi.",
+        "en": "He is twenty years old."
+      }
+    },
+    "w311": {
+      "meaningVi": "ba",
+      "meaningEn": "three",
+      "example": {
+        "zh": "我有三个同学。",
+        "pinyin": "Wǒ yǒu sān gè tóngxué.",
+        "vi": "Tôi có ba bạn học.",
+        "en": "I have three classmates."
+      }
+    },
+    "w351": {
+      "meaningVi": "bốn",
+      "meaningEn": "four",
+      "example": {
+        "zh": "他有四个朋友。",
+        "pinyin": "Tā yǒu sì gè péngyou.",
+        "vi": "Anh ấy có bốn người bạn.",
+        "en": "He has four friends."
+      }
+    },
+    "w382": {
+      "meaningVi": "năm (số)",
+      "meaningEn": "five",
+      "example": {
+        "zh": "她有五个同学。",
+        "pinyin": "Tā yǒu wǔ gè tóngxué.",
+        "vi": "Cô ấy có năm bạn học.",
+        "en": "She has five classmates."
+      }
+    },
+    "w217": {
+      "meaningVi": "sáu",
+      "meaningEn": "six",
+      "example": {
+        "zh": "我们有六个人。",
+        "pinyin": "Wǒmen yǒu liù gè rén.",
+        "vi": "Chúng tôi có sáu người.",
+        "en": "There are six of us."
+      }
+    },
+    "w286": {
+      "meaningVi": "bảy",
+      "meaningEn": "seven",
+      "example": {
+        "zh": "我们七个人都是同学。",
+        "pinyin": "Wǒmen qī gè rén dōu shì tóngxué.",
+        "vi": "Bảy người chúng tôi đều là bạn học.",
+        "en": "All seven of us are classmates."
+      }
+    },
+    "w003": {
+      "meaningVi": "tám",
+      "meaningEn": "eight",
+      "example": {
+        "zh": "老师有八个学生。",
+        "pinyin": "Lǎoshī yǒu bā gè xuésheng.",
+        "vi": "Thầy giáo có tám học sinh.",
+        "en": "The teacher has eight students."
+      }
+    },
+    "w185": {
+      "meaningVi": "chín",
+      "meaningEn": "nine",
+      "example": {
+        "zh": "她九岁。",
+        "pinyin": "Tā jiǔ suì.",
+        "vi": "Cô bé chín tuổi.",
+        "en": "She is nine years old."
+      }
+    },
+    "w332": {
+      "meaningVi": "mười",
+      "meaningEn": "ten",
+      "example": {
+        "zh": "我有十个朋友。",
+        "pinyin": "Wǒ yǒu shí gè péngyou.",
+        "vi": "Tôi có mười người bạn.",
+        "en": "I have ten friends."
+      }
+    },
+    "w216": {
+      "meaningVi": "không (số 0)",
+      "meaningEn": "zero",
+      "note": "Dùng 零 khi giữa số có chữ số 0: 一百零五. Cũng viết 〇.",
+      "example": {
+        "zh": "这是第一百零五页。",
+        "pinyin": "Zhè shì dì yì bǎi líng wǔ yè.",
+        "vi": "Đây là trang một trăm linh năm.",
+        "en": "This is page one hundred and five."
+      }
+    },
+    "w008": {
+      "meaningVi": "trăm",
+      "meaningEn": "hundred",
+      "example": {
+        "zh": "我有一百个朋友。",
+        "pinyin": "Wǒ yǒu yì bǎi gè péngyou.",
+        "vi": "Tôi có một trăm người bạn.",
+        "en": "I have a hundred friends."
+      }
+    },
+    "w215": {
+      "meaningVi": "hai (trước lượng từ)",
+      "meaningEn": "two (before measure words)",
+      "note": "Trước lượng từ dùng 两 chứ không dùng 二: 两个人.",
+      "example": {
+        "zh": "我有两个同学。",
+        "pinyin": "Wǒ yǒu liǎng gè tóngxué.",
+        "vi": "Tôi có hai bạn học.",
+        "en": "I have two classmates."
+      }
+    },
+    "w165": {
+      "meaningVi": "mấy (hỏi số nhỏ)",
+      "meaningEn": "how many (small numbers)",
+      "note": "Hỏi số lượng nhỏ, thường dưới mười; đứng trước lượng từ.",
+      "example": {
+        "zh": "你有几个朋友？",
+        "pinyin": "Nǐ yǒu jǐ gè péngyou?",
+        "vi": "Bạn có mấy người bạn?",
+        "en": "How many friends do you have?"
+      }
+    },
+    "w120": {
+      "meaningVi": "cái, con, người (lượng từ chung)",
+      "meaningEn": "general measure word",
+      "note": "Lượng từ phổ biến nhất, đi giữa số và danh từ: 三个人.",
+      "example": {
+        "zh": "这个人是我同学。",
+        "pinyin": "Zhège rén shì wǒ tóngxué.",
+        "vi": "Người này là bạn học của tôi.",
+        "en": "This person is my classmate."
+      }
+    },
+    "w095": {
+      "meaningVi": "bao nhiêu",
+      "meaningEn": "how many, how much",
+      "note": "Hỏi số lượng lớn hoặc chưa rõ; có thể không cần lượng từ.",
+      "example": {
+        "zh": "你们有多少学生？",
+        "pinyin": "Nǐmen yǒu duōshao xuésheng?",
+        "vi": "Các bạn có bao nhiêu học sinh?",
+        "en": "How many students do you have?"
+      }
+    },
+    "w353": {
+      "meaningVi": "tuổi",
+      "meaningEn": "years old",
+      "note": "Hỏi tuổi trẻ em dùng 几岁.",
+      "example": {
+        "zh": "你几岁？",
+        "pinyin": "Nǐ jǐ suì?",
+        "vi": "Bạn mấy tuổi?",
+        "en": "How old are you?"
+      }
+    },
+    "w202": {
+      "meaningVi": "nhân khẩu (lượng từ người trong nhà)",
+      "meaningEn": "measure word for family members",
+      "note": "Nghĩa gốc là miệng; dùng đếm số người trong gia đình.",
+      "example": {
+        "zh": "我家有五口人。",
+        "pinyin": "Wǒ jiā yǒu wǔ kǒu rén.",
+        "vi": "Nhà tôi có năm người.",
+        "en": "There are five people in my family."
+      }
+    },
+    "w053": {
+      "meaningVi": "lần",
+      "meaningEn": "time, occurrence",
+      "note": "Lượng từ đếm số lần: 一次, 两次.",
+      "example": {
+        "zh": "请你再介绍一次。",
+        "pinyin": "Qǐng nǐ zài jièshào yí cì.",
+        "vi": "Xin bạn giới thiệu thêm một lần nữa.",
+        "en": "Please introduce it once more."
+      }
+    },
+    "w075": {
+      "meaningVi": "thứ (tiền tố số thứ tự)",
+      "meaningEn": "ordinal prefix",
+      "note": "Đặt trước số để tạo số thứ tự: 第二 (thứ hai).",
+      "example": {
+        "zh": "他是第一个学生。",
+        "pinyin": "Tā shì dì yī gè xuésheng.",
+        "vi": "Anh ấy là học sinh đầu tiên.",
+        "en": "He is the first student."
+      }
+    },
+    "w143": {
+      "meaningVi": "số (thứ tự), ngày",
+      "meaningEn": "number, ordinal",
+      "note": "Đặt sau số để chỉ số hiệu hoặc ngày trong tháng.",
+      "example": {
+        "zh": "我是三号。",
+        "pinyin": "Wǒ shì sān hào.",
+        "vi": "Tôi là số ba.",
+        "en": "I am number three."
+      }
+    },
+    "w094": {
+      "meaningVi": "nhiều",
+      "meaningEn": "many, much",
+      "example": {
+        "zh": "中国人很多。",
+        "pinyin": "Zhōngguó rén hěn duō.",
+        "vi": "Người Trung Quốc rất đông.",
+        "en": "There are many Chinese people."
+      }
+    },
+    "w324": {
+      "meaningVi": "ít",
+      "meaningEn": "few, little",
+      "note": "Đọc thanh 3 (shǎo).",
+      "example": {
+        "zh": "我朋友很少。",
+        "pinyin": "Wǒ péngyou hěn shǎo.",
+        "vi": "Bạn của tôi rất ít.",
+        "en": "I have very few friends."
+      }
+    },
+    "w010": {
+      "meaningVi": "rưỡi, một nửa",
+      "meaningEn": "half",
+      "note": "Đứng sau lượng từ: 两岁半 (hai tuổi rưỡi).",
+      "example": {
+        "zh": "他两岁半。",
+        "pinyin": "Tā liǎng suì bàn.",
+        "vi": "Bé hai tuổi rưỡi.",
+        "en": "He is two and a half years old."
+      }
+    },
+    "w431": {
+      "meaningVi": "một nửa",
+      "meaningEn": "one half",
+      "example": {
+        "zh": "一半学生是中国人。",
+        "pinyin": "Yíbàn xuésheng shì Zhōngguó rén.",
+        "vi": "Một nửa số học sinh là người Trung Quốc.",
+        "en": "Half of the students are Chinese."
+      }
+    },
+    "w089": {
+      "meaningVi": "đều, cùng",
+      "meaningEn": "all, both",
+      "note": "Đứng trước động từ, sau chủ ngữ số nhiều.",
+      "example": {
+        "zh": "我们都是学生。",
+        "pinyin": "Wǒmen dōu shì xuésheng.",
+        "vi": "Chúng tôi đều là học sinh.",
+        "en": "We are all students."
+      }
+    },
+    "w441": {
+      "meaningVi": "có",
+      "meaningEn": "to have, there is",
+      "example": {
+        "zh": "你有朋友吗？",
+        "pinyin": "Nǐ yǒu péngyou ma?",
+        "vi": "Bạn có bạn bè không?",
+        "en": "Do you have friends?"
+      }
+    },
+    "w232": {
+      "meaningVi": "không, chưa (phủ định việc đã qua)",
+      "meaningEn": "not (negates \"have\" or past events)",
+      "note": "没 + động từ: việc đó đã không xảy ra. Phủ định 有 cũng dùng 没 (没有).",
+      "example": {
+        "zh": "我没见他。",
+        "pinyin": "Wǒ méi jiàn tā.",
+        "vi": "Tôi không gặp anh ấy.",
+        "en": "I did not see him."
+      }
+    },
+    "w236": {
+      "meaningVi": "không có",
+      "meaningEn": "not have, there is not",
+      "note": "Phủ định của 有; không nói 不有.",
+      "example": {
+        "zh": "我没有中文名字。",
+        "pinyin": "Wǒ méiyǒu Zhōngwén míngzi.",
+        "vi": "Tôi không có tên tiếng Trung.",
+        "en": "I do not have a Chinese name."
+      }
+    },
+    "w061": {
+      "meaningVi": "lớn, to",
+      "meaningEn": "big, large",
+      "example": {
+        "zh": "中国很大。",
+        "pinyin": "Zhōngguó hěn dà.",
+        "vi": "Trung Quốc rất lớn.",
+        "en": "China is very big."
+      }
+    },
+    "w401": {
+      "meaningVi": "nhỏ, bé",
+      "meaningEn": "small, little",
+      "note": "小朋友 là cách gọi trẻ em.",
+      "example": {
+        "zh": "这个小朋友很高兴。",
+        "pinyin": "Zhège xiǎopéngyou hěn gāoxìng.",
+        "vi": "Bạn nhỏ này rất vui.",
+        "en": "This little child is very happy."
+      }
+    },
+    "w115": {
+      "meaningVi": "cao",
+      "meaningEn": "tall, high",
+      "example": {
+        "zh": "老师很高。",
+        "pinyin": "Lǎoshī hěn gāo.",
+        "vi": "Thầy giáo rất cao.",
+        "en": "The teacher is very tall."
+      }
+    },
+    "w437": {
+      "meaningVi": "một chút",
+      "meaningEn": "a little, a bit",
+      "note": "Đứng sau tính từ để chỉ mức độ nhẹ; 儿 đọc nuốt thành diǎnr.",
+      "example": {
+        "zh": "他大一点儿，我小一点儿。",
+        "pinyin": "Tā dà yìdiǎnr, wǒ xiǎo yìdiǎnr.",
+        "vi": "Anh ấy lớn hơn một chút, tôi nhỏ hơn một chút.",
+        "en": "He is a bit bigger and I am a bit smaller."
+      }
+    },
+    "w439": {
+      "meaningVi": "một ít, một vài",
+      "meaningEn": "some, a few",
+      "example": {
+        "zh": "我有一些朋友。",
+        "pinyin": "Wǒ yǒu yìxiē péngyou.",
+        "vi": "Tôi có một vài người bạn.",
+        "en": "I have some friends."
+      }
+    },
+    "w445": {
+      "meaningVi": "một số, có một số",
+      "meaningEn": "some",
+      "note": "Đứng đầu câu làm chủ ngữ: 有些 + danh từ.",
+      "example": {
+        "zh": "有些学生是外国人。",
+        "pinyin": "Yǒuxiē xuésheng shì wàiguó rén.",
+        "vi": "Một số học sinh là người nước ngoài.",
+        "en": "Some students are foreigners."
+      }
+    },
+    "w442": {
+      "meaningVi": "có (người, cái) …",
+      "meaningEn": "some (of them)",
+      "note": "Hay dùng lặp lại: 有的…，有的… (người thì…, người thì…).",
+      "example": {
+        "zh": "有的学生很高，有的很小。",
+        "pinyin": "Yǒude xuésheng hěn gāo, yǒude hěn xiǎo.",
+        "vi": "Có học sinh rất cao, có học sinh rất nhỏ.",
+        "en": "Some students are tall, and some are small."
+      }
+    },
+    "w464": {
+      "meaningVi": "này, đây",
+      "meaningEn": "this",
+      "example": {
+        "zh": "这是我朋友。",
+        "pinyin": "Zhè shì wǒ péngyou.",
+        "vi": "Đây là bạn của tôi.",
+        "en": "This is my friend."
+      }
+    },
+    "w254": {
+      "meaningVi": "kia, đó",
+      "meaningEn": "that",
+      "note": "Chỉ vật, người ở xa hơn 这.",
+      "example": {
+        "zh": "那是老师。",
+        "pinyin": "Nà shì lǎoshī.",
+        "vi": "Kia là thầy giáo.",
+        "en": "That is the teacher."
+      }
+    },
+    "w250": {
+      "meaningVi": "nào",
+      "meaningEn": "which",
+      "note": "Từ hỏi, thường đứng trước lượng từ: 哪个, 哪国.",
+      "example": {
+        "zh": "你是哪国人？",
+        "pinyin": "Nǐ shì nǎ guó rén?",
+        "vi": "Bạn là người nước nào?",
+        "en": "Which country are you from?"
+      }
+    },
+    "w468": {
+      "meaningVi": "những cái này, những người này",
+      "meaningEn": "these",
+      "example": {
+        "zh": "这些是我同学。",
+        "pinyin": "Zhèxiē shì wǒ tóngxué.",
+        "vi": "Những người này là bạn học của tôi.",
+        "en": "These are my classmates."
+      }
+    },
+    "w258": {
+      "meaningVi": "những cái kia, những người kia",
+      "meaningEn": "those",
+      "example": {
+        "zh": "那些人是老师。",
+        "pinyin": "Nàxiē rén shì lǎoshī.",
+        "vi": "Những người kia là giáo viên.",
+        "en": "Those people are teachers."
+      }
+    },
+    "w253": {
+      "meaningVi": "những cái nào, những ai",
+      "meaningEn": "which ones",
+      "example": {
+        "zh": "哪些是你朋友？",
+        "pinyin": "Nǎxiē shì nǐ péngyou?",
+        "vi": "Những người nào là bạn của bạn?",
+        "en": "Which ones are your friends?"
+      }
+    },
+    "w435": {
+      "meaningVi": "giống nhau, như nhau",
+      "meaningEn": "the same, alike",
+      "note": "Trước thanh 4 nên 一 đọc yí.",
+      "example": {
+        "zh": "我们一样高。",
+        "pinyin": "Wǒmen yíyàng gāo.",
+        "vi": "Chúng tôi cao bằng nhau.",
+        "en": "We are equally tall."
+      }
+    },
+    "w092": {
+      "meaningVi": "đúng",
+      "meaningEn": "correct, right",
+      "note": "Dùng một mình để đồng ý: 对 (đúng rồi).",
+      "example": {
+        "zh": "对，他是我同学。",
+        "pinyin": "Duì, tā shì wǒ tóngxué.",
+        "vi": "Đúng, anh ấy là bạn học của tôi.",
+        "en": "Yes, he is my classmate."
+      }
+    },
+    "w055": {
+      "meaningVi": "sai, lỗi",
+      "meaningEn": "wrong, mistake",
+      "example": {
+        "zh": "你没错。",
+        "pinyin": "Nǐ méi cuò.",
+        "vi": "Bạn không sai.",
+        "en": "You are not wrong."
+      }
+    },
+    "w031": {
+      "meaningVi": "không đúng, sai",
+      "meaningEn": "not right, wrong",
+      "note": "不 đọc bú vì đứng trước thanh 4.",
+      "example": {
+        "zh": "不对，他不是老师。",
+        "pinyin": "Búduì, tā bú shì lǎoshī.",
+        "vi": "Không đúng, anh ấy không phải giáo viên.",
+        "en": "No, he is not a teacher."
+      }
+    },
+    "w338": {
+      "meaningVi": "có phải không",
+      "meaningEn": "is it or not",
+      "note": "Dạng hỏi chính phản 是不是; không thêm 吗 nữa.",
+      "example": {
+        "zh": "你是不是学生？",
+        "pinyin": "Nǐ shì bu shì xuésheng?",
+        "vi": "Bạn có phải là học sinh không?",
+        "en": "Are you a student?"
+      }
+    },
+    "w022": {
+      "meaningVi": "quyển, cuốn (lượng từ sách)",
+      "meaningEn": "measure word for books",
+      "note": "Chỉ là lượng từ, luôn đi sau số hoặc 这/那; ví dụ này ngầm hiểu là sách.",
+      "example": {
+        "zh": "这本很大，那本很小。",
+        "pinyin": "Zhè běn hěn dà, nà běn hěn xiǎo.",
+        "vi": "Quyển này rất to, quyển kia rất nhỏ.",
+        "en": "This one is big and that one is small."
+      }
+    },
+    "w426": {
+      "meaningVi": "trang",
+      "meaningEn": "page",
+      "example": {
+        "zh": "这是第三页。",
+        "pinyin": "Zhè shì dì sān yè.",
+        "vi": "Đây là trang ba.",
+        "en": "This is page three."
+      }
+    },
+    "w024": {
+      "meaningVi": "hơn, so với",
+      "meaningEn": "than, compared with",
+      "note": "Mẫu câu: A 比 B + tính từ.",
+      "example": {
+        "zh": "他比我高。",
+        "pinyin": "Tā bǐ wǒ gāo.",
+        "vi": "Anh ấy cao hơn tôi.",
+        "en": "He is taller than me."
+      }
+    }
+  }
+}

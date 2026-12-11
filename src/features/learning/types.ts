@@ -13,15 +13,40 @@ export interface LessonSummary {
   title: string;
   summary: string;
   bestScore: number | null;
-  /** Chương chứa bài (tùy chọn); các bài liên tiếp cùng chương được nhóm trên bản đồ. */
-  chapterId?: string;
+  /** Hành trình chứa bài; null với bài lẻ không thuộc hành trình nào. */
+  journeyId?: string | null;
+  /** vocab: học từ mới · quiz: luyện tập tổng hợp · test: bài kiểm tra cuối hành trình. */
+  kind?: LessonKind;
   state: "available" | "inProgress" | "completed" | "locked";
+}
+
+export type LessonKind = "vocab" | "quiz" | "test";
+
+export interface JourneySummary {
+  id: string;
+  title: string;
+  summary: string;
+  completed: number;
+  total: number;
 }
 
 export interface LearningHome {
   xp: number;
   dueCount: number;
   lessons: LessonSummary[];
+  journeys?: JourneySummary[];
+}
+
+/** Thẻ từ mới hiển thị trước câu hỏi của bài học từ. */
+export interface IntroCard {
+  hanzi: string;
+  pinyin: string;
+  traditional: string | null;
+  meaningVi: string;
+  meaningEn: string;
+  note?: string;
+  noteEn?: string;
+  example?: { zh: string; pinyin: string; vi: string; en: string };
 }
 
 export interface AnswerFeedback {
@@ -44,6 +69,8 @@ export interface Attempt {
   id: string;
   title: string;
   lessonId: string;
+  kind?: LessonKind;
+  intro?: IntroCard[];
   submitted: boolean;
   exercises: Exercise[];
 }

@@ -1,0 +1,559 @@
+{
+  "lessons": {
+    "j07-v1": {
+      "title": "Đi, đến, về",
+      "titleEn": "Going, coming, returning"
+    },
+    "j07-v2": {
+      "title": "Trên, dưới, trong, ngoài, trước, sau",
+      "titleEn": "Up, down, in, out, front, back"
+    },
+    "j07-v3": {
+      "title": "Phía trên, phía dưới, bên cạnh",
+      "titleEn": "Above, below and beside"
+    },
+    "j07-v4": {
+      "title": "Trái, phải, ở giữa",
+      "titleEn": "Left, right and middle"
+    },
+    "j07-v5": {
+      "title": "Đông, tây, nam, bắc",
+      "titleEn": "East, west, south, north"
+    },
+    "j07-v6": {
+      "title": "Ở đây, ở đó, ở đâu",
+      "titleEn": "Here, there, where"
+    },
+    "j07-v7": {
+      "title": "Bản đồ và đường đi",
+      "titleEn": "Maps and roads"
+    }
+  },
+  "words": {
+    "w302": {
+      "meaningVi": "đi, đi đến",
+      "meaningEn": "to go",
+      "example": {
+        "zh": "我去学校。",
+        "pinyin": "Wǒ qù xuéxiào.",
+        "vi": "Tôi đi đến trường.",
+        "en": "I am going to school."
+      }
+    },
+    "w205": {
+      "meaningVi": "đến, tới, lại đây",
+      "meaningEn": "to come",
+      "note": "Đối lập với 去: 来 là hướng về phía người nói.",
+      "example": {
+        "zh": "请你来我家。",
+        "pinyin": "Qǐng nǐ lái wǒ jiā.",
+        "vi": "Mời bạn đến nhà tôi.",
+        "en": "Please come to my home."
+      }
+    },
+    "w064": {
+      "meaningVi": "đến, tới nơi",
+      "meaningEn": "to arrive, to reach",
+      "example": {
+        "zh": "我八点到学校。",
+        "pinyin": "Wǒ bā diǎn dào xuéxiào.",
+        "vi": "Tám giờ tôi đến trường.",
+        "en": "I arrive at school at eight."
+      }
+    },
+    "w154": {
+      "meaningVi": "về, trở về",
+      "meaningEn": "to return, to go back",
+      "note": "Ở đây là động từ 回 huí (về). Đừng nhầm với 还 huán (trả lại).",
+      "example": {
+        "zh": "我回家吃饭。",
+        "pinyin": "Wǒ huí jiā chīfàn.",
+        "vi": "Tôi về nhà ăn cơm.",
+        "en": "I go home to eat."
+      }
+    },
+    "w490": {
+      "meaningVi": "đi, đi bộ",
+      "meaningEn": "to walk, to go",
+      "example": {
+        "zh": "我们走吧！",
+        "pinyin": "Wǒmen zǒu ba!",
+        "vi": "Chúng ta đi thôi!",
+        "en": "Let's go!"
+      }
+    },
+    "w221": {
+      "meaningVi": "đường, con đường",
+      "meaningEn": "road, path",
+      "example": {
+        "zh": "这条路很远。",
+        "pinyin": "Zhè tiáo lù hěn yuǎn.",
+        "vi": "Con đường này rất xa.",
+        "en": "This road is very far."
+      }
+    },
+    "w455": {
+      "meaningVi": "ở, đang ở, tại",
+      "meaningEn": "to be at, in, on",
+      "note": "在 + nơi chốn: ở đâu. Cũng đứng trước động từ để chỉ đang làm gì.",
+      "example": {
+        "zh": "我在家。",
+        "pinyin": "Wǒ zài jiā.",
+        "vi": "Tôi ở nhà.",
+        "en": "I am at home."
+      }
+    },
+    "w315": {
+      "meaningVi": "trên, lên",
+      "meaningEn": "up, above; to go up",
+      "example": {
+        "zh": "本子在书上。",
+        "pinyin": "Běnzi zài shū shàng.",
+        "vi": "Quyển vở ở trên quyển sách.",
+        "en": "The notebook is on the book."
+      }
+    },
+    "w389": {
+      "meaningVi": "dưới; xuống",
+      "meaningEn": "below, under; to go down",
+      "example": {
+        "zh": "我下楼吃饭。",
+        "pinyin": "Wǒ xià lóu chīfàn.",
+        "vi": "Tôi xuống lầu ăn cơm.",
+        "en": "I go downstairs to eat."
+      }
+    },
+    "w213": {
+      "meaningVi": "trong, bên trong",
+      "meaningEn": "inside, in",
+      "example": {
+        "zh": "书包里有书。",
+        "pinyin": "Shūbāo lǐ yǒu shū.",
+        "vi": "Trong cặp có sách.",
+        "en": "There are books in the bag."
+      }
+    },
+    "w367": {
+      "meaningVi": "ngoài, bên ngoài",
+      "meaningEn": "outside, out",
+      "example": {
+        "zh": "学校外有一个饭店。",
+        "pinyin": "Xuéxiào wài yǒu yí gè fàndiàn.",
+        "vi": "Ngoài trường có một nhà hàng.",
+        "en": "There is a restaurant outside the school."
+      }
+    },
+    "w476": {
+      "meaningVi": "trong, giữa",
+      "meaningEn": "in, among, middle",
+      "note": "Cũng có trong 中国 (Trung Quốc) và 中午 (buổi trưa).",
+      "example": {
+        "zh": "家中有五个人。",
+        "pinyin": "Jiā zhōng yǒu wǔ gè rén.",
+        "vi": "Trong nhà có năm người.",
+        "en": "There are five people in the family."
+      }
+    },
+    "w291": {
+      "meaningVi": "trước, phía trước",
+      "meaningEn": "front, before",
+      "example": {
+        "zh": "三年前我在北京。",
+        "pinyin": "Sān nián qián wǒ zài Běijīng.",
+        "vi": "Ba năm trước tôi ở Bắc Kinh.",
+        "en": "Three years ago I was in Beijing."
+      }
+    },
+    "w147": {
+      "meaningVi": "sau, phía sau",
+      "meaningEn": "back, after",
+      "example": {
+        "zh": "三天后我去北京。",
+        "pinyin": "Sān tiān hòu wǒ qù Běijīng.",
+        "vi": "Ba ngày nữa tôi đi Bắc Kinh.",
+        "en": "I will go to Beijing in three days."
+      }
+    },
+    "w317": {
+      "meaningVi": "phía trên, bên trên",
+      "meaningEn": "above, the upper side",
+      "example": {
+        "zh": "本子在书上边。",
+        "pinyin": "Běnzi zài shū shàngbian.",
+        "vi": "Quyển vở ở phía trên quyển sách.",
+        "en": "The notebook is above the book."
+      }
+    },
+    "w391": {
+      "meaningVi": "phía dưới, bên dưới",
+      "meaningEn": "below, the lower side",
+      "example": {
+        "zh": "书在本子下边。",
+        "pinyin": "Shū zài běnzi xiàbian.",
+        "vi": "Quyển sách ở phía dưới quyển vở.",
+        "en": "The book is below the notebook."
+      }
+    },
+    "w214": {
+      "meaningVi": "bên trong",
+      "meaningEn": "inside",
+      "example": {
+        "zh": "里边有人吗？",
+        "pinyin": "Lǐbian yǒu rén ma?",
+        "vi": "Bên trong có người không?",
+        "en": "Is anyone inside?"
+      }
+    },
+    "w368": {
+      "meaningVi": "bên ngoài",
+      "meaningEn": "outside",
+      "example": {
+        "zh": "外边有很多人。",
+        "pinyin": "Wàibian yǒu hěn duō rén.",
+        "vi": "Bên ngoài có rất nhiều người.",
+        "en": "There are many people outside."
+      }
+    },
+    "w292": {
+      "meaningVi": "phía trước, đằng trước",
+      "meaningEn": "in front, ahead",
+      "example": {
+        "zh": "前边有一个学校。",
+        "pinyin": "Qiánbian yǒu yí gè xuéxiào.",
+        "vi": "Phía trước có một ngôi trường.",
+        "en": "There is a school up ahead."
+      }
+    },
+    "w148": {
+      "meaningVi": "phía sau, đằng sau",
+      "meaningEn": "behind, at the back",
+      "example": {
+        "zh": "我家后边有一个店。",
+        "pinyin": "Wǒ jiā hòubian yǒu yí gè diàn.",
+        "vi": "Phía sau nhà tôi có một cửa hàng.",
+        "en": "There is a shop behind my house."
+      }
+    },
+    "w282": {
+      "meaningVi": "bên cạnh",
+      "meaningEn": "beside, next to",
+      "example": {
+        "zh": "我在你旁边。",
+        "pinyin": "Wǒ zài nǐ pángbiān.",
+        "vi": "Tôi ở bên cạnh bạn.",
+        "en": "I am next to you."
+      }
+    },
+    "w496": {
+      "meaningVi": "trái, bên trái",
+      "meaningEn": "left",
+      "note": "Thường đi kèm 边: 左边 (bên trái).",
+      "example": {
+        "zh": "请看左边。",
+        "pinyin": "Qǐng kàn zuǒbian.",
+        "vi": "Mời nhìn sang bên trái.",
+        "en": "Please look to the left."
+      }
+    },
+    "w447": {
+      "meaningVi": "phải, bên phải",
+      "meaningEn": "right",
+      "note": "Thường đi kèm 边: 右边 (bên phải).",
+      "example": {
+        "zh": "右边是我家。",
+        "pinyin": "Yòubian shì wǒ jiā.",
+        "vi": "Bên phải là nhà tôi.",
+        "en": "On the right is my home."
+      }
+    },
+    "w497": {
+      "meaningVi": "bên trái",
+      "meaningEn": "the left side",
+      "example": {
+        "zh": "书在我左边。",
+        "pinyin": "Shū zài wǒ zuǒbian.",
+        "vi": "Quyển sách ở bên trái tôi.",
+        "en": "The book is on my left."
+      }
+    },
+    "w448": {
+      "meaningVi": "bên phải",
+      "meaningEn": "the right side",
+      "example": {
+        "zh": "学校在家右边。",
+        "pinyin": "Xuéxiào zài jiā yòubian.",
+        "vi": "Trường học ở bên phải nhà.",
+        "en": "The school is to the right of the house."
+      }
+    },
+    "w478": {
+      "meaningVi": "ở giữa",
+      "meaningEn": "middle, between",
+      "example": {
+        "zh": "我坐在中间。",
+        "pinyin": "Wǒ zuò zài zhōngjiān.",
+        "vi": "Tôi ngồi ở giữa.",
+        "en": "I sit in the middle."
+      }
+    },
+    "w465": {
+      "meaningVi": "bên này, phía này",
+      "meaningEn": "this side, over here",
+      "example": {
+        "zh": "你来这边。",
+        "pinyin": "Nǐ lái zhèbian.",
+        "vi": "Bạn đến bên này.",
+        "en": "Come over here."
+      }
+    },
+    "w255": {
+      "meaningVi": "bên kia, phía kia",
+      "meaningEn": "that side, over there",
+      "example": {
+        "zh": "那边有一个饭店。",
+        "pinyin": "Nàbian yǒu yí gè fàndiàn.",
+        "vi": "Bên kia có một nhà hàng.",
+        "en": "There is a restaurant over there."
+      }
+    },
+    "w084": {
+      "meaningVi": "đông, hướng đông",
+      "meaningEn": "east",
+      "example": {
+        "zh": "饭店在路东。",
+        "pinyin": "Fàndiàn zài lù dōng.",
+        "vi": "Nhà hàng ở phía đông con đường.",
+        "en": "The restaurant is on the east side of the road."
+      },
+      "note": "Ít đứng một mình; hay gặp trong 东边 và cách nói 路东 (phía đông con đường)."
+    },
+    "w384": {
+      "meaningVi": "tây, hướng tây",
+      "meaningEn": "west",
+      "example": {
+        "zh": "学校在路西。",
+        "pinyin": "Xuéxiào zài lù xī.",
+        "vi": "Trường học ở phía tây con đường.",
+        "en": "The school is on the west side of the road."
+      },
+      "note": "Ít đứng một mình; hay gặp trong 西边 và cách nói 路西 (phía tây con đường)."
+    },
+    "w266": {
+      "meaningVi": "nam, hướng nam",
+      "meaningEn": "south",
+      "example": {
+        "zh": "他是南方人。",
+        "pinyin": "Tā shì nánfāng rén.",
+        "vi": "Anh ấy là người miền Nam.",
+        "en": "He is from the south."
+      },
+      "note": "南方 là miền Nam (của Trung Quốc)."
+    },
+    "w019": {
+      "meaningVi": "bắc, hướng bắc",
+      "meaningEn": "north",
+      "note": "Cũng có trong 北京 (Bắc Kinh); 北方 là miền Bắc.",
+      "example": {
+        "zh": "我是北方人。",
+        "pinyin": "Wǒ shì běifāng rén.",
+        "vi": "Tôi là người miền Bắc.",
+        "en": "I am from the north."
+      }
+    },
+    "w085": {
+      "meaningVi": "phía đông",
+      "meaningEn": "the east side",
+      "example": {
+        "zh": "我家在学校东边。",
+        "pinyin": "Wǒ jiā zài xuéxiào dōngbian.",
+        "vi": "Nhà tôi ở phía đông trường học.",
+        "en": "My home is east of the school."
+      }
+    },
+    "w385": {
+      "meaningVi": "phía tây",
+      "meaningEn": "the west side",
+      "example": {
+        "zh": "学校的西边有一个饭店。",
+        "pinyin": "Xuéxiào de xībian yǒu yí gè fàndiàn.",
+        "vi": "Phía tây trường học có một nhà hàng.",
+        "en": "There is a restaurant west of the school."
+      }
+    },
+    "w267": {
+      "meaningVi": "phía nam",
+      "meaningEn": "the south side",
+      "example": {
+        "zh": "我的朋友在南边。",
+        "pinyin": "Wǒ de péngyou zài nánbian.",
+        "vi": "Bạn của tôi ở phía nam.",
+        "en": "My friend is in the south."
+      }
+    },
+    "w020": {
+      "meaningVi": "phía bắc",
+      "meaningEn": "the north side",
+      "example": {
+        "zh": "他家在学校北边。",
+        "pinyin": "Tā jiā zài xuéxiào běibian.",
+        "vi": "Nhà anh ấy ở phía bắc trường học.",
+        "en": "His home is north of the school."
+      }
+    },
+    "w466": {
+      "meaningVi": "ở đây, chỗ này",
+      "meaningEn": "here",
+      "example": {
+        "zh": "我在这里。",
+        "pinyin": "Wǒ zài zhèlǐ.",
+        "vi": "Tôi ở đây.",
+        "en": "I am here."
+      }
+    },
+    "w256": {
+      "meaningVi": "ở đó, chỗ kia",
+      "meaningEn": "there",
+      "example": {
+        "zh": "他在那里。",
+        "pinyin": "Tā zài nàli.",
+        "vi": "Anh ấy ở đó.",
+        "en": "He is over there."
+      }
+    },
+    "w251": {
+      "meaningVi": "ở đâu, đâu",
+      "meaningEn": "where",
+      "note": "哪里 còn dùng để khiêm tốn đáp lời khen: 哪里哪里 (đâu có, đâu có).",
+      "example": {
+        "zh": "你家在哪里？",
+        "pinyin": "Nǐ jiā zài nǎlǐ?",
+        "vi": "Nhà bạn ở đâu?",
+        "en": "Where is your home?"
+      }
+    },
+    "w467": {
+      "meaningVi": "ở đây, chỗ này",
+      "meaningEn": "here",
+      "note": "这儿 là cách nói khẩu ngữ của 这里, hay dùng ở miền Bắc.",
+      "example": {
+        "zh": "请坐这儿。",
+        "pinyin": "Qǐng zuò zhèr.",
+        "vi": "Mời ngồi đây.",
+        "en": "Please sit here."
+      }
+    },
+    "w257": {
+      "meaningVi": "ở đó, chỗ kia",
+      "meaningEn": "there",
+      "note": "那儿 là cách nói khẩu ngữ của 那里.",
+      "example": {
+        "zh": "我去那儿。",
+        "pinyin": "Wǒ qù nàr.",
+        "vi": "Tôi đi đến chỗ đó.",
+        "en": "I am going there."
+      }
+    },
+    "w252": {
+      "meaningVi": "ở đâu, đâu",
+      "meaningEn": "where",
+      "note": "哪儿 là cách nói khẩu ngữ của 哪里.",
+      "example": {
+        "zh": "你去哪儿？",
+        "pinyin": "Nǐ qù nǎr?",
+        "vi": "Bạn đi đâu?",
+        "en": "Where are you going?"
+      }
+    },
+    "w451": {
+      "meaningVi": "xa",
+      "meaningEn": "far",
+      "example": {
+        "zh": "学校很远。",
+        "pinyin": "Xuéxiào hěn yuǎn.",
+        "vi": "Trường học rất xa.",
+        "en": "The school is very far."
+      }
+    },
+    "w069": {
+      "meaningVi": "đất, mặt đất",
+      "meaningEn": "ground, earth",
+      "note": "Chữ 地 đọc dì là \"đất\"; đọc de là trợ từ nối trạng ngữ (học sau).",
+      "example": {
+        "zh": "地上有水。",
+        "pinyin": "Dì shàng yǒu shuǐ.",
+        "vi": "Trên mặt đất có nước.",
+        "en": "There is water on the ground."
+      }
+    },
+    "w073": {
+      "meaningVi": "bản đồ",
+      "meaningEn": "map",
+      "example": {
+        "zh": "你看，这是中国地图。",
+        "pinyin": "Nǐ kàn, zhè shì Zhōngguó dìtú.",
+        "vi": "Bạn xem, đây là bản đồ Trung Quốc.",
+        "en": "Look, this is a map of China."
+      }
+    },
+    "w070": {
+      "meaningVi": "địa điểm",
+      "meaningEn": "place, location",
+      "example": {
+        "zh": "时间和地点都很好。",
+        "pinyin": "Shíjiān hé dìdiǎn dōu hěn hǎo.",
+        "vi": "Thời gian và địa điểm đều rất tốt.",
+        "en": "The time and place are both good."
+      }
+    },
+    "w071": {
+      "meaningVi": "nơi, chỗ, địa phương",
+      "meaningEn": "place, area",
+      "example": {
+        "zh": "这个地方很好看。",
+        "pinyin": "Zhège dìfang hěn hǎokàn.",
+        "vi": "Nơi này rất đẹp.",
+        "en": "This place is very beautiful."
+      }
+    },
+    "w225": {
+      "meaningVi": "đường lớn, đường phố",
+      "meaningEn": "road, street",
+      "example": {
+        "zh": "马路上人很多。",
+        "pinyin": "Mǎlù shàng rén hěn duō.",
+        "vi": "Trên đường có rất nhiều người.",
+        "en": "There are many people on the street."
+      }
+    },
+    "w222": {
+      "meaningVi": "ngã tư, đầu đường",
+      "meaningEn": "intersection, junction",
+      "example": {
+        "zh": "在前边的路口等我。",
+        "pinyin": "Zài qiánbian de lùkǒu děng wǒ.",
+        "vi": "Đợi tôi ở ngã tư phía trước.",
+        "en": "Wait for me at the intersection ahead."
+      }
+    },
+    "w223": {
+      "meaningVi": "trên đường",
+      "meaningEn": "on the way, on the road",
+      "example": {
+        "zh": "我在路上吃了一个包子。",
+        "pinyin": "Wǒ zài lùshang chī le yí gè bāozi.",
+        "vi": "Trên đường tôi ăn một cái bánh bao.",
+        "en": "I ate a steamed bun on the way."
+      }
+    },
+    "w491": {
+      "meaningVi": "đi bộ",
+      "meaningEn": "to walk",
+      "example": {
+        "zh": "我走路去学校。",
+        "pinyin": "Wǒ zǒulù qù xuéxiào.",
+        "vi": "Tôi đi bộ đến trường.",
+        "en": "I walk to school."
+      }
+    }
+  }
+}

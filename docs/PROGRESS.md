@@ -151,3 +151,24 @@ Chưa có báo cáo đo tải hoặc audit accessibility đầy đủ. M0 còn k
 
 - [x] Node hành trình dùng chính bãi tròn vẽ trong tranh — bỏ ảnh bệ đá chồng lên (lệch, méo so với bãi vẽ sẵn). `scripts/build-journey-trails.mjs` đo lòng cát của từng bãi bằng cách bắn tia từ tâm tới vành đá (trung vị mỗi phía để bỏ chỗ lối đi nối vào), lưu `clearings` (tâm, bán kính hai trục) trong `journey-chunks.json` (đồng bộ `backend/seed/journey-chunks-v1.json`). Trạng thái là hiệu ứng ôm khít bãi: đang học = ánh vàng trong lòng bãi + viền sáng, thở chậm; đã xong = nhuộm màu ngọc (giữ nét vẽ); chưa mở và bãi trống = làm xám đúng phần tranh bên dưới (`backdrop-filter`). Vật đánh dấu (sách / dấu tích / ổ khóa) đứng giữa bãi có bóng tiếp đất. Trạm do admin dời tới chỗ không có bãi vẽ sẵn dùng cỡ bãi trung vị. Playwright Edge: qa-world 18 (kiểm tra mới: tâm và mép trong elip là cát, ngoài vành không còn là cát), qa-learning 31, qa-browser 43, qa-spa 8, qa-trial 8, qa-account 13; `npm run build` đạt.
 - [x] Tiểu Hổ 2.5D trên bản đồ hành trình — thay sticker phẳng bằng hổ ráp từ 9 lớp tranh Codex (chân xa/gần, thân, đuôi, khăn, đầu, đầu chớp mắt; nguồn, prompt, điểm xoay ở `assets/source/tiger-rig/`, xuất bằng `node scripts/prepare-landing-art.mjs` ra `public/art/tiger/` và `src/features/learning/tiger-rig.json`). Hổ đứng trên cỏ cạnh trạm đang học, có bóng tiếp đất, thở, gật đầu, vẫy đuôi, khăn bay, chớp mắt; bấm vào thì nhún nhảy. Khi trạm hiện tại đổi (học xong bài), lần mở bản đồ sau hổ đi bộ từ trạm cũ theo đúng lối cát tới trạm mới: chân bước chéo, thân nhấp nhô, quay mặt theo hướng đi. Đường lối mòn trích tự động từ màu cát của tranh (`node scripts/build-journey-trails.mjs`, Dijkstra trên lưới thu nhỏ), lưu trong `journey-chunks.json`; `journey-path.ts` ghép thành một đường liền qua mọi khúc. Lớp chồng theo chiều sâu (thấp hơn = gần hơn). Hổ chỉ là trang trí (`aria-hidden`); bật giảm chuyển động thì đứng yên, không đi bộ. Playwright Edge: qa-world 18 (thêm: hổ ráp đủ 9 lớp đứng cạnh trạm, đi bộ từ trạm đã nhớ tới trạm hiện tại), qa-browser 43, qa-learning 31. Còn lại: hổ chỉ có góc nhìn ngang (lật trái/phải), chưa có dáng đi lên/xuống màn hình.
+- [x] 2026-12-11 — 100 bài nhập môn theo danh mục HSK 3.0 cấp 1, chia 10 hành trình. Mỗi hành trình có 10 bài: 7 bài học từ, 2 bài luyện tập (sau bài 3 và bài 7) và 1 bài kiểm tra cuối, đạt 80% mới đi tiếp. Tổng 1069 câu hỏi, 500 từ, đủ danh mục cấp 1.
+  - Nguồn và giấy phép: `content/hsk30-l1/README.md`. Danh mục lấy theo GF0025-2021 và đối chiếu hai bản MIT. Nghĩa, ví dụ và câu hỏi là nội dung gốc, không dùng CC-CEDICT hay Tatoeba.
+  - Duyệt nội dung: đọc hết 500 mục, sửa câu gò, lượng từ ngoài cấp 1, câu trùng nhau và pinyin/biến điệu.
+  - Công cụ: `scripts/content/validate-hsk1.mjs` cho 0 lỗi, 0 cảnh báo trên 500 từ (đã sửa lỗi đếm 儿化). `scripts/content/build-hsk1-seed.mjs` sinh `backend/seed/hsk1-v1.sql`.
+  - Backend: migration 010 thêm `journeys`, `lessons.journey_id`/`kind` và `lesson_versions.intro`. `GET /learning/home` trả thêm `journeys[{completed,total}]`; snapshot bài trả `kind` và `intro`. Publisher CMS giữ `intro` khi đăng bản mới. Seed retire 2 bài demo và chuyển ghim bản đồ cũ sang bài mới.
+  - Frontend:
+    - Bài học từ mở bằng thẻ từ mới: chữ (theo giản/phồn), pinyin (theo cài đặt), nghĩa Việt/Anh, ghi chú và câu ví dụ.
+    - Trạm trên bản đồ có biểu tượng theo loại bài; mốc luyện tập/kiểm tra hiện cả khi khóa.
+    - Chip hành trình kèm số bài đã xong.
+    - Bảng tiến độ có thanh tiến độ hành trình; danh sách bài nhóm theo hành trình.
+  - Kiểm thử:
+    - Áp dụng migration 010 và seed trên Neon dev.
+    - `npm test --prefix backend` 7 đạt, `npm run test:integration --prefix backend` 23 đạt (đã chuyển sang bài HSK, đáp án đọc từ DB).
+    - `npm run build` đạt.
+    - Playwright Edge: qa-learning 36 (thêm thẻ từ mới, tiến độ hành trình, 9 thẻ ôn), qa-world 21 (thêm loại bài trên bản đồ, thẻ từ mở trên bản đồ; điều kiện "cát" bỏ cỏ vàng ở khúc tre), qa-browser 43, qa-spa 8, qa-trial 8, qa-account 13.
+  - Còn lại:
+    - Chưa có âm thanh phát âm.
+    - Tiêu đề bài chỉ có tiếng Việt (tiêu đề tiếng Anh nằm trong bản soạn nhưng chưa có cột).
+    - Câu hỏi soạn bằng tiếng Việt.
+    - Nên cho giáo viên duyệt lại trước khi dùng chính thức.
+    - Chưa chạy qa-admin.

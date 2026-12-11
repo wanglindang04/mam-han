@@ -1,0 +1,539 @@
+{
+  "lessons": {
+    "j08-v1": {
+      "title": "Xe cộ và nơi đón xe",
+      "titleEn": "Vehicles and stations"
+    },
+    "j08-v2": {
+      "title": "Lái xe, đi xe, lên xuống xe",
+      "titleEn": "Driving, riding, getting on and off"
+    },
+    "j08-v3": {
+      "title": "Các loại vé, vào và ra",
+      "titleEn": "Tickets, going in and out"
+    },
+    "j08-v4": {
+      "title": "Ra vào, đi về theo hướng",
+      "titleEn": "Directional going out, in and back"
+    },
+    "j08-v5": {
+      "title": "Về nhà, đến nơi, ngồi xuống",
+      "titleEn": "Going home, arriving, sitting down"
+    },
+    "j08-v6": {
+      "title": "Cửa, tòa nhà, núi và cây",
+      "titleEn": "Doors, buildings, mountains and trees"
+    },
+    "j08-v7": {
+      "title": "Đi chơi và nghỉ ngơi",
+      "titleEn": "Having fun and resting"
+    }
+  },
+  "words": {
+    "w042": {
+      "meaningVi": "xe, xe cộ",
+      "meaningEn": "vehicle, car",
+      "example": {
+        "zh": "我的车很小。",
+        "pinyin": "Wǒ de chē hěn xiǎo.",
+        "vi": "Xe của tôi rất nhỏ.",
+        "en": "My car is very small."
+      }
+    },
+    "w290": {
+      "meaningVi": "ô tô, xe hơi",
+      "meaningEn": "car, automobile",
+      "example": {
+        "zh": "汽车在学校前边。",
+        "pinyin": "Qìchē zài xuéxiào qiánbian.",
+        "vi": "Ô tô ở phía trước trường học.",
+        "en": "The car is in front of the school."
+      }
+    },
+    "w161": {
+      "meaningVi": "tàu hỏa",
+      "meaningEn": "train",
+      "example": {
+        "zh": "我坐火车去北京。",
+        "pinyin": "Wǒ zuò huǒchē qù Běijīng.",
+        "vi": "Tôi đi tàu hỏa đến Bắc Kinh.",
+        "en": "I take the train to Beijing."
+      }
+    },
+    "w107": {
+      "meaningVi": "máy bay",
+      "meaningEn": "airplane",
+      "example": {
+        "zh": "飞机很大。",
+        "pinyin": "Fēijī hěn dà.",
+        "vi": "Máy bay rất lớn.",
+        "en": "The plane is very big."
+      }
+    },
+    "w106": {
+      "meaningVi": "bay",
+      "meaningEn": "to fly",
+      "example": {
+        "zh": "飞机在飞。",
+        "pinyin": "Fēijī zài fēi.",
+        "vi": "Máy bay đang bay.",
+        "en": "The plane is flying."
+      }
+    },
+    "w162": {
+      "meaningVi": "sân bay",
+      "meaningEn": "airport",
+      "example": {
+        "zh": "我去机场。",
+        "pinyin": "Wǒ qù jīchǎng.",
+        "vi": "Tôi đi đến sân bay.",
+        "en": "I am going to the airport."
+      }
+    },
+    "w045": {
+      "meaningVi": "bến xe, nhà ga",
+      "meaningEn": "station, bus or train stop",
+      "example": {
+        "zh": "车站在学校旁边。",
+        "pinyin": "Chēzhàn zài xuéxiào pángbiān.",
+        "vi": "Bến xe ở bên cạnh trường học.",
+        "en": "The station is next to the school."
+      }
+    },
+    "w188": {
+      "meaningVi": "mở; lái (xe)",
+      "meaningEn": "to open; to drive",
+      "example": {
+        "zh": "请开门。",
+        "pinyin": "Qǐng kāi mén.",
+        "vi": "Xin hãy mở cửa.",
+        "en": "Please open the door."
+      }
+    },
+    "w189": {
+      "meaningVi": "lái xe",
+      "meaningEn": "to drive a car",
+      "example": {
+        "zh": "他开车去学校。",
+        "pinyin": "Tā kāichē qù xuéxiào.",
+        "vi": "Anh ấy lái xe đến trường.",
+        "en": "He drives to school."
+      }
+    },
+    "w057": {
+      "meaningVi": "bắt taxi, đi taxi",
+      "meaningEn": "to take a taxi",
+      "example": {
+        "zh": "我们打车去机场吧。",
+        "pinyin": "Wǒmen dǎchē qù jīchǎng ba.",
+        "vi": "Chúng ta bắt taxi đến sân bay đi.",
+        "en": "Let's take a taxi to the airport."
+      }
+    },
+    "w498": {
+      "meaningVi": "ngồi; đi (bằng xe)",
+      "meaningEn": "to sit; to travel by",
+      "note": "坐 + phương tiện: đi bằng gì, ví dụ 坐火车.",
+      "example": {
+        "zh": "我坐在你旁边。",
+        "pinyin": "Wǒ zuò zài nǐ pángbiān.",
+        "vi": "Tôi ngồi bên cạnh bạn.",
+        "en": "I sit next to you."
+      }
+    },
+    "w318": {
+      "meaningVi": "lên xe",
+      "meaningEn": "to get on (a vehicle)",
+      "example": {
+        "zh": "请上车！",
+        "pinyin": "Qǐng shàngchē!",
+        "vi": "Mời lên xe!",
+        "en": "Please get on!"
+      }
+    },
+    "w392": {
+      "meaningVi": "xuống xe",
+      "meaningEn": "to get off (a vehicle)",
+      "example": {
+        "zh": "我在前边下车。",
+        "pinyin": "Wǒ zài qiánbian xiàchē.",
+        "vi": "Tôi xuống xe ở phía trước.",
+        "en": "I will get off up ahead."
+      }
+    },
+    "w044": {
+      "meaningVi": "trên xe",
+      "meaningEn": "on the car, on board",
+      "example": {
+        "zh": "车上有很多人。",
+        "pinyin": "Chēshàng yǒu hěn duō rén.",
+        "vi": "Trên xe có rất nhiều người.",
+        "en": "There are many people on the vehicle."
+      }
+    },
+    "w285": {
+      "meaningVi": "vé",
+      "meaningEn": "ticket",
+      "example": {
+        "zh": "我有票。",
+        "pinyin": "Wǒ yǒu piào.",
+        "vi": "Tôi có vé.",
+        "en": "I have a ticket."
+      }
+    },
+    "w043": {
+      "meaningVi": "vé xe, vé tàu",
+      "meaningEn": "bus or train ticket",
+      "example": {
+        "zh": "这是我的车票。",
+        "pinyin": "Zhè shì wǒ de chēpiào.",
+        "vi": "Đây là vé xe của tôi.",
+        "en": "This is my ticket."
+      }
+    },
+    "w163": {
+      "meaningVi": "vé máy bay",
+      "meaningEn": "plane ticket",
+      "example": {
+        "zh": "我的机票在这里。",
+        "pinyin": "Wǒ de jīpiào zài zhèlǐ.",
+        "vi": "Vé máy bay của tôi ở đây.",
+        "en": "My plane ticket is here."
+      }
+    },
+    "w240": {
+      "meaningVi": "vé vào cửa",
+      "meaningEn": "admission ticket",
+      "example": {
+        "zh": "你有门票吗？",
+        "pinyin": "Nǐ yǒu ménpiào ma?",
+        "vi": "Bạn có vé vào cửa không?",
+        "en": "Do you have an admission ticket?"
+      }
+    },
+    "w461": {
+      "meaningVi": "trạm, ga, bến",
+      "meaningEn": "stop, station",
+      "note": "Ở đây 站 là danh từ (trạm). Còn có nghĩa động từ \"đứng\", học sau.",
+      "example": {
+        "zh": "下一站是北京。",
+        "pinyin": "Xià yí zhàn shì Běijīng.",
+        "vi": "Ga tiếp theo là Bắc Kinh.",
+        "en": "The next stop is Beijing."
+      }
+    },
+    "w048": {
+      "meaningVi": "ra, đi ra",
+      "meaningEn": "to go out, to exit",
+      "example": {
+        "zh": "我八点出门。",
+        "pinyin": "Wǒ bā diǎn chūmén.",
+        "vi": "Tám giờ tôi ra khỏi nhà.",
+        "en": "I leave home at eight."
+      }
+    },
+    "w182": {
+      "meaningVi": "vào, đi vào",
+      "meaningEn": "to enter, to go in",
+      "example": {
+        "zh": "他进学校了。",
+        "pinyin": "Tā jìn xuéxiào le.",
+        "vi": "Anh ấy vào trường rồi.",
+        "en": "He has gone into the school."
+      }
+    },
+    "w049": {
+      "meaningVi": "đi ra (về phía người nói)",
+      "meaningEn": "to come out",
+      "example": {
+        "zh": "他从家里出来了。",
+        "pinyin": "Tā cóng jiālǐ chūlái le.",
+        "vi": "Anh ấy từ trong nhà đi ra rồi.",
+        "en": "He has come out of the house."
+      }
+    },
+    "w050": {
+      "meaningVi": "đi ra (xa người nói)",
+      "meaningEn": "to go out",
+      "example": {
+        "zh": "你出去吧。",
+        "pinyin": "Nǐ chūqù ba.",
+        "vi": "Bạn đi ra ngoài đi.",
+        "en": "You go out."
+      }
+    },
+    "w183": {
+      "meaningVi": "đi vào (về phía người nói)",
+      "meaningEn": "to come in",
+      "example": {
+        "zh": "请进来！",
+        "pinyin": "Qǐng jìnlái!",
+        "vi": "Mời vào!",
+        "en": "Please come in!"
+      }
+    },
+    "w184": {
+      "meaningVi": "đi vào (xa người nói)",
+      "meaningEn": "to go in",
+      "example": {
+        "zh": "我们进去吧。",
+        "pinyin": "Wǒmen jìnqù ba.",
+        "vi": "Chúng ta vào trong đi.",
+        "en": "Let's go in."
+      }
+    },
+    "w158": {
+      "meaningVi": "trở về (về phía người nói)",
+      "meaningEn": "to come back",
+      "example": {
+        "zh": "你什么时候回来？",
+        "pinyin": "Nǐ shénme shíhou huílai?",
+        "vi": "Khi nào bạn về?",
+        "en": "When will you come back?"
+      }
+    },
+    "w159": {
+      "meaningVi": "trở về (xa người nói)",
+      "meaningEn": "to go back",
+      "example": {
+        "zh": "你回去吧。",
+        "pinyin": "Nǐ huíqu ba.",
+        "vi": "Bạn về đi.",
+        "en": "You go back."
+      }
+    },
+    "w156": {
+      "meaningVi": "về đến",
+      "meaningEn": "to get back to",
+      "example": {
+        "zh": "我六点回到家。",
+        "pinyin": "Wǒ liù diǎn huídào jiā.",
+        "vi": "Sáu giờ tôi về đến nhà.",
+        "en": "I get home at six."
+      }
+    },
+    "w157": {
+      "meaningVi": "về nhà",
+      "meaningEn": "to go home",
+      "example": {
+        "zh": "我们一起回家吧。",
+        "pinyin": "Wǒmen yìqǐ huíjiā ba.",
+        "vi": "Chúng ta cùng về nhà đi.",
+        "en": "Let's go home together."
+      }
+    },
+    "w206": {
+      "meaningVi": "đến, tới (nơi nào)",
+      "meaningEn": "to arrive at",
+      "example": {
+        "zh": "我来到北京了。",
+        "pinyin": "Wǒ láidào Běijīng le.",
+        "vi": "Tôi đã đến Bắc Kinh rồi.",
+        "en": "I have arrived in Beijing."
+      }
+    },
+    "w054": {
+      "meaningVi": "từ (điểm xuất phát)",
+      "meaningEn": "from",
+      "note": "从 A 到 B: từ A đến B.",
+      "example": {
+        "zh": "我从家走到学校。",
+        "pinyin": "Wǒ cóng jiā zǒu dào xuéxiào.",
+        "vi": "Tôi đi bộ từ nhà đến trường.",
+        "en": "I walk from home to school."
+      }
+    },
+    "w283": {
+      "meaningVi": "chạy",
+      "meaningEn": "to run",
+      "example": {
+        "zh": "他在路上跑。",
+        "pinyin": "Tā zài lùshang pǎo.",
+        "vi": "Anh ấy đang chạy trên đường.",
+        "en": "He is running on the road."
+      }
+    },
+    "w287": {
+      "meaningVi": "dậy, ngủ dậy; đứng lên",
+      "meaningEn": "to get up, to rise",
+      "note": "Khẩu ngữ hay nói 几点起 (mấy giờ dậy); 起来 là đứng dậy.",
+      "example": {
+        "zh": "你早上几点起？",
+        "pinyin": "Nǐ zǎoshang jǐ diǎn qǐ?",
+        "vi": "Buổi sáng bạn mấy giờ dậy?",
+        "en": "What time do you get up in the morning?"
+      }
+    },
+    "w499": {
+      "meaningVi": "ngồi xuống",
+      "meaningEn": "to sit down",
+      "example": {
+        "zh": "请坐下。",
+        "pinyin": "Qǐng zuòxia.",
+        "vi": "Mời ngồi xuống.",
+        "en": "Please sit down."
+      }
+    },
+    "w238": {
+      "meaningVi": "cửa, cổng",
+      "meaningEn": "door, gate",
+      "example": {
+        "zh": "门在那边。",
+        "pinyin": "Mén zài nàbian.",
+        "vi": "Cửa ở bên kia.",
+        "en": "The door is over there."
+      }
+    },
+    "w239": {
+      "meaningVi": "cửa ra vào, trước cửa",
+      "meaningEn": "doorway, entrance",
+      "example": {
+        "zh": "我在门口等你。",
+        "pinyin": "Wǒ zài ménkǒu děng nǐ.",
+        "vi": "Tôi đợi bạn ở cửa.",
+        "en": "I will wait for you at the door."
+      }
+    },
+    "w218": {
+      "meaningVi": "nhà nhiều tầng, tầng lầu",
+      "meaningEn": "building, floor",
+      "example": {
+        "zh": "这个楼很高。",
+        "pinyin": "Zhège lóu hěn gāo.",
+        "vi": "Tòa nhà này rất cao.",
+        "en": "This building is very tall."
+      }
+    },
+    "w219": {
+      "meaningVi": "trên lầu, tầng trên",
+      "meaningEn": "upstairs",
+      "example": {
+        "zh": "他住在楼上。",
+        "pinyin": "Tā zhù zài lóushàng.",
+        "vi": "Anh ấy sống ở trên lầu.",
+        "en": "He lives upstairs."
+      }
+    },
+    "w220": {
+      "meaningVi": "dưới lầu, tầng dưới",
+      "meaningEn": "downstairs",
+      "example": {
+        "zh": "楼下有一个饭店。",
+        "pinyin": "Lóuxià yǒu yí gè fàndiàn.",
+        "vi": "Dưới lầu có một nhà hàng.",
+        "en": "There is a restaurant downstairs."
+      }
+    },
+    "w130": {
+      "meaningVi": "nước ngoài",
+      "meaningEn": "abroad, overseas",
+      "example": {
+        "zh": "他在国外学习。",
+        "pinyin": "Tā zài guówài xuéxí.",
+        "vi": "Anh ấy học ở nước ngoài.",
+        "en": "He studies abroad."
+      }
+    },
+    "w312": {
+      "meaningVi": "núi",
+      "meaningEn": "mountain, hill",
+      "example": {
+        "zh": "这里的山很高。",
+        "pinyin": "Zhèlǐ de shān hěn gāo.",
+        "vi": "Núi ở đây rất cao.",
+        "en": "The mountains here are very high."
+      }
+    },
+    "w344": {
+      "meaningVi": "cây",
+      "meaningEn": "tree",
+      "example": {
+        "zh": "山上有很多树。",
+        "pinyin": "Shān shàng yǒu hěn duō shù.",
+        "vi": "Trên núi có rất nhiều cây.",
+        "en": "There are many trees on the mountain."
+      }
+    },
+    "w371": {
+      "meaningVi": "chơi, đi chơi",
+      "meaningEn": "to play, to have fun",
+      "example": {
+        "zh": "我们去山上玩儿吧。",
+        "pinyin": "Wǒmen qù shān shàng wánr ba.",
+        "vi": "Chúng ta lên núi chơi đi.",
+        "en": "Let's go play in the mountains."
+      }
+    },
+    "w142": {
+      "meaningVi": "vui, thú vị",
+      "meaningEn": "fun, interesting",
+      "example": {
+        "zh": "这个地方很好玩儿。",
+        "pinyin": "Zhège dìfang hěn hǎowánr.",
+        "vi": "Nơi này rất vui.",
+        "en": "This place is a lot of fun."
+      }
+    },
+    "w104": {
+      "meaningVi": "nghỉ (lễ, học), được nghỉ",
+      "meaningEn": "to have a holiday or vacation",
+      "example": {
+        "zh": "明天放假。",
+        "pinyin": "Míngtiān fàngjià.",
+        "vi": "Ngày mai được nghỉ.",
+        "en": "Tomorrow is a day off."
+      }
+    },
+    "w417": {
+      "meaningVi": "nghỉ ngơi",
+      "meaningEn": "to rest",
+      "example": {
+        "zh": "我想在家休息。",
+        "pinyin": "Wǒ xiǎng zài jiā xiūxi.",
+        "vi": "Tôi muốn nghỉ ngơi ở nhà.",
+        "en": "I want to rest at home."
+      }
+    },
+    "w436": {
+      "meaningVi": "vừa ... vừa ...",
+      "meaningEn": "while (doing two things)",
+      "note": "一边 + động từ, 一边 + động từ: làm hai việc cùng lúc.",
+      "example": {
+        "zh": "我一边吃饭，一边看书。",
+        "pinyin": "Wǒ yìbiān chīfàn, yìbiān kàn shū.",
+        "vi": "Tôi vừa ăn cơm vừa đọc sách.",
+        "en": "I read while eating."
+      }
+    },
+    "w443": {
+      "meaningVi": "nổi tiếng",
+      "meaningEn": "famous",
+      "example": {
+        "zh": "这个饭店很有名。",
+        "pinyin": "Zhège fàndiàn hěn yǒumíng.",
+        "vi": "Nhà hàng này rất nổi tiếng.",
+        "en": "This restaurant is very famous."
+      }
+    },
+    "w087": {
+      "meaningVi": "động, cử động",
+      "meaningEn": "to move",
+      "example": {
+        "zh": "别动！",
+        "pinyin": "Bié dòng!",
+        "vi": "Đừng động đậy!",
+        "en": "Don't move!"
+      }
+    },
+    "w088": {
+      "meaningVi": "động tác, cử chỉ",
+      "meaningEn": "movement, action",
+      "example": {
+        "zh": "他的动作很快。",
+        "pinyin": "Tā de dòngzuò hěn kuài.",
+        "vi": "Động tác của anh ấy rất nhanh.",
+        "en": "His movements are very quick."
+      }
+    }
+  }
+}

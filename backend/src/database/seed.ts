@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { DatabaseService } from "./database.service";
 
 async function seed() {
-  const seeds = await Promise.all(["demo-v1.sql", "trial-v1.sql"].map((file) =>
+  const seeds = await Promise.all(["demo-v1.sql", "trial-v1.sql", "hsk1-v1.sql"].map((file) =>
     readFile(join(__dirname, "../../seed", file), "utf8"),
   ));
   const db = new DatabaseService();
@@ -12,7 +12,7 @@ async function seed() {
       await client.query("SELECT pg_advisory_xact_lock(10482, 1)");
       for (const sql of seeds) await client.query(sql);
     });
-    console.log("Demo seed v1 is present.");
+    console.log("Demo, trial and HSK 1 seeds are present.");
   } finally {
     await db.onApplicationShutdown();
   }

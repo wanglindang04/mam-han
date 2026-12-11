@@ -120,6 +120,13 @@
 
 /* #region Nhãn vùng, nút về trạm hiện tại */
 /* Nhãn vùng đất: màu vùng (Làng Khởi Nguyên = vàng nắng). */
+.world-map__place-count {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+  font-size: 0.8rem;
+}
+
 .world-map__place {
   position: absolute;
   z-index: 2;
@@ -283,6 +290,10 @@
 .world-pin:hover .world-pin__marker::before { transform: translateY(4px) scale(0.85); opacity: 0.7; }
 .world-pin:active .world-pin__marker { transform: translate(-50%, calc(-72% + 1px)); }
 .world-pin[data-state="locked"] .world-pin__marker { filter: saturate(0.5); opacity: 0.9; }
+/* Mốc luyện tập / kiểm tra chưa mở: vẫn thấy đồ vật nhưng xám hẳn, nhỏ hơn một chút. */
+.world-pin[data-state="locked"]:is([data-kind="quiz"], [data-kind="test"]) .world-pin__marker { filter: grayscale(0.5) contrast(1.05); opacity: 0.95; }
+/* Tranh đồ vật (spot) có lề rộng hơn icon nên phóng to để cùng cỡ nhìn với các trạm khác. */
+.world-pin:not([data-state="completed"]):is([data-kind="quiz"], [data-kind="test"]) .world-pin__marker img { scale: 1.3; }
 @keyframes world-pin-bob { 50% { transform: translate(-50%, calc(-72% - 5px)); } }
 
 /* Tên bài trên biển gỗ vẽ tay, đặt ngay dưới vành bãi */
@@ -490,10 +501,33 @@
 
 .world-progress { color: var(--color-muted); font-size: 0.9rem; font-weight: 800; }
 .world-progress progress { display: block; margin-top: 0.45rem; }
+
+/* Tiến độ của hành trình chứa bài: tên hành trình, số bài đã xong, thanh mảnh. */
+.journey-meter {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: var(--space-1);
+}
+.journey-meter__label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; }
+.journey-meter__label strong { font-family: var(--font-display); font-weight: 800; }
+.journey-meter__count { color: var(--color-muted); font-size: 0.85rem; font-weight: 800; }
+.journey-meter progress { height: 0.6rem; }
+.dash-here > .journey-meter { max-width: none; }
+
+.world-stop-detail__kind {
+  margin-right: var(--space-2);
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-ink);
+  font-size: 0.85rem;
+}
 /* #endregion */
 
 /* #region Thanh tiến độ (progress gốc) dùng chung cho sheet và bài làm */
 .world-progress progress,
+.journey-meter progress,
+.world-journey progress,
 .academy-player progress {
   appearance: none;
   width: 100%;
@@ -506,14 +540,20 @@
 }
 
 .world-progress progress::-webkit-progress-bar,
+.journey-meter progress::-webkit-progress-bar,
+.world-journey progress::-webkit-progress-bar,
 .academy-player progress::-webkit-progress-bar { background: var(--color-line); }
 .world-progress progress::-webkit-progress-value,
+.journey-meter progress::-webkit-progress-value,
+.world-journey progress::-webkit-progress-value,
 .academy-player progress::-webkit-progress-value {
   border-radius: 999px;
   background: var(--color-leaf);
   transition: width var(--motion-normal) ease-out;
 }
 .world-progress progress::-moz-progress-bar,
+.journey-meter progress::-moz-progress-bar,
+.world-journey progress::-moz-progress-bar,
 .academy-player progress::-moz-progress-bar {
   border-radius: 999px;
   background: var(--color-leaf);
@@ -522,6 +562,26 @@
 
 /* #region Danh sách trạm */
 .world-list h2 { font-size: 1.25rem; }
+
+/* Mỗi hành trình là một nhóm thu gọn được; hành trình đang học mở sẵn. */
+.world-journey + .world-journey { border-top: 1px solid var(--color-line); }
+.world-journey__summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem var(--space-3);
+  padding: 0.85rem 0.2rem;
+  cursor: pointer;
+  list-style: none;
+}
+.world-journey__summary::-webkit-details-marker { display: none; }
+.world-journey__summary:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: 0.5rem; }
+.world-journey__title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; }
+.world-journey__title::before { content: "▸"; display: inline-block; margin-right: 0.45rem; color: var(--color-muted); transition: transform var(--motion-normal); }
+.world-journey[open] .world-journey__title::before { transform: rotate(90deg); }
+.world-journey__count { color: var(--color-muted); font-size: 0.85rem; font-weight: 800; }
+.world-journey__summary progress { grid-column: 1 / -1; height: 0.5rem; }
+.world-journey .world-lessons { margin-top: 0; }
 
 .world-lessons {
   margin-top: var(--space-2);

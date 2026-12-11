@@ -1,0 +1,557 @@
+{
+  "lessons": {
+    "j09-v1": {
+      "title": "Nhà cửa và đồ dùng",
+      "titleEn": "Home and furniture"
+    },
+    "j09-v2": {
+      "title": "Điện thoại và máy móc",
+      "titleEn": "Phones and devices"
+    },
+    "j09-v3": {
+      "title": "Thức dậy, đi ngủ, rửa tay",
+      "titleEn": "Waking, sleeping, washing"
+    },
+    "j09-v4": {
+      "title": "Mua sắm và tiền bạc",
+      "titleEn": "Shopping and money"
+    },
+    "j09-v5": {
+      "title": "Cửa hàng và quần áo",
+      "titleEn": "Shops and clothes"
+    },
+    "j09-v6": {
+      "title": "Tìm, cầm, đưa, đặt, đóng",
+      "titleEn": "Find, take, give, put, close"
+    },
+    "j09-v7": {
+      "title": "Mở, hỏng, sạch và nặng",
+      "titleEn": "Open, broken, clean and heavy"
+    }
+  },
+  "words": {
+    "w102": {
+      "meaningVi": "nhà, căn nhà",
+      "meaningEn": "house",
+      "example": {
+        "zh": "我家的房子很大。",
+        "pinyin": "Wǒ jiā de fángzi hěn dà.",
+        "vi": "Nhà tôi rất rộng.",
+        "en": "My house is very big."
+      }
+    },
+    "w101": {
+      "meaningVi": "phòng, căn phòng",
+      "meaningEn": "room",
+      "example": {
+        "zh": "我的房间很大。",
+        "pinyin": "Wǒ de fángjiān hěn dà.",
+        "vi": "Phòng của tôi rất rộng.",
+        "en": "My room is very big."
+      }
+    },
+    "w172": {
+      "meaningVi": "lượng từ chỉ phòng, gian",
+      "meaningEn": "measure word for rooms",
+      "note": "Dùng đếm phòng: 一间房 (một phòng), 两间房 (hai phòng).",
+      "example": {
+        "zh": "我家有两间房。",
+        "pinyin": "Wǒ jiā yǒu liǎng jiān fáng.",
+        "vi": "Nhà tôi có hai phòng.",
+        "en": "My home has two rooms."
+      }
+    },
+    "w052": {
+      "meaningVi": "giường",
+      "meaningEn": "bed",
+      "example": {
+        "zh": "床上有一本书。",
+        "pinyin": "Chuáng shàng yǒu yì běn shū.",
+        "vi": "Trên giường có một quyển sách.",
+        "en": "There is a book on the bed."
+      }
+    },
+    "w487": {
+      "meaningVi": "cái bàn",
+      "meaningEn": "table, desk",
+      "example": {
+        "zh": "桌子上有两本书。",
+        "pinyin": "Zhuōzi shàng yǒu liǎng běn shū.",
+        "vi": "Trên bàn có hai quyển sách.",
+        "en": "There are two books on the table."
+      }
+    },
+    "w489": {
+      "meaningVi": "hậu tố danh từ (như trong zhuōzi)",
+      "meaningEn": "noun suffix (as in 桌子)",
+      "note": "Đọc nhẹ 'zi', đứng cuối danh từ: 桌子, 房子, 孩子.",
+      "example": {
+        "zh": "我的桌子很小。",
+        "pinyin": "Wǒ de zhuōzi hěn xiǎo.",
+        "vi": "Bàn của tôi rất nhỏ.",
+        "en": "My desk is very small."
+      }
+    },
+    "w077": {
+      "meaningVi": "điện",
+      "meaningEn": "electricity",
+      "note": "Hay ghép thành 电视, 电话, 电脑.",
+      "example": {
+        "zh": "现在没有电。",
+        "pinyin": "Xiànzài méiyǒu diàn.",
+        "vi": "Bây giờ không có điện.",
+        "en": "There is no electricity now."
+      }
+    },
+    "w080": {
+      "meaningVi": "tivi, truyền hình",
+      "meaningEn": "television",
+      "example": {
+        "zh": "我今天想看电视。",
+        "pinyin": "Wǒ jīntiān xiǎng kàn diànshì.",
+        "vi": "Hôm nay tôi muốn xem tivi.",
+        "en": "I want to watch TV today."
+      }
+    },
+    "w081": {
+      "meaningVi": "máy tivi",
+      "meaningEn": "television set",
+      "example": {
+        "zh": "这个电视机很新。",
+        "pinyin": "Zhège diànshìjī hěn xīn.",
+        "vi": "Cái tivi này rất mới.",
+        "en": "This TV set is very new."
+      }
+    },
+    "w079": {
+      "meaningVi": "máy tính",
+      "meaningEn": "computer",
+      "example": {
+        "zh": "我的电脑很新。",
+        "pinyin": "Wǒ de diànnǎo hěn xīn.",
+        "vi": "Máy tính của tôi rất mới.",
+        "en": "My computer is very new."
+      }
+    },
+    "w340": {
+      "meaningVi": "điện thoại di động",
+      "meaningEn": "mobile phone",
+      "example": {
+        "zh": "我的手机在桌子上。",
+        "pinyin": "Wǒ de shǒujī zài zhuōzi shàng.",
+        "vi": "Điện thoại của tôi ở trên bàn.",
+        "en": "My phone is on the table."
+      }
+    },
+    "w078": {
+      "meaningVi": "điện thoại, cuộc gọi",
+      "meaningEn": "telephone, phone call",
+      "example": {
+        "zh": "我有你的电话。",
+        "pinyin": "Wǒ yǒu nǐ de diànhuà.",
+        "vi": "Tôi có số điện thoại của bạn.",
+        "en": "I have your phone number."
+      }
+    },
+    "w058": {
+      "meaningVi": "gọi điện thoại",
+      "meaningEn": "to make a phone call",
+      "note": "Người nhận đặt sau 给: 给妈妈打电话 (gọi cho mẹ).",
+      "example": {
+        "zh": "我想给妈妈打电话。",
+        "pinyin": "Wǒ xiǎng gěi māma dǎ diànhuà.",
+        "vi": "Tôi muốn gọi điện cho mẹ.",
+        "en": "I want to call my mom."
+      }
+    },
+    "w321": {
+      "meaningVi": "lên mạng, vào mạng",
+      "meaningEn": "to go online",
+      "example": {
+        "zh": "我晚上常上网。",
+        "pinyin": "Wǒ wǎnshang cháng shàngwǎng.",
+        "vi": "Buổi tối tôi hay lên mạng.",
+        "en": "I often go online in the evening."
+      }
+    },
+    "w375": {
+      "meaningVi": "trên mạng, trực tuyến",
+      "meaningEn": "online, on the internet",
+      "example": {
+        "zh": "他在网上买东西。",
+        "pinyin": "Tā zài wǎngshàng mǎi dōngxi.",
+        "vi": "Anh ấy mua đồ trên mạng.",
+        "en": "He shops online."
+      }
+    },
+    "w347": {
+      "meaningVi": "ngủ",
+      "meaningEn": "to sleep",
+      "example": {
+        "zh": "我晚上十点睡。",
+        "pinyin": "Wǒ wǎnshang shí diǎn shuì.",
+        "vi": "Buổi tối tôi ngủ lúc mười giờ.",
+        "en": "I go to sleep at ten in the evening."
+      }
+    },
+    "w348": {
+      "meaningVi": "đi ngủ, ngủ",
+      "meaningEn": "to sleep, go to bed",
+      "example": {
+        "zh": "我十点睡觉。",
+        "pinyin": "Wǒ shí diǎn shuìjiào.",
+        "vi": "Tôi ngủ lúc mười giờ.",
+        "en": "I go to bed at ten."
+      }
+    },
+    "w288": {
+      "meaningVi": "thức dậy, dậy khỏi giường",
+      "meaningEn": "to get up",
+      "example": {
+        "zh": "我早上六点起床。",
+        "pinyin": "Wǒ zǎoshang liù diǎn qǐchuáng.",
+        "vi": "Sáng tôi dậy lúc sáu giờ.",
+        "en": "I get up at six in the morning."
+      }
+    },
+    "w289": {
+      "meaningVi": "lên, dậy (động tác hướng lên)",
+      "meaningEn": "up (direction upward)",
+      "note": "Đứng sau động từ, chỉ hướng lên: 站起来 (đứng dậy).",
+      "example": {
+        "zh": "请你站起来。",
+        "pinyin": "Qǐng nǐ zhàn qǐlai.",
+        "vi": "Mời bạn đứng dậy.",
+        "en": "Please stand up."
+      }
+    },
+    "w386": {
+      "meaningVi": "rửa, giặt",
+      "meaningEn": "to wash",
+      "example": {
+        "zh": "我想洗衣服。",
+        "pinyin": "Wǒ xiǎng xǐ yīfu.",
+        "vi": "Tôi muốn giặt quần áo.",
+        "en": "I want to wash clothes."
+      }
+    },
+    "w387": {
+      "meaningVi": "nhà vệ sinh",
+      "meaningEn": "restroom, toilet",
+      "example": {
+        "zh": "洗手间在哪里？",
+        "pinyin": "Xǐshǒujiān zài nǎlǐ?",
+        "vi": "Nhà vệ sinh ở đâu?",
+        "en": "Where is the restroom?"
+      }
+    },
+    "w339": {
+      "meaningVi": "tay, bàn tay",
+      "meaningEn": "hand",
+      "example": {
+        "zh": "我的手很干净。",
+        "pinyin": "Wǒ de shǒu hěn gānjìng.",
+        "vi": "Tay của tôi rất sạch.",
+        "en": "My hands are very clean."
+      }
+    },
+    "w228": {
+      "meaningVi": "mua",
+      "meaningEn": "to buy",
+      "example": {
+        "zh": "我想买一个手机。",
+        "pinyin": "Wǒ xiǎng mǎi yí gè shǒujī.",
+        "vi": "Tôi muốn mua một cái điện thoại.",
+        "en": "I want to buy a phone."
+      }
+    },
+    "w294": {
+      "meaningVi": "tiền",
+      "meaningEn": "money",
+      "example": {
+        "zh": "我没有钱。",
+        "pinyin": "Wǒ méiyǒu qián.",
+        "vi": "Tôi không có tiền.",
+        "en": "I have no money."
+      }
+    },
+    "w203": {
+      "meaningVi": "đồng (tiền), khối",
+      "meaningEn": "yuan (spoken), piece",
+      "note": "Trong văn nói, 块 là 'đồng' (nhân dân tệ): 二十块 = 20 tệ.",
+      "example": {
+        "zh": "这本书二十块。",
+        "pinyin": "Zhè běn shū èrshí kuài.",
+        "vi": "Quyển sách này hai mươi đồng.",
+        "en": "This book is twenty yuan."
+      }
+    },
+    "w450": {
+      "meaningVi": "đồng (đơn vị tiền tệ)",
+      "meaningEn": "yuan (currency unit)",
+      "note": "元 dùng trong văn viết; nói thường dùng 块.",
+      "example": {
+        "zh": "这本书三十元。",
+        "pinyin": "Zhè běn shū sānshí yuán.",
+        "vi": "Quyển sách này ba mươi đồng.",
+        "en": "This book is thirty yuan."
+      }
+    },
+    "w231": {
+      "meaningVi": "hào (một phần mười đồng)",
+      "meaningEn": "mao (a tenth of a yuan)",
+      "note": "Một đồng = 10 hào: 三块五毛 = 3,5 đồng.",
+      "example": {
+        "zh": "这个三块五毛。",
+        "pinyin": "Zhège sān kuài wǔ máo.",
+        "vi": "Cái này ba đồng năm hào.",
+        "en": "This one is three yuan fifty."
+      }
+    },
+    "w127": {
+      "meaningVi": "đắt, quý",
+      "meaningEn": "expensive",
+      "example": {
+        "zh": "这个太贵了。",
+        "pinyin": "Zhège tài guì le.",
+        "vi": "Cái này đắt quá.",
+        "en": "This is too expensive."
+      }
+    },
+    "w295": {
+      "meaningVi": "ví tiền",
+      "meaningEn": "wallet",
+      "example": {
+        "zh": "我的钱包在这里。",
+        "pinyin": "Wǒ de qiánbāo zài zhèlǐ.",
+        "vi": "Ví của tôi ở đây.",
+        "en": "My wallet is here."
+      }
+    },
+    "w314": {
+      "meaningVi": "cửa hàng",
+      "meaningEn": "shop, store",
+      "example": {
+        "zh": "商店在学校前面。",
+        "pinyin": "Shāngdiàn zài xuéxiào qiánmiàn.",
+        "vi": "Cửa hàng ở phía trước trường.",
+        "en": "The shop is in front of the school."
+      }
+    },
+    "w313": {
+      "meaningVi": "trung tâm thương mại",
+      "meaningEn": "shopping mall",
+      "example": {
+        "zh": "我们去商场买东西。",
+        "pinyin": "Wǒmen qù shāngchǎng mǎi dōngxi.",
+        "vi": "Chúng tôi đến trung tâm thương mại mua đồ.",
+        "en": "We go to the mall to buy things."
+      }
+    },
+    "w343": {
+      "meaningVi": "hiệu sách, nhà sách",
+      "meaningEn": "bookstore",
+      "example": {
+        "zh": "书店里有很多书。",
+        "pinyin": "Shūdiàn lǐ yǒu hěn duō shū.",
+        "vi": "Trong hiệu sách có rất nhiều sách.",
+        "en": "There are many books in the bookstore."
+      }
+    },
+    "w086": {
+      "meaningVi": "đồ vật, đồ đạc",
+      "meaningEn": "thing, stuff",
+      "note": "Đọc 'dōngxi' (xi nhẹ) là 'đồ vật'; khác với 东西 (dōng xī) là 'đông và tây'.",
+      "example": {
+        "zh": "我想买东西。",
+        "pinyin": "Wǒ xiǎng mǎi dōngxi.",
+        "vi": "Tôi muốn mua đồ.",
+        "en": "I want to buy something."
+      }
+    },
+    "w428": {
+      "meaningVi": "quần áo",
+      "meaningEn": "clothes",
+      "example": {
+        "zh": "这些衣服很贵。",
+        "pinyin": "Zhèxiē yīfu hěn guì.",
+        "vi": "Mấy bộ quần áo này rất đắt.",
+        "en": "These clothes are very expensive."
+      }
+    },
+    "w051": {
+      "meaningVi": "mặc (quần áo)",
+      "meaningEn": "to wear, to put on",
+      "example": {
+        "zh": "他今天穿新衣服。",
+        "pinyin": "Tā jīntiān chuān xīn yīfu.",
+        "vi": "Hôm nay anh ấy mặc quần áo mới.",
+        "en": "He is wearing new clothes today."
+      }
+    },
+    "w411": {
+      "meaningVi": "mới",
+      "meaningEn": "new",
+      "example": {
+        "zh": "我有一个新手机。",
+        "pinyin": "Wǒ yǒu yí gè xīn shǒujī.",
+        "vi": "Tôi có một chiếc điện thoại mới.",
+        "en": "I have a new phone."
+      }
+    },
+    "w462": {
+      "meaningVi": "tìm",
+      "meaningEn": "to look for",
+      "example": {
+        "zh": "我在找我的手机。",
+        "pinyin": "Wǒ zài zhǎo wǒ de shǒujī.",
+        "vi": "Tôi đang tìm điện thoại của mình.",
+        "en": "I am looking for my phone."
+      }
+    },
+    "w463": {
+      "meaningVi": "tìm được, tìm thấy",
+      "meaningEn": "to find (successfully)",
+      "example": {
+        "zh": "我找到我的钱包了。",
+        "pinyin": "Wǒ zhǎodào wǒ de qiánbāo le.",
+        "vi": "Tôi tìm thấy ví của mình rồi.",
+        "en": "I found my wallet."
+      }
+    },
+    "w249": {
+      "meaningVi": "cầm, lấy",
+      "meaningEn": "to take, to hold",
+      "example": {
+        "zh": "请拿这个。",
+        "pinyin": "Qǐng ná zhège.",
+        "vi": "Mời bạn cầm cái này.",
+        "en": "Please take this."
+      }
+    },
+    "w352": {
+      "meaningVi": "tặng, đưa, tiễn",
+      "meaningEn": "to give (as a gift), to send",
+      "note": "送 + người + vật: 送她一个手机 (tặng cô ấy một chiếc điện thoại).",
+      "example": {
+        "zh": "我送她一个新手机。",
+        "pinyin": "Wǒ sòng tā yí gè xīn shǒujī.",
+        "vi": "Tôi tặng cô ấy một chiếc điện thoại mới.",
+        "en": "I give her a new phone."
+      }
+    },
+    "w103": {
+      "meaningVi": "đặt, để",
+      "meaningEn": "to put, to place",
+      "example": {
+        "zh": "书放在桌子上。",
+        "pinyin": "Shū fàng zài zhuōzi shàng.",
+        "vi": "Sách đặt ở trên bàn.",
+        "en": "The book is put on the table."
+      }
+    },
+    "w125": {
+      "meaningVi": "đóng, tắt",
+      "meaningEn": "to close, to turn off",
+      "example": {
+        "zh": "请关电视。",
+        "pinyin": "Qǐng guān diànshì.",
+        "vi": "Làm ơn tắt tivi.",
+        "en": "Please turn off the TV."
+      }
+    },
+    "w126": {
+      "meaningVi": "đóng lại",
+      "meaningEn": "to close (up)",
+      "example": {
+        "zh": "请关上门。",
+        "pinyin": "Qǐng guānshàng mén.",
+        "vi": "Làm ơn đóng cửa lại.",
+        "en": "Please close the door."
+      }
+    },
+    "w059": {
+      "meaningVi": "mở, bật",
+      "meaningEn": "to open, to turn on",
+      "example": {
+        "zh": "请打开门。",
+        "pinyin": "Qǐng dǎkāi mén.",
+        "vi": "Làm ơn mở cửa.",
+        "en": "Please open the door."
+      }
+    },
+    "w152": {
+      "meaningVi": "hỏng, xấu",
+      "meaningEn": "broken, bad",
+      "example": {
+        "zh": "我的手机坏了。",
+        "pinyin": "Wǒ de shǒujī huài le.",
+        "vi": "Điện thoại của tôi hỏng rồi.",
+        "en": "My phone is broken."
+      }
+    },
+    "w112": {
+      "meaningVi": "sạch sẽ",
+      "meaningEn": "clean",
+      "example": {
+        "zh": "我的房间很干净。",
+        "pinyin": "Wǒ de fángjiān hěn gānjìng.",
+        "vi": "Phòng của tôi rất sạch sẽ.",
+        "en": "My room is very clean."
+      }
+    },
+    "w006": {
+      "meaningVi": "trắng",
+      "meaningEn": "white",
+      "example": {
+        "zh": "我的衣服是白的。",
+        "pinyin": "Wǒ de yīfu shì bái de.",
+        "vi": "Quần áo của tôi màu trắng.",
+        "en": "My clothes are white."
+      }
+    },
+    "w015": {
+      "meaningVi": "túi, cặp, bao",
+      "meaningEn": "bag",
+      "example": {
+        "zh": "我的包很重。",
+        "pinyin": "Wǒ de bāo hěn zhòng.",
+        "vi": "Túi của tôi rất nặng.",
+        "en": "My bag is very heavy."
+      }
+    },
+    "w153": {
+      "meaningVi": "trả lại",
+      "meaningEn": "to return (give back)",
+      "note": "Đọc huán (trả lại), khác với hái (vẫn, còn).",
+      "example": {
+        "zh": "我去还书。",
+        "pinyin": "Wǒ qù huán shū.",
+        "vi": "Tôi đi trả sách.",
+        "en": "I am going to return a book."
+      }
+    },
+    "w037": {
+      "meaningVi": "kém, thiếu",
+      "meaningEn": "to lack, short of; poor",
+      "note": "Nói giờ: 差五分八点 = tám giờ kém năm phút.",
+      "example": {
+        "zh": "现在差五分八点。",
+        "pinyin": "Xiànzài chà wǔ fēn bā diǎn.",
+        "vi": "Bây giờ là tám giờ kém năm phút.",
+        "en": "It is five to eight now."
+      }
+    },
+    "w483": {
+      "meaningVi": "nặng",
+      "meaningEn": "heavy",
+      "note": "Đọc zhòng (nặng), khác với chóng (lặp lại).",
+      "example": {
+        "zh": "这本书很重。",
+        "pinyin": "Zhè běn shū hěn zhòng.",
+        "vi": "Quyển sách này rất nặng.",
+        "en": "This book is very heavy."
+      }
+    }
+  }
+}

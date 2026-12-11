@@ -108,10 +108,20 @@ test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, a
 
   let attemptId;
   let exercisePath;
-  const validAnswers = ["q9", "a7", "c5", "shi4", "xue2 xi2"];
+  // Bài đầu tiên của hành trình HSK 1 (seed/hsk1-v1.sql): đáp án đúng và một đáp án sai cho từng câu, đọc từ DB.
+  const firstLesson = "hsk1-j01-v1";
+  const secondLesson = "hsk1-j01-v2";
+  const { rows: rubric } = await db.query(`
+    SELECT type, public_config->'options' AS options, private_rubric->>'answer' AS answer, private_rubric->>'feedback' AS feedback
+    FROM mam_han.exercises WHERE lesson_id = $1 AND lesson_version = 1 ORDER BY position
+  `, [firstLesson]);
+  const validAnswers = rubric.map((exercise) => exercise.answer);
+  const wrongAnswers = rubric.map((exercise) => (exercise.type === "singleChoice"
+    ? exercise.options.find((option) => option.id !== exercise.answer).id
+    : exercise.type === "pinyin" ? "a1" : "错"));
   await t.test("AC09, AC13, AC15, AC45 — locking, resume, private fields and ownership", async () => {
-    assert.equal((await session("/lessons/chao-hoi/attempts", post())).status, 403);
-    const starts = await Promise.all([1, 2].map(() => session("/lessons/tu-gioi-thieu/attempts", post())));
+    assert.equal((await session(`/lessons/${secondLesson}/attempts`, post())).status, 403);
+    const starts = await Promise.all([1, 2].map(() => session(`/lessons/${firstLesson}/attempts`, post())));
     assert.equal(starts[0].status, 200);
     assert.deepEqual(starts[0].body, starts[1].body);
     attemptId = starts[0].body.attemptId;
@@ -121,20 +131,23 @@ test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, a
     assert.equal((await session(`${path}/submit`, post())).body.code, "LESSON_INCOMPLETE");
     const initial = await session(path);
     assert.equal(initial.body.lessonVersion, 1);
-    assert.equal(initial.body.exercises.length, 5);
-    assert.doesNotMatch(JSON.stringify(initial.body), /expected|privateRubric|correctOption|thanh bốn/);
+    assert.equal(initial.body.exercises.length, rubric.length);
+    assert.equal(initial.body.kind, "vocab");
+    assert.equal(initial.body.intro.length, 7);
+    assert.doesNotMatch(JSON.stringify(initial.body), /expected|privateRubric|correctOption/);
+    assert.ok(!JSON.stringify(initial.body.exercises).includes(rubric[0].feedback), "Feedback stays private before answering");
     const [first] = initial.body.exercises;
     exercisePath = `${path}/answers/${first.id}`;
     const answer = (value) => ({ method: "PUT", payload: { value } });
-    assert.equal((await other(exercisePath, answer("q9"))).status, 404);
+    assert.equal((await other(exercisePath, answer(validAnswers[0]))).status, 404);
     assert.equal((await session(exercisePath, answer("fake-option"))).status, 422);
-    const saves = await Promise.all([1, 2].map(() => session(exercisePath, answer("q9"))));
+    const saves = await Promise.all([1, 2].map(() => session(exercisePath, answer(validAnswers[0]))));
     assert.equal(saves[0].status, 200);
     assert.deepEqual(saves[0].body, saves[1].body);
-    assert.equal((await session(exercisePath, answer("k3"))).status, 409);
+    assert.equal((await session(exercisePath, answer(wrongAnswers[0]))).status, 409);
     const resumed = (await session(path)).body.exercises;
     assert.deepEqual(resumed[0].options, first.options);
-    assert.equal(resumed[0].answer.value, "q9");
+    assert.equal(resumed[0].answer.value, validAnswers[0]);
     await Promise.all(resumed.slice(1).map(async (exercise, index) => {
       const saved = await session(`${path}/answers/${exercise.id}`, answer(validAnswers[index + 1]));
       assert.equal(saved.status, 200, JSON.stringify(saved.body));
@@ -151,11 +164,13 @@ test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, a
     assert.equal(replies[0].body.passed, true);
     assert.equal(replies[0].body.xpAwarded, 40);
     assert.equal((await other(`${path}/result`)).status, 404);
-    assert.equal((await session(exercisePath, { method: "PUT", payload: { value: "k3" } })).status, 409);
+    assert.equal((await session(exercisePath, { method: "PUT", payload: { value: wrongAnswers[0] } })).status, 409);
     const home = (await session("/learning/home")).body;
     assert.equal(home.xp, 40);
+    assert.equal(home.lessons[0].id, firstLesson);
     assert.equal(home.lessons[1].state, "available");
-    assert.equal((await session("/lessons/chao-hoi/attempts", post())).status, 200);
+    assert.deepEqual(home.journeys[0], { ...home.journeys[0], id: "hsk1-j01", completed: 1, total: 10 });
+    assert.equal((await session(`/lessons/${secondLesson}/attempts`, post())).status, 200);
     const queue = (await session("/review/queue?page=1&pageSize=2")).body;
     assert.equal(queue.items.length, 2);
     assert.equal(queue.hasMore, true);
@@ -171,24 +186,26 @@ test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, a
     const reviewPreferences = await settings({ uiLocale: "en-US", scriptPreference: "traditional", pinyinMode: "onTap" });
     assert.equal(reviewPreferences.body.supportLocale, "en");
     const cards = (await session("/review/queue")).body.items;
-    const traditionalCard = cards.find((card) => card.glyph === "學習");
+    const traditionalCard = cards.find((card) => card.glyph === "謝謝");
     assert.equal(traditionalCard.glyphScript, "zh-Hant");
-    assert.equal(traditionalCard.meaning, "to study; to learn");
+    assert.equal(traditionalCard.meaning, "thank you");
     assert.equal(cards.find((card) => card.glyph === "你").glyphScript, "zh-Hans");
     assert.equal((await settings({ scriptPreference: "both" })).status, 200);
-    const paired = (await session("/review/queue")).body.items.find((card) => card.glyph === "学习");
+    const paired = (await session("/review/queue")).body.items.find((card) => card.glyph === "谢谢");
     assert.equal(paired.id, traditionalCard.id);
-    assert.equal(paired.alternateGlyph, "學習");
+    assert.equal(paired.alternateGlyph, "謝謝");
     const localizedMe = (await session("/me")).body;
     assert.equal(localizedMe.preferences.uiLocale, "en-US");
     assert.equal(localizedMe.preferences.pinyinMode, "onTap");
     assert.equal((await other("/me")).body.preferences.uiLocale, "vi-VN");
-    assert.deepEqual((await session("/learning/home")).body, { ...home, lessons: home.lessons.map((lesson, index) => (
+    const englishHome = (await session("/learning/home")).body;
+    assert.deepEqual(englishHome.lessons, home.lessons.map((lesson, index) => (
       index === 1 ? { ...lesson, state: "inProgress" } : lesson
-    )) });
+    )));
+    assert.equal(englishHome.journeys[0].title, "Hello", "Journey titles follow the support language");
 
     async function replay(answers) {
-      const start = await session("/lessons/tu-gioi-thieu/attempts", post());
+      const start = await session(`/lessons/${firstLesson}/attempts`, post());
       const replayPath = `/attempts/${start.body.attemptId}`;
       const snapshot = (await session(replayPath)).body;
       for (const [index, option] of answers.entries()) {
@@ -199,14 +216,14 @@ test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, a
       }
       return (await session(`${replayPath}/submit`, post())).body;
     }
-    const failed = await replay(["k3", "p4", "g1", "shi1", "xue1 xi1"]);
+    const failed = await replay(wrongAnswers);
     assert.equal(failed.score, 0);
     assert.equal(failed.passed, false);
     assert.equal(failed.xpAwarded, 0);
     assert.equal((await replay(validAnswers)).xpAwarded, 0);
     const final = (await session("/learning/home")).body;
     assert.equal(final.xp, 40);
-    assert.equal(final.dueCount, 5);
+    assert.equal(final.dueCount, 9, "One review card per word and skill of the first lesson");
     assert.equal(final.lessons[0].bestScore, 100);
     assert.equal(final.lessons[1].state, "inProgress");
   });

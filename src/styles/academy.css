@@ -209,3 +209,54 @@
   margin-top: 6rem;
 }
 /* #endregion */
+
+/* #region Thẻ từ mới trước bài học từ: chữ lớn, pinyin, nghĩa, ví dụ; một thẻ mỗi lần */
+.intro-deck { display: grid; gap: var(--space-4); }
+.intro-deck__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.intro-deck__head h2 { font-size: 1.2rem; }
+.intro-deck__count { color: var(--color-muted); font-size: 0.9rem; font-weight: 800; }
+
+.intro-card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-panel);
+  background: var(--color-sun-soft);
+  text-align: center;
+  animation: intro-card-in var(--motion-normal) ease-out;
+}
+.intro-card__glyph { font-family: var(--font-hanzi); font-size: clamp(3.4rem, 12vw, 5rem); font-weight: 700; line-height: 1.1; color: var(--color-ink); }
+.intro-card__alternate { font-family: var(--font-hanzi); font-size: 1.5rem; color: var(--color-muted); }
+.intro-card__pinyin { color: var(--color-primary-dark); font-size: 1.35rem; font-weight: 800; }
+.intro-card__meaning { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; }
+.intro-card__note { max-width: 34rem; color: var(--color-muted); font-size: 0.92rem; line-height: 1.5; }
+
+.intro-card__example {
+  display: grid;
+  gap: 0.2rem;
+  width: min(100%, 34rem);
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  text-align: start;
+}
+.intro-card__example p { line-height: 1.45; }
+.intro-card__example-zh { font-family: var(--font-hanzi); font-size: 1.25rem; }
+
+.intro-deck__dots { display: flex; justify-content: center; gap: 0.4rem; padding: 0; list-style: none; }
+.intro-deck__dots li { width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--color-line); transition: width var(--motion-normal); }
+.intro-deck__dots li[data-active] { width: 1.4rem; background: var(--color-primary); }
+
+.intro-deck__actions { display: flex; justify-content: space-between; gap: var(--space-3); }
+.intro-deck__actions .button { min-height: 3rem; }
+
+@keyframes intro-card-in {
+  from { opacity: 0; transform: translateY(0.4rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-card { animation: none; }
+}
+/* #endregion */

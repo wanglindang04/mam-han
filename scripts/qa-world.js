@@ -50,18 +50,24 @@ async (page) => {
       const sandAt = (dx, dy) => {
         const sx = image.dataset.mirrored !== undefined ? px - dx : px + dx;
         const [r, g, b] = context.getImageData(Math.round(sx), Math.round(py + dy), 1, 1).data;
-        return r > 180 && g > 140 && b < 200 && r > b + 30;
+        // Cát có kênh lam ~65–110; cỏ vàng sáng (khúc tre) gần như không có lam nên không bị tính là cát.
+        return r > 180 && g > 140 && b > 60 && b < 200 && r > b + 30;
       };
-      // Tâm và mép trong của elip là cát; ngay ngoài vành đá (ít nhất một bên ngang) không còn là cát.
+      // Tâm và mép trong của elip là cát; ngay ngoài vành đá (ít nhất một trong bốn hướng) không còn là cát.
+      // Lối đi có thể chạy ngang hoặc dọc qua bãi nên không đòi cả hai bên ngang đều là cỏ.
       const inside = [[0, 0], [rx * 0.85, 0], [-rx * 0.85, 0], [0, ry * 0.8], [0, -ry * 0.8]].every(([dx, dy]) => sandAt(dx, dy));
-      const rimOutside = !sandAt(rx * 1.3, 0) || !sandAt(-rx * 1.3, 0);
+      const rimOutside = [[rx * 1.3, 0], [-rx * 1.3, 0], [0, ry * 1.3], [0, -ry * 1.3]].some(([dx, dy]) => !sandAt(dx, dy));
       return inside && rimOutside;
     });
   }), "Every lesson node hugs the painted clearing of its chunk");
+  assert(await page.evaluate(() => {
+    const kinds = [...document.querySelectorAll(".world-pin")].map((pin) => pin.dataset.kind);
+    return kinds.includes("vocab") && kinds.includes("quiz") && kinds.includes("test");
+  }), "Map stops carry their lesson kind: new words, practice and test");
   const desktop = await map.boundingBox();
   assert(desktop.width === 1440 && desktop.height === 1000, "Desktop map fills the viewport behind the navigation");
   assert(!(await page.getByRole("dialog").isVisible()), "Map opens with the dashboard closed");
-  assert(await pinInView("Xem trạm · Tự giới thiệu · Sẵn sàng"), "Map opens at the current stop");
+  assert(await pinInView("Xem trạm · Chào hỏi và cảm ơn · Sẵn sàng"), "Map opens at the current stop");
   const tiger = page.locator(".tiger-guide");
   await tiger.waitFor();
   assert(await tiger.evaluate((element) => {
@@ -93,18 +99,18 @@ async (page) => {
   });
   assert(true, "Recenter control scrolls back to the current stop");
 
-  const locked = button("Xem trạm · Chào hỏi · Chưa mở");
+  const locked = button("Xem trạm · Là, không là, ai · Chưa mở");
   await locked.focus();
   await page.keyboard.press("Enter");
-  await page.getByRole("dialog", { name: "Chào hỏi" }).waitFor();
-  assert(await button("Chưa mở · Chào hỏi").isDisabled(), "Keyboard selection keeps the API prerequisite locked");
+  await page.getByRole("dialog", { name: "Là, không là, ai" }).waitFor();
+  assert(await button("Chưa mở · Là, không là, ai").isDisabled(), "Keyboard selection keeps the API prerequisite locked");
   await page.keyboard.press("Escape");
   await page.getByRole("dialog").waitFor({ state: "hidden" });
   assert(await locked.evaluate((node) => node === document.activeElement), "Closing the stop restores focus to its pin");
   await button("Bảng tiến độ").click();
   await page.getByRole("dialog", { name: "Bảng tiến độ" }).waitFor();
-  assert(await button("Bắt đầu · Tự giới thiệu").isEnabled(), "Dashboard exposes the same available lesson");
-  assert(await button("Chưa mở · Chào hỏi").isDisabled(), "Dashboard and map retain the same locked state");
+  assert(await button("Bắt đầu · Chào hỏi và cảm ơn").isEnabled(), "Dashboard exposes the same available lesson");
+  assert(await button("Chưa mở · Là, không là, ai").isDisabled(), "Dashboard and map retain the same locked state");
   await button("Đóng bảng").click();
 
   await page.setViewportSize({ width: 360, height: 800 });
@@ -114,28 +120,35 @@ async (page) => {
   assert(await map.evaluate((element) => element.scrollHeight > element.clientHeight && element.scrollWidth <= element.clientWidth),
     "Mobile map scrolls vertically along the trail");
   if (screenshotDirectory) await page.screenshot({ path: screenshotDirectory + "/mobile.png", fullPage: true });
-  await button("Xem trạm · Tự giới thiệu · Sẵn sàng").click();
-  await page.getByRole("dialog", { name: "Tự giới thiệu" }).waitFor();
-  await button("Bắt đầu · Tự giới thiệu").click();
+  await button("Xem trạm · Chào hỏi và cảm ơn · Sẵn sàng").click();
+  await page.getByRole("dialog", { name: "Chào hỏi và cảm ơn" }).waitFor();
+  await button("Bắt đầu · Chào hỏi và cảm ơn").click();
   await page.waitForURL("**/lesson/attempt/*");
   const exercise = page.getByRole("dialog", { name: "Bài học" });
-  await exercise.getByRole("heading", { name: "Tự giới thiệu" }).waitFor();
+  await exercise.getByRole("heading", { name: "Chào hỏi và cảm ơn" }).waitFor();
   assert(await page.locator(".world-map__viewport").isVisible(), "The real lesson opens above the same map");
   const attemptUrl = page.url();
-  await exercise.getByRole("radio", { name: "我", exact: true }).check();
+  await exercise.getByRole("heading", { name: "Từ mới trong bài" }).waitFor();
+  assert(await exercise.getByText("Thẻ 1/7").isVisible(), "Vocabulary lesson starts with its word cards above the map");
+  if (screenshotDirectory) await page.screenshot({ path: screenshotDirectory + "/lesson-cards.png", fullPage: true });
+  await exercise.getByRole("button", { name: "Thẻ tiếp", exact: true }).click();
+  assert(await exercise.locator(".intro-card__glyph").textContent() === "好", "Next card shows the following word");
+  for (let card = 2; card < 7; card += 1) await exercise.getByRole("button", { name: "Thẻ tiếp", exact: true }).click();
+  await exercise.getByRole("button", { name: "Bắt đầu luyện tập", exact: true }).click();
+  await exercise.getByRole("radio", { name: "bạn, anh, chị (ngôi thứ hai)", exact: true }).check();
   await exercise.getByRole("button", { name: "Kiểm tra", exact: true }).click();
   await exercise.getByRole("status").filter({ hasText: "Chính xác." }).waitFor();
   if (screenshotDirectory) await page.screenshot({ path: screenshotDirectory + "/lesson.png", fullPage: true });
   await exercise.getByRole("button", { name: "Về hành trình" }).click();
   await page.waitForURL("**/learn");
-  await button("Xem trạm · Tự giới thiệu · Đang học").click();
-  await button("Học tiếp · Tự giới thiệu").click();
-  await page.getByText("1/5 câu đã trả lời").waitFor();
+  await button("Xem trạm · Chào hỏi và cảm ơn · Đang học").click();
+  await button("Học tiếp · Chào hỏi và cảm ơn").click();
+  await page.getByText("1/10 câu đã trả lời").waitFor();
   assert(page.url() === attemptUrl, "Returning to the map preserves the saved exercise");
   const direct = await page.context().newPage();
   try {
     await direct.goto(attemptUrl);
-    await direct.getByText("1/5 câu đã trả lời").waitFor();
+    await direct.getByText("1/10 câu đã trả lời").waitFor();
     assert(await direct.locator(".world-map__viewport").count() === 0, "A direct attempt link still opens a standalone lesson");
   } finally {
     await direct.close();

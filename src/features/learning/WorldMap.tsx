@@ -16,16 +16,22 @@ import {
 } from "./journey-path";
 import { useApiResource } from "./useApiResource";
 import { useLearner } from "./learner-context";
+import { journeyCopy } from "./journey-copy";
+import { journeyOf, kindSpot } from "./journey-groups";
 import { TigerGuide } from "./TigerGuide";
-import type { LessonSummary } from "./types";
+import type { JourneySummary, LessonSummary } from "./types";
 
 // #region Node: dùng chính bãi tròn vẽ trong tranh, trạng thái thể hiện bằng hiệu ứng ôm khít bãi
-const markerByState: Record<LessonSummary["state"], "lesson" | "done" | "lock"> = {
-  available: "lesson",
-  inProgress: "lesson",
-  completed: "done",
-  locked: "lock",
-};
+/**
+ * Ảnh đánh dấu trên bãi: bài đã xong là huy hiệu; luyện tập và kiểm tra luôn hiện đồ vật riêng
+ * (khi khóa thì CSS làm xám) để thấy trước các mốc; bài học từ khi khóa là ổ khóa.
+ */
+function markerSrc({ state, kind }: LessonSummary) {
+  if (state === "completed") return "/art/icons/icon-done.webp";
+  if (kind === "quiz" || kind === "test") return `/art/spots/spot-${kindSpot[kind]}.webp`;
+  if (state === "locked") return "/art/icons/icon-lock.webp";
+  return "/art/icons/icon-lesson.webp";
+}
 
 /** Biến CSS cho hình elip bãi dừng (px hiển thị). */
 function clearingStyle(x: number, y: number, rx: number, ry: number) {
@@ -95,14 +101,19 @@ function JourneyForeground({ scroll }: { scroll: number }) {
 
 export function WorldMap({
   lessons,
+  journeys,
   selectedId,
   onSelect,
 }: {
   lessons: LessonSummary[];
+  /** Hành trình của các bài: chip góc trái hiện hành trình đang học và tiến độ. */
+  journeys?: JourneySummary[];
   selectedId: string | undefined;
   onSelect: (id: string) => void;
 }) {
-  const { copy } = useLearner();
+  const { copy, locale } = useLearner();
+  const currentLesson = lessons.find(isCurrent) ?? lessons.at(-1);
+  const place = journeyOf(currentLesson, journeys);
   const configured = useApiResource<{ config: JourneyConfig }>(
     "/learning/journey-config",
   );
@@ -197,6 +208,7 @@ export function WorldMap({
                   type="button"
                   className="world-pin"
                   data-state={lesson.state}
+                  data-kind={lesson.kind}
                   data-current={current || undefined}
                   style={clearingStyle(x, y, rx, ry)}
                   aria-label={`${copy.selectStop(lesson.title)} · ${copy.lessonState[lesson.state]}`}
@@ -206,7 +218,14 @@ export function WorldMap({
                 >
                   <span className="world-pin__clearing" />
                   <span className="world-pin__marker">
-                    <PaintedIcon name={markerByState[lesson.state]} size={Math.round(rx * 1.15)} />
+                    <img
+                      className="painted-icon"
+                      src={markerSrc(lesson)}
+                      width={Math.round(rx * 1.15)}
+                      height={Math.round(rx * 1.15)}
+                      alt=""
+                      draggable={false}
+                    />
                   </span>
                   <span className="world-pin__title" lang="vi">
                     {lesson.title}
@@ -220,7 +239,15 @@ export function WorldMap({
       <JourneyForeground scroll={scroll} />
       <span className="world-map__place">
         <PaintedIcon name="village" size={24} />
-        {copy.village}
+        {place ? (
+          <>
+            <span lang="vi">{place.title}</span>
+            <small className="world-map__place-count">
+              <span aria-hidden="true">{place.completed}/{place.total}</span>
+              <span className="sr-only">{journeyCopy(locale).journeyProgress(place.completed, place.total)}</span>
+            </small>
+          </>
+        ) : copy.village}
       </span>
       <p id="world-map-hint" className="sr-only">
         {copy.mapHint}

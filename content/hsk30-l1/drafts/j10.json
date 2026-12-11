@@ -1,0 +1,540 @@
+{
+  "lessons": {
+    "j10-v1": {
+      "title": "Công việc và bận rộn",
+      "titleEn": "Work and being busy"
+    },
+    "j10-v2": {
+      "title": "Sở thích, hát và chơi bóng",
+      "titleEn": "Hobbies, singing and ball games"
+    },
+    "j10-v3": {
+      "title": "Xem phim, nhìn thấy, đùa vui",
+      "titleEn": "Movies, seeing and joking"
+    },
+    "j10-v4": {
+      "title": "Thời tiết",
+      "titleEn": "The weather"
+    },
+    "j10-v5": {
+      "title": "Bệnh và sức khỏe",
+      "titleEn": "Illness and health"
+    },
+    "j10-v6": {
+      "title": "Nói, nghĩ, giúp đỡ",
+      "titleEn": "Telling, thinking, helping"
+    },
+    "j10-v7": {
+      "title": "Làm gì, đất, khô, đã từng",
+      "titleEn": "Doing, ground, dry, ever"
+    }
+  },
+  "words": {
+    "w124": {
+      "meaningVi": "làm việc, công việc",
+      "meaningEn": "to work; job",
+      "example": {
+        "zh": "我在北京工作。",
+        "pinyin": "Wǒ zài Běijīng gōngzuò.",
+        "vi": "Tôi làm việc ở Bắc Kinh.",
+        "en": "I work in Beijing."
+      }
+    },
+    "w316": {
+      "meaningVi": "đi làm",
+      "meaningEn": "to go to work",
+      "example": {
+        "zh": "我八点上班。",
+        "pinyin": "Wǒ bā diǎn shàngbān.",
+        "vi": "Tám giờ tôi đi làm.",
+        "en": "I start work at eight."
+      }
+    },
+    "w390": {
+      "meaningVi": "tan làm, hết giờ làm",
+      "meaningEn": "to finish work",
+      "example": {
+        "zh": "我六点下班。",
+        "pinyin": "Wǒ liù diǎn xiàbān.",
+        "vi": "Sáu giờ tôi tan làm.",
+        "en": "I finish work at six."
+      }
+    },
+    "w190": {
+      "meaningVi": "họp",
+      "meaningEn": "to have a meeting",
+      "example": {
+        "zh": "我们下午开会。",
+        "pinyin": "Wǒmen xiàwǔ kāihuì.",
+        "vi": "Buổi chiều chúng tôi họp.",
+        "en": "We have a meeting this afternoon."
+      }
+    },
+    "w230": {
+      "meaningVi": "bận",
+      "meaningEn": "busy",
+      "example": {
+        "zh": "今天我很忙。",
+        "pinyin": "Jīntiān wǒ hěn máng.",
+        "vi": "Hôm nay tôi rất bận.",
+        "en": "I am very busy today."
+      }
+    },
+    "w335": {
+      "meaningVi": "việc, chuyện",
+      "meaningEn": "matter, thing, business",
+      "example": {
+        "zh": "你有什么事？",
+        "pinyin": "Nǐ yǒu shénme shì?",
+        "vi": "Bạn có việc gì thế?",
+        "en": "What do you need?"
+      }
+    },
+    "w211": {
+      "meaningVi": "mệt",
+      "meaningEn": "tired",
+      "example": {
+        "zh": "今天我很累。",
+        "pinyin": "Jīntiān wǒ hěn lèi.",
+        "vi": "Hôm nay tôi rất mệt.",
+        "en": "I am very tired today."
+      }
+    },
+    "w297": {
+      "meaningVi": "xin nghỉ phép",
+      "meaningEn": "to ask for leave",
+      "example": {
+        "zh": "我明天想请假。",
+        "pinyin": "Wǒ míngtiān xiǎng qǐngjià.",
+        "vi": "Ngày mai tôi muốn xin nghỉ.",
+        "en": "I want to ask for leave tomorrow."
+      }
+    },
+    "w002": {
+      "meaningVi": "sở thích",
+      "meaningEn": "hobby",
+      "example": {
+        "zh": "你有什么爱好？",
+        "pinyin": "Nǐ yǒu shénme àihào?",
+        "vi": "Bạn có sở thích gì?",
+        "en": "What are your hobbies?"
+      }
+    },
+    "w040": {
+      "meaningVi": "hát",
+      "meaningEn": "to sing",
+      "example": {
+        "zh": "她很会唱。",
+        "pinyin": "Tā hěn huì chàng.",
+        "vi": "Cô ấy hát rất giỏi.",
+        "en": "She sings very well."
+      }
+    },
+    "w041": {
+      "meaningVi": "hát (bài hát)",
+      "meaningEn": "to sing a song",
+      "example": {
+        "zh": "我很喜欢唱歌。",
+        "pinyin": "Wǒ hěn xǐhuan chànggē.",
+        "vi": "Tôi rất thích hát.",
+        "en": "I like singing very much."
+      }
+    },
+    "w119": {
+      "meaningVi": "bài hát",
+      "meaningEn": "song",
+      "example": {
+        "zh": "这个歌很好听。",
+        "pinyin": "Zhège gē hěn hǎotīng.",
+        "vi": "Bài hát này rất hay.",
+        "en": "This song sounds great."
+      }
+    },
+    "w056": {
+      "meaningVi": "đánh, chơi (một số môn)",
+      "meaningEn": "to hit; to play (some sports)",
+      "note": "Hay gặp trong 打球, 打电话, 打开.",
+      "example": {
+        "zh": "别打人！",
+        "pinyin": "Bié dǎ rén!",
+        "vi": "Đừng đánh người!",
+        "en": "Don't hit people!"
+      }
+    },
+    "w060": {
+      "meaningVi": "chơi bóng",
+      "meaningEn": "to play ball games",
+      "example": {
+        "zh": "我们下午打球。",
+        "pinyin": "Wǒmen xiàwǔ dǎqiú.",
+        "vi": "Buổi chiều chúng tôi chơi bóng.",
+        "en": "We play ball this afternoon."
+      }
+    },
+    "w301": {
+      "meaningVi": "quả bóng, bóng",
+      "meaningEn": "ball",
+      "example": {
+        "zh": "我有一个球。",
+        "pinyin": "Wǒ yǒu yí gè qiú.",
+        "vi": "Tôi có một quả bóng.",
+        "en": "I have a ball."
+      }
+    },
+    "w082": {
+      "meaningVi": "phim, phim điện ảnh",
+      "meaningEn": "movie, film",
+      "example": {
+        "zh": "我喜欢看电影。",
+        "pinyin": "Wǒ xǐhuan kàn diànyǐng.",
+        "vi": "Tôi thích xem phim.",
+        "en": "I like watching movies."
+      }
+    },
+    "w083": {
+      "meaningVi": "rạp chiếu phim",
+      "meaningEn": "cinema",
+      "example": {
+        "zh": "电影院在商场里。",
+        "pinyin": "Diànyǐngyuàn zài shāngchǎng lǐ.",
+        "vi": "Rạp chiếu phim ở trong trung tâm thương mại.",
+        "en": "The cinema is in the mall."
+      }
+    },
+    "w192": {
+      "meaningVi": "xem, nhìn, đọc",
+      "meaningEn": "to look, to watch, to read",
+      "example": {
+        "zh": "我在看书。",
+        "pinyin": "Wǒ zài kàn shū.",
+        "vi": "Tôi đang đọc sách.",
+        "en": "I am reading a book."
+      }
+    },
+    "w195": {
+      "meaningVi": "nhìn thấy",
+      "meaningEn": "to see, to catch sight of",
+      "example": {
+        "zh": "我看见他了。",
+        "pinyin": "Wǒ kànjiàn tā le.",
+        "vi": "Tôi nhìn thấy anh ấy rồi.",
+        "en": "I saw him."
+      }
+    },
+    "w194": {
+      "meaningVi": "nhìn thấy, trông thấy",
+      "meaningEn": "to see (and notice)",
+      "example": {
+        "zh": "你看到我的手机了吗？",
+        "pinyin": "Nǐ kàndào wǒ de shǒujī le ma?",
+        "vi": "Bạn có thấy điện thoại của tôi không?",
+        "en": "Did you see my phone?"
+      }
+    },
+    "w408": {
+      "meaningVi": "cười",
+      "meaningEn": "to smile, to laugh",
+      "example": {
+        "zh": "他很爱笑。",
+        "pinyin": "Tā hěn ài xiào.",
+        "vi": "Anh ấy rất hay cười.",
+        "en": "He loves to laugh."
+      }
+    },
+    "w191": {
+      "meaningVi": "nói đùa, đùa",
+      "meaningEn": "to joke",
+      "example": {
+        "zh": "我在开玩笑。",
+        "pinyin": "Wǒ zài kāiwánxiào.",
+        "vi": "Tôi đang nói đùa thôi.",
+        "en": "I am joking."
+      }
+    },
+    "w360": {
+      "meaningVi": "thời tiết",
+      "meaningEn": "weather",
+      "example": {
+        "zh": "今天天气很好。",
+        "pinyin": "Jīntiān tiānqì hěn hǎo.",
+        "vi": "Hôm nay thời tiết rất đẹp.",
+        "en": "The weather is nice today."
+      }
+    },
+    "w212": {
+      "meaningVi": "lạnh",
+      "meaningEn": "cold",
+      "example": {
+        "zh": "今天很冷。",
+        "pinyin": "Jīntiān hěn lěng.",
+        "vi": "Hôm nay rất lạnh.",
+        "en": "It is very cold today."
+      }
+    },
+    "w304": {
+      "meaningVi": "nóng",
+      "meaningEn": "hot",
+      "example": {
+        "zh": "今天太热了。",
+        "pinyin": "Jīntiān tài rè le.",
+        "vi": "Hôm nay nóng quá.",
+        "en": "It is too hot today."
+      }
+    },
+    "w110": {
+      "meaningVi": "gió",
+      "meaningEn": "wind",
+      "example": {
+        "zh": "今天风很大。",
+        "pinyin": "Jīntiān fēng hěn dà.",
+        "vi": "Hôm nay gió rất lớn.",
+        "en": "The wind is strong today."
+      }
+    },
+    "w449": {
+      "meaningVi": "mưa",
+      "meaningEn": "rain",
+      "example": {
+        "zh": "外面的雨很大。",
+        "pinyin": "Wàimiàn de yǔ hěn dà.",
+        "vi": "Mưa ở bên ngoài rất lớn.",
+        "en": "The rain outside is heavy."
+      }
+    },
+    "w396": {
+      "meaningVi": "mưa, trời mưa",
+      "meaningEn": "to rain",
+      "example": {
+        "zh": "明天会下雨。",
+        "pinyin": "Míngtiān huì xiàyǔ.",
+        "vi": "Ngày mai trời sẽ mưa.",
+        "en": "It will rain tomorrow."
+      }
+    },
+    "w150": {
+      "meaningVi": "hoa",
+      "meaningEn": "flower",
+      "example": {
+        "zh": "这里的花很好看。",
+        "pinyin": "Zhèlǐ de huā hěn hǎokàn.",
+        "vi": "Hoa ở đây rất đẹp.",
+        "en": "The flowers here are very pretty."
+      }
+    },
+    "w028": {
+      "meaningVi": "bệnh, ốm",
+      "meaningEn": "illness, disease",
+      "example": {
+        "zh": "他的病好了。",
+        "pinyin": "Tā de bìng hǎo le.",
+        "vi": "Bệnh của anh ấy khỏi rồi.",
+        "en": "His illness has gotten better."
+      }
+    },
+    "w329": {
+      "meaningVi": "bị bệnh, ốm",
+      "meaningEn": "to get sick",
+      "example": {
+        "zh": "孩子生病了。",
+        "pinyin": "Háizi shēngbìng le.",
+        "vi": "Đứa bé bị ốm rồi.",
+        "en": "The child is sick."
+      }
+    },
+    "w193": {
+      "meaningVi": "khám bệnh, đi khám",
+      "meaningEn": "to see a doctor",
+      "example": {
+        "zh": "我今天去医院看病。",
+        "pinyin": "Wǒ jīntiān qù yīyuàn kànbìng.",
+        "vi": "Hôm nay tôi đến bệnh viện khám bệnh.",
+        "en": "I am going to the hospital to see a doctor today."
+      }
+    },
+    "w430": {
+      "meaningVi": "bệnh viện",
+      "meaningEn": "hospital",
+      "example": {
+        "zh": "医院在学校旁边。",
+        "pinyin": "Yīyuàn zài xuéxiào pángbiān.",
+        "vi": "Bệnh viện ở bên cạnh trường.",
+        "en": "The hospital is next to the school."
+      }
+    },
+    "w327": {
+      "meaningVi": "cơ thể, sức khỏe",
+      "meaningEn": "body, health",
+      "example": {
+        "zh": "你身体好吗？",
+        "pinyin": "Nǐ shēntǐ hǎo ma?",
+        "vi": "Bạn khỏe không?",
+        "en": "How is your health?"
+      }
+    },
+    "w326": {
+      "meaningVi": "trên người",
+      "meaningEn": "on one's body, on one",
+      "example": {
+        "zh": "我身上没有钱。",
+        "pinyin": "Wǒ shēnshang méiyǒu qián.",
+        "vi": "Trên người tôi không có tiền.",
+        "en": "I have no money on me."
+      }
+    },
+    "w330": {
+      "meaningVi": "tức giận, giận",
+      "meaningEn": "to get angry",
+      "example": {
+        "zh": "妈妈生气了。",
+        "pinyin": "Māma shēngqì le.",
+        "vi": "Mẹ giận rồi.",
+        "en": "Mom is angry."
+      }
+    },
+    "w117": {
+      "meaningVi": "nói cho biết, bảo",
+      "meaningEn": "to tell",
+      "example": {
+        "zh": "请告诉我。",
+        "pinyin": "Qǐng gàosu wǒ.",
+        "vi": "Xin hãy cho tôi biết.",
+        "en": "Please tell me."
+      }
+    },
+    "w187": {
+      "meaningVi": "cảm thấy, thấy rằng",
+      "meaningEn": "to feel, to think",
+      "example": {
+        "zh": "我觉得很好。",
+        "pinyin": "Wǒ juéde hěn hǎo.",
+        "vi": "Tôi thấy rất tốt.",
+        "en": "I think it is very good."
+      }
+    },
+    "w013": {
+      "meaningVi": "giúp, giúp đỡ",
+      "meaningEn": "to help",
+      "example": {
+        "zh": "请你帮我。",
+        "pinyin": "Qǐng nǐ bāng wǒ.",
+        "vi": "Làm ơn giúp tôi.",
+        "en": "Please help me."
+      }
+    },
+    "w014": {
+      "meaningVi": "giúp đỡ, giúp một tay",
+      "meaningEn": "to help out; a favor",
+      "example": {
+        "zh": "我想请你帮忙。",
+        "pinyin": "Wǒ xiǎng qǐng nǐ bāngmáng.",
+        "vi": "Tôi muốn nhờ bạn giúp một tay.",
+        "en": "I would like to ask for your help."
+      }
+    },
+    "w026": {
+      "meaningVi": "cái khác, khác",
+      "meaningEn": "other, else",
+      "example": {
+        "zh": "你要别的吗？",
+        "pinyin": "Nǐ yào biéde ma?",
+        "vi": "Bạn có cần cái khác không?",
+        "en": "Do you want anything else?"
+      }
+    },
+    "w065": {
+      "meaningVi": "nhận được, đạt được",
+      "meaningEn": "to get, to obtain",
+      "example": {
+        "zh": "他得到一个新手机。",
+        "pinyin": "Tā dédào yí gè xīn shǒujī.",
+        "vi": "Anh ấy nhận được một chiếc điện thoại mới.",
+        "en": "He got a new phone."
+      }
+    },
+    "w484": {
+      "meaningVi": "quan trọng",
+      "meaningEn": "important",
+      "example": {
+        "zh": "学汉语很重要。",
+        "pinyin": "Xué Hànyǔ hěn zhòngyào.",
+        "vi": "Học tiếng Trung rất quan trọng.",
+        "en": "Learning Chinese is very important."
+      }
+    },
+    "w066": {
+      "meaningVi": "trợ từ nối trạng ngữ với động từ",
+      "meaningEn": "adverbial particle (de)",
+      "note": "Đứng sau tính từ, trước động từ: 高兴地说 (nói một cách vui vẻ).",
+      "example": {
+        "zh": "他高兴地说。",
+        "pinyin": "Tā gāoxìng de shuō.",
+        "vi": "Anh ấy nói một cách vui vẻ.",
+        "en": "He says it happily."
+      }
+    },
+    "w072": {
+      "meaningVi": "trên mặt đất, dưới đất",
+      "meaningEn": "on the ground",
+      "example": {
+        "zh": "书在地上。",
+        "pinyin": "Shū zài dìshang.",
+        "vi": "Sách ở dưới đất.",
+        "en": "The book is on the ground."
+      }
+    },
+    "w111": {
+      "meaningVi": "khô",
+      "meaningEn": "dry",
+      "note": "Đọc gān (khô), khác với gàn (làm).",
+      "example": {
+        "zh": "我的衣服干了。",
+        "pinyin": "Wǒ de yīfu gān le.",
+        "vi": "Quần áo của tôi khô rồi.",
+        "en": "My clothes are dry."
+      }
+    },
+    "w113": {
+      "meaningVi": "làm, làm việc",
+      "meaningEn": "to do",
+      "note": "Đọc gàn (làm), khác với gān (khô).",
+      "example": {
+        "zh": "这个我来干。",
+        "pinyin": "Zhège wǒ lái gàn.",
+        "vi": "Cái này để tôi làm.",
+        "en": "I will do this one."
+      }
+    },
+    "w114": {
+      "meaningVi": "làm gì, làm cái gì",
+      "meaningEn": "what to do, doing what",
+      "example": {
+        "zh": "你在干什么？",
+        "pinyin": "Nǐ zài gànshénme?",
+        "vi": "Bạn đang làm gì thế?",
+        "en": "What are you doing?"
+      }
+    },
+    "w131": {
+      "meaningVi": "đã từng (trợ từ), trải qua",
+      "meaningEn": "ever, have done (particle); to pass",
+      "note": "Đặt sau động từ chỉ kinh nghiệm đã từng làm: 去过 (đã từng đi), đọc nhẹ 'guo'.",
+      "example": {
+        "zh": "我去过北京。",
+        "pinyin": "Wǒ qùguo Běijīng.",
+        "vi": "Tôi đã từng đến Bắc Kinh.",
+        "en": "I have been to Beijing."
+      }
+    },
+    "w234": {
+      "meaningVi": "không có gì",
+      "meaningEn": "it's nothing, never mind",
+      "note": "Dùng đáp lại lời cảm ơn hoặc xin lỗi, hoặc khi nói không có việc gì.",
+      "example": {
+        "zh": "没什么，不用谢。",
+        "pinyin": "Méishénme, búyòng xiè.",
+        "vi": "Không có gì, không cần cảm ơn đâu.",
+        "en": "It's nothing, no need to thank me."
+      }
+    }
+  }
+}

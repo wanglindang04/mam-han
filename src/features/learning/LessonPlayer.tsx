@@ -4,6 +4,7 @@ import { Sticker } from "@/components/art/Sticker";
 import { Button } from "@/components/ui/Button";
 import { api, messageFor } from "./api";
 import { ExerciseStep } from "./ExerciseStep";
+import { IntroDeck } from "./IntroDeck";
 import { useLearner } from "./learner-context";
 import { isJourneyAttempt } from "./learner-routes";
 import type { AnswerFeedback, Attempt } from "./types";
@@ -18,6 +19,8 @@ export function LessonPlayer({ attempt }: { attempt: Attempt }) {
   const exercises = attempt.exercises.filter((exercise) => exercise.answer === null);
   const current = exercises[index];
   const answered = attempt.exercises.length - exercises.length + index;
+  // Bài học từ mở bằng thẻ từ mới; đã trả lời câu nào rồi thì vào thẳng câu hỏi.
+  const [showIntro, setShowIntro] = useState(() => (attempt.intro?.length ?? 0) > 0 && answered === 0);
   const resultPath = `/lesson/attempt/${attempt.id}/result`;
 
   async function submit() {
@@ -41,7 +44,9 @@ export function LessonPlayer({ attempt }: { attempt: Attempt }) {
         <progress value={answered} max={attempt.exercises.length} aria-labelledby="lesson-progress" />
         <p id="lesson-progress">{copy.answered(answered, attempt.exercises.length)}</p>
       </header>
-      {current ? (
+      {showIntro && attempt.intro ? (
+        <IntroDeck cards={attempt.intro} onDone={() => setShowIntro(false)} />
+      ) : current ? (
         <ExerciseStep
           key={current.id}
           exercise={current}

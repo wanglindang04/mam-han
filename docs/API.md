@@ -12,10 +12,10 @@ API mặc định `http://127.0.0.1:57200`. Xem OpenAPI tại `/docs/openapi.jso
 | `GET /me` | Danh tính tối thiểu, quyền, `preferences` và `learningProfile` của chính chủ. Hồ sơ mục tiêu là `null` trước khi lưu |
 | `GET/PATCH /me/preferences` | Đọc hoặc cập nhật từng trường `uiLocale`, `supportLocale`, `scriptPreference`, `pinyinMode`, `timezone` theo chuẩn IANA |
 | `PUT /me/learning-profile` | Lưu `{goal,level,dailyMinutes}` cho chính chủ. `goal` nhận `hsk`, `conversation`, `work`, `writing`, `curiosity`. `level` nhận `new`, `beginner`, `returning`. Thời lượng là 5, 10, 15 hoặc 25 phút |
-| `GET /learning/home` | `{xp,dueCount,lessons}`. Có quyền `Learning.Use` |
+| `GET /learning/home` | `{xp,dueCount,lessons,journeys}`. Mỗi bài có `journeyId` (hoặc `null`) và `kind` (`vocab` học từ, `quiz` luyện tập, `test` kiểm tra). `journeys[]` = `{id,title,summary,completed,total}` theo thứ tự hành trình; tiêu đề theo ngôn ngữ hỗ trợ, `completed/total` tính trên các bài đang hiện. Có quyền `Learning.Use` |
 | `GET /learning/input-lexicon` | `{items:[{hanzi,pinyin}]}`. Từ vựng đã xuất bản (`review_targets`) cho bộ gõ pinyin→Hán phía client; sắp theo độ dài chữ Hán rồi chữ, tối đa 5000 mục, `pinyin` giữ dấu thanh như đã lưu. Có quyền `Learning.Use`; header `Cache-Control: private, max-age=3600` |
 | `POST /lessons/:lessonId/attempts` | Trả `{attemptId}`. Cùng bài trả phiên đang mở, bài khóa trả `403` |
-| `GET /attempts/:attemptId` | Snapshot phiên của mình, thứ tự lựa chọn ổn định, feedback chỉ ở câu đã lưu |
+| `GET /attempts/:attemptId` | Snapshot phiên của mình, thứ tự lựa chọn ổn định, feedback chỉ ở câu đã lưu. Có `kind` và `intro[]`: thẻ từ mới của bài học từ (`hanzi,pinyin,traditional,meaningVi,meaningEn,note?,example{zh,pinyin,vi,en}`), rỗng với luyện tập/kiểm tra |
 | `PUT /attempts/:attemptId/answers/:exerciseId` | `{value}` với ID lựa chọn, Pinyin hoặc chuỗi chữ Hán (dạng `hanzi`). Retry cùng value trả feedback đã lưu, đổi đáp án trả `409` |
 | `POST /attempts/:attemptId/submit` | Đòi trả lời đủ. Trả cùng kết quả sau khi đã nộp, gồm `score`, `passed`, `xpAwarded` |
 | `GET /attempts/:attemptId/result` | Kết quả đã finalize. Truy cập phiên người khác trả `404` |

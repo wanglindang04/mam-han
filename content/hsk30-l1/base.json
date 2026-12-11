@@ -1,0 +1,5467 @@
+{
+  "source": {
+    "list": "GF0025-2021 国际中文教育中文水平等级标准, cấp 1 (500 từ); bản chép OCR elkmovie/hsk30 (MIT, Pleco Inc.), đối chiếu drkameleon/complete-hsk-vocabulary (MIT)",
+    "pinyin": "Chọn tay theo nghĩa cấp 1, kiểm tra thứ tự âm tiết của danh sách chuẩn và số âm tiết = số chữ",
+    "retrieved": "2026-12-11"
+  },
+  "journeys": [
+    {
+      "id": "j01",
+      "title": "Xin chào",
+      "titleEn": "Hello",
+      "summary": "Chào hỏi, xưng hô và giới thiệu bản thân",
+      "summaryEn": "Greetings, addressing people and introducing yourself",
+      "lessons": [
+        {
+          "id": "j01-v1",
+          "words": [
+            "w271",
+            "w138",
+            "w380",
+            "w274",
+            "w454",
+            "w410",
+            "w032"
+          ]
+        },
+        {
+          "id": "j01-v2",
+          "words": [
+            "w337",
+            "w034",
+            "w354",
+            "w356",
+            "w305",
+            "w325",
+            "w227"
+          ]
+        },
+        {
+          "id": "j01-v3",
+          "words": [
+            "w176",
+            "w245",
+            "w328",
+            "w269",
+            "w425",
+            "w146",
+            "w306"
+          ]
+        },
+        {
+          "id": "j01-v4",
+          "words": [
+            "w241",
+            "w381",
+            "w272",
+            "w355",
+            "w357",
+            "w284",
+            "w365"
+          ]
+        },
+        {
+          "id": "j01-v5",
+          "words": [
+            "w093",
+            "w233",
+            "w296",
+            "w299",
+            "w298",
+            "w300",
+            "w235"
+          ]
+        },
+        {
+          "id": "j01-v6",
+          "words": [
+            "w477",
+            "w128",
+            "w129",
+            "w369",
+            "w021",
+            "w136",
+            "w479"
+          ]
+        },
+        {
+          "id": "j01-v7",
+          "words": [
+            "w209",
+            "w419",
+            "w116",
+            "w179",
+            "w173",
+            "w174",
+            "w005"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j02",
+      "title": "Con số",
+      "titleEn": "Numbers",
+      "summary": "Đếm số, tuổi, số lượng và so sánh đơn giản",
+      "summaryEn": "Counting, age, quantities and simple comparisons",
+      "lessons": [
+        {
+          "id": "j02-v1",
+          "words": [
+            "w427",
+            "w098",
+            "w311",
+            "w351",
+            "w382",
+            "w217",
+            "w286"
+          ]
+        },
+        {
+          "id": "j02-v2",
+          "words": [
+            "w003",
+            "w185",
+            "w332",
+            "w216",
+            "w008",
+            "w215",
+            "w165"
+          ]
+        },
+        {
+          "id": "j02-v3",
+          "words": [
+            "w120",
+            "w095",
+            "w353",
+            "w202",
+            "w053",
+            "w075",
+            "w143"
+          ]
+        },
+        {
+          "id": "j02-v4",
+          "words": [
+            "w094",
+            "w324",
+            "w010",
+            "w431",
+            "w089",
+            "w441",
+            "w232",
+            "w236"
+          ]
+        },
+        {
+          "id": "j02-v5",
+          "words": [
+            "w061",
+            "w401",
+            "w115",
+            "w437",
+            "w439",
+            "w445",
+            "w442"
+          ]
+        },
+        {
+          "id": "j02-v6",
+          "words": [
+            "w464",
+            "w254",
+            "w250",
+            "w468",
+            "w258",
+            "w253",
+            "w435"
+          ]
+        },
+        {
+          "id": "j02-v7",
+          "words": [
+            "w092",
+            "w055",
+            "w031",
+            "w338",
+            "w022",
+            "w426",
+            "w024"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j03",
+      "title": "Thời gian",
+      "titleEn": "Time",
+      "summary": "Ngày tháng, giờ giấc và nhịp sinh hoạt",
+      "summaryEn": "Dates, clock time and daily rhythm",
+      "lessons": [
+        {
+          "id": "j03-v1",
+          "words": [
+            "w181",
+            "w248",
+            "w495",
+            "w359",
+            "w273",
+            "w452",
+            "w308"
+          ]
+        },
+        {
+          "id": "j03-v2",
+          "words": [
+            "w413",
+            "w414",
+            "w415",
+            "w293",
+            "w149",
+            "w309",
+            "w331"
+          ]
+        },
+        {
+          "id": "j03-v3",
+          "words": [
+            "w399",
+            "w076",
+            "w109",
+            "w405",
+            "w334",
+            "w333",
+            "w012"
+          ]
+        },
+        {
+          "id": "j03-v4",
+          "words": [
+            "w459",
+            "w322",
+            "w480",
+            "w395",
+            "w374",
+            "w007",
+            "w372"
+          ]
+        },
+        {
+          "id": "j03-v5",
+          "words": [
+            "w180",
+            "w247",
+            "w303",
+            "w412",
+            "w011",
+            "w457",
+            "w397"
+          ]
+        },
+        {
+          "id": "j03-v6",
+          "words": [
+            "w226",
+            "w432",
+            "w038",
+            "w039",
+            "w444",
+            "w453",
+            "w186"
+          ]
+        },
+        {
+          "id": "j03-v7",
+          "words": [
+            "w319",
+            "w393",
+            "w494",
+            "w473",
+            "w472",
+            "w469",
+            "w210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j04",
+      "title": "Gia đình",
+      "titleEn": "Family",
+      "summary": "Người thân, bạn bè và những người quanh ta",
+      "summaryEn": "Relatives, friends and the people around us",
+      "lessons": [
+        {
+          "id": "j04-v1",
+          "words": [
+            "w169",
+            "w004",
+            "w224",
+            "w118",
+            "w178",
+            "w074",
+            "w237"
+          ]
+        },
+        {
+          "id": "j04-v2",
+          "words": [
+            "w424",
+            "w260",
+            "w171",
+            "w135",
+            "w097",
+            "w277",
+            "w067"
+          ]
+        },
+        {
+          "id": "j04-v3",
+          "words": [
+            "w261",
+            "w276",
+            "w264",
+            "w280",
+            "w262",
+            "w278",
+            "w402"
+          ]
+        },
+        {
+          "id": "j04-v4",
+          "words": [
+            "w263",
+            "w279",
+            "w265",
+            "w281",
+            "w404",
+            "w376",
+            "w027"
+          ]
+        },
+        {
+          "id": "j04-v5",
+          "words": [
+            "w398",
+            "w403",
+            "w208",
+            "w207",
+            "w429",
+            "w123",
+            "w029"
+          ]
+        },
+        {
+          "id": "j04-v6",
+          "words": [
+            "w063",
+            "w482",
+            "w407",
+            "w001",
+            "w388",
+            "w400",
+            "w145"
+          ]
+        },
+        {
+          "id": "j04-v7",
+          "words": [
+            "w456",
+            "w170",
+            "w485",
+            "w122",
+            "w438",
+            "w433",
+            "w470",
+            "w471"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j05",
+      "title": "Ăn uống",
+      "titleEn": "Food and drink",
+      "summary": "Bữa ăn, món ăn và đồ uống",
+      "summaryEn": "Meals, dishes and drinks",
+      "lessons": [
+        {
+          "id": "j05-v1",
+          "words": [
+            "w046",
+            "w144",
+            "w099",
+            "w242",
+            "w035",
+            "w345",
+            "w036"
+          ]
+        },
+        {
+          "id": "j05-v2",
+          "words": [
+            "w458",
+            "w383",
+            "w373",
+            "w047",
+            "w096",
+            "w198",
+            "w139"
+          ]
+        },
+        {
+          "id": "j05-v3",
+          "words": [
+            "w243",
+            "w244",
+            "w016",
+            "w164",
+            "w310",
+            "w346",
+            "w275"
+          ]
+        },
+        {
+          "id": "j05-v4",
+          "words": [
+            "w259",
+            "w017",
+            "w018",
+            "w423",
+            "w121",
+            "w358",
+            "w108"
+          ]
+        },
+        {
+          "id": "j05-v5",
+          "words": [
+            "w100",
+            "w500",
+            "w486",
+            "w068",
+            "w204",
+            "w229",
+            "w492",
+            "w493"
+          ]
+        },
+        {
+          "id": "j05-v6",
+          "words": [
+            "w270",
+            "w160",
+            "w416",
+            "w140",
+            "w141",
+            "w434",
+            "w336"
+          ]
+        },
+        {
+          "id": "j05-v7",
+          "words": [
+            "w132",
+            "w133",
+            "w134",
+            "w025",
+            "w033",
+            "w030",
+            "w460"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j06",
+      "title": "Trường lớp",
+      "titleEn": "School",
+      "summary": "Đi học, đọc viết và ghi nhớ bài",
+      "summaryEn": "Going to school, reading, writing and remembering",
+      "lessons": [
+        {
+          "id": "j06-v1",
+          "words": [
+            "w418",
+            "w420",
+            "w421",
+            "w323",
+            "w105",
+            "w341",
+            "w488"
+          ]
+        },
+        {
+          "id": "j06-v2",
+          "words": [
+            "w199",
+            "w320",
+            "w394",
+            "w200",
+            "w201",
+            "w137",
+            "w409"
+          ]
+        },
+        {
+          "id": "j06-v3",
+          "words": [
+            "w090",
+            "w091",
+            "w349",
+            "w151",
+            "w350",
+            "w361",
+            "w364"
+          ]
+        },
+        {
+          "id": "j06-v4",
+          "words": [
+            "w362",
+            "w363",
+            "w379",
+            "w155",
+            "w474",
+            "w246",
+            "w168"
+          ]
+        },
+        {
+          "id": "j06-v5",
+          "words": [
+            "w166",
+            "w167",
+            "w377",
+            "w378",
+            "w196",
+            "w197",
+            "w268"
+          ]
+        },
+        {
+          "id": "j06-v6",
+          "words": [
+            "w062",
+            "w481",
+            "w406",
+            "w422",
+            "w009",
+            "w175",
+            "w177"
+          ]
+        },
+        {
+          "id": "j06-v7",
+          "words": [
+            "w366",
+            "w342",
+            "w023",
+            "w370",
+            "w475",
+            "w307",
+            "w440",
+            "w446"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j07",
+      "title": "Phương hướng",
+      "titleEn": "Directions",
+      "summary": "Vị trí, phương hướng và hỏi đường",
+      "summaryEn": "Positions, directions and asking the way",
+      "lessons": [
+        {
+          "id": "j07-v1",
+          "words": [
+            "w302",
+            "w205",
+            "w064",
+            "w154",
+            "w490",
+            "w221",
+            "w455"
+          ]
+        },
+        {
+          "id": "j07-v2",
+          "words": [
+            "w315",
+            "w389",
+            "w213",
+            "w367",
+            "w476",
+            "w291",
+            "w147"
+          ]
+        },
+        {
+          "id": "j07-v3",
+          "words": [
+            "w317",
+            "w391",
+            "w214",
+            "w368",
+            "w292",
+            "w148",
+            "w282"
+          ]
+        },
+        {
+          "id": "j07-v4",
+          "words": [
+            "w496",
+            "w447",
+            "w497",
+            "w448",
+            "w478",
+            "w465",
+            "w255"
+          ]
+        },
+        {
+          "id": "j07-v5",
+          "words": [
+            "w084",
+            "w384",
+            "w266",
+            "w019",
+            "w085",
+            "w385",
+            "w267",
+            "w020"
+          ]
+        },
+        {
+          "id": "j07-v6",
+          "words": [
+            "w466",
+            "w256",
+            "w251",
+            "w467",
+            "w257",
+            "w252",
+            "w451"
+          ]
+        },
+        {
+          "id": "j07-v7",
+          "words": [
+            "w069",
+            "w073",
+            "w070",
+            "w071",
+            "w225",
+            "w222",
+            "w223",
+            "w491"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j08",
+      "title": "Đi lại",
+      "titleEn": "Getting around",
+      "summary": "Xe cộ, ra vào và đi chơi",
+      "summaryEn": "Vehicles, going in and out, and outings",
+      "lessons": [
+        {
+          "id": "j08-v1",
+          "words": [
+            "w042",
+            "w290",
+            "w161",
+            "w107",
+            "w106",
+            "w162",
+            "w045"
+          ]
+        },
+        {
+          "id": "j08-v2",
+          "words": [
+            "w188",
+            "w189",
+            "w057",
+            "w498",
+            "w318",
+            "w392",
+            "w044"
+          ]
+        },
+        {
+          "id": "j08-v3",
+          "words": [
+            "w285",
+            "w043",
+            "w163",
+            "w240",
+            "w461",
+            "w048",
+            "w182"
+          ]
+        },
+        {
+          "id": "j08-v4",
+          "words": [
+            "w049",
+            "w050",
+            "w183",
+            "w184",
+            "w158",
+            "w159",
+            "w156"
+          ]
+        },
+        {
+          "id": "j08-v5",
+          "words": [
+            "w157",
+            "w206",
+            "w054",
+            "w283",
+            "w287",
+            "w499",
+            "w238"
+          ]
+        },
+        {
+          "id": "j08-v6",
+          "words": [
+            "w239",
+            "w218",
+            "w219",
+            "w220",
+            "w130",
+            "w312",
+            "w344"
+          ]
+        },
+        {
+          "id": "j08-v7",
+          "words": [
+            "w371",
+            "w142",
+            "w104",
+            "w417",
+            "w436",
+            "w443",
+            "w087",
+            "w088"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j09",
+      "title": "Nhà và mua sắm",
+      "titleEn": "Home and shopping",
+      "summary": "Đồ đạc trong nhà, việc hằng ngày và mua bán",
+      "summaryEn": "Things at home, daily chores and buying things",
+      "lessons": [
+        {
+          "id": "j09-v1",
+          "words": [
+            "w102",
+            "w101",
+            "w172",
+            "w052",
+            "w487",
+            "w489",
+            "w077",
+            "w080"
+          ]
+        },
+        {
+          "id": "j09-v2",
+          "words": [
+            "w081",
+            "w079",
+            "w340",
+            "w078",
+            "w058",
+            "w321",
+            "w375"
+          ]
+        },
+        {
+          "id": "j09-v3",
+          "words": [
+            "w347",
+            "w348",
+            "w288",
+            "w289",
+            "w386",
+            "w387",
+            "w339"
+          ]
+        },
+        {
+          "id": "j09-v4",
+          "words": [
+            "w228",
+            "w294",
+            "w203",
+            "w450",
+            "w231",
+            "w127",
+            "w295"
+          ]
+        },
+        {
+          "id": "j09-v5",
+          "words": [
+            "w314",
+            "w313",
+            "w343",
+            "w086",
+            "w428",
+            "w051",
+            "w411"
+          ]
+        },
+        {
+          "id": "j09-v6",
+          "words": [
+            "w462",
+            "w463",
+            "w249",
+            "w352",
+            "w103",
+            "w125",
+            "w126"
+          ]
+        },
+        {
+          "id": "j09-v7",
+          "words": [
+            "w059",
+            "w152",
+            "w112",
+            "w006",
+            "w015",
+            "w153",
+            "w037",
+            "w483"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j10",
+      "title": "Cuộc sống",
+      "titleEn": "Daily life",
+      "summary": "Công việc, sở thích, thời tiết, sức khỏe và cảm xúc",
+      "summaryEn": "Work, hobbies, weather, health and feelings",
+      "lessons": [
+        {
+          "id": "j10-v1",
+          "words": [
+            "w124",
+            "w316",
+            "w390",
+            "w190",
+            "w230",
+            "w335",
+            "w211",
+            "w297"
+          ]
+        },
+        {
+          "id": "j10-v2",
+          "words": [
+            "w002",
+            "w040",
+            "w041",
+            "w119",
+            "w056",
+            "w060",
+            "w301"
+          ]
+        },
+        {
+          "id": "j10-v3",
+          "words": [
+            "w082",
+            "w083",
+            "w192",
+            "w195",
+            "w194",
+            "w408",
+            "w191"
+          ]
+        },
+        {
+          "id": "j10-v4",
+          "words": [
+            "w360",
+            "w212",
+            "w304",
+            "w110",
+            "w449",
+            "w396",
+            "w150"
+          ]
+        },
+        {
+          "id": "j10-v5",
+          "words": [
+            "w028",
+            "w329",
+            "w193",
+            "w430",
+            "w327",
+            "w326",
+            "w330"
+          ]
+        },
+        {
+          "id": "j10-v6",
+          "words": [
+            "w117",
+            "w187",
+            "w013",
+            "w014",
+            "w026",
+            "w065",
+            "w484"
+          ]
+        },
+        {
+          "id": "j10-v7",
+          "words": [
+            "w066",
+            "w072",
+            "w111",
+            "w113",
+            "w114",
+            "w131",
+            "w234"
+          ]
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "w001",
+      "officialNo": 1,
+      "official": "爱",
+      "hanzi": "爱",
+      "variants": [],
+      "pinyin": "ài",
+      "traditional": "愛"
+    },
+    {
+      "id": "w002",
+      "officialNo": 2,
+      "official": "爱好",
+      "hanzi": "爱好",
+      "variants": [],
+      "pinyin": "àihào",
+      "traditional": "愛好"
+    },
+    {
+      "id": "w003",
+      "officialNo": 3,
+      "official": "八",
+      "hanzi": "八",
+      "variants": [],
+      "pinyin": "bā",
+      "traditional": null
+    },
+    {
+      "id": "w004",
+      "officialNo": 4,
+      "official": "爸爸｜爸",
+      "hanzi": "爸爸",
+      "variants": [
+        "爸"
+      ],
+      "pinyin": "bàba",
+      "traditional": null
+    },
+    {
+      "id": "w005",
+      "officialNo": 5,
+      "official": "吧",
+      "hanzi": "吧",
+      "variants": [],
+      "pinyin": "ba",
+      "traditional": null
+    },
+    {
+      "id": "w006",
+      "officialNo": 6,
+      "official": "白（形）",
+      "hanzi": "白",
+      "variants": [],
+      "pinyin": "bái",
+      "traditional": null
+    },
+    {
+      "id": "w007",
+      "officialNo": 7,
+      "official": "白天",
+      "hanzi": "白天",
+      "variants": [],
+      "pinyin": "báitiān",
+      "traditional": null
+    },
+    {
+      "id": "w008",
+      "officialNo": 8,
+      "official": "百",
+      "hanzi": "百",
+      "variants": [],
+      "pinyin": "bǎi",
+      "traditional": null
+    },
+    {
+      "id": "w009",
+      "officialNo": 9,
+      "official": "班",
+      "hanzi": "班",
+      "variants": [],
+      "pinyin": "bān",
+      "traditional": null
+    },
+    {
+      "id": "w010",
+      "officialNo": 10,
+      "official": "半",
+      "hanzi": "半",
+      "variants": [],
+      "pinyin": "bàn",
+      "traditional": null
+    },
+    {
+      "id": "w011",
+      "officialNo": 11,
+      "official": "半年",
+      "hanzi": "半年",
+      "variants": [],
+      "pinyin": "bànnián",
+      "traditional": null
+    },
+    {
+      "id": "w012",
+      "officialNo": 12,
+      "official": "半天",
+      "hanzi": "半天",
+      "variants": [],
+      "pinyin": "bàntiān",
+      "traditional": null
+    },
+    {
+      "id": "w013",
+      "officialNo": 13,
+      "official": "帮",
+      "hanzi": "帮",
+      "variants": [],
+      "pinyin": "bāng",
+      "traditional": "幫"
+    },
+    {
+      "id": "w014",
+      "officialNo": 14,
+      "official": "帮忙",
+      "hanzi": "帮忙",
+      "variants": [],
+      "pinyin": "bāngmáng",
+      "traditional": "幫忙"
+    },
+    {
+      "id": "w015",
+      "officialNo": 15,
+      "official": "包",
+      "hanzi": "包",
+      "variants": [],
+      "pinyin": "bāo",
+      "traditional": null
+    },
+    {
+      "id": "w016",
+      "officialNo": 16,
+      "official": "包子",
+      "hanzi": "包子",
+      "variants": [],
+      "pinyin": "bāozi",
+      "traditional": null
+    },
+    {
+      "id": "w017",
+      "officialNo": 17,
+      "official": "杯",
+      "hanzi": "杯",
+      "variants": [],
+      "pinyin": "bēi",
+      "traditional": null
+    },
+    {
+      "id": "w018",
+      "officialNo": 18,
+      "official": "杯子",
+      "hanzi": "杯子",
+      "variants": [],
+      "pinyin": "bēizi",
+      "traditional": null
+    },
+    {
+      "id": "w019",
+      "officialNo": 19,
+      "official": "北",
+      "hanzi": "北",
+      "variants": [],
+      "pinyin": "běi",
+      "traditional": null
+    },
+    {
+      "id": "w020",
+      "officialNo": 20,
+      "official": "北边",
+      "hanzi": "北边",
+      "variants": [],
+      "pinyin": "běibian",
+      "traditional": "北邊"
+    },
+    {
+      "id": "w021",
+      "officialNo": 21,
+      "official": "北京",
+      "hanzi": "北京",
+      "variants": [],
+      "pinyin": "Běijīng",
+      "traditional": null
+    },
+    {
+      "id": "w022",
+      "officialNo": 22,
+      "official": "本（量）",
+      "hanzi": "本",
+      "variants": [],
+      "pinyin": "běn",
+      "traditional": null
+    },
+    {
+      "id": "w023",
+      "officialNo": 23,
+      "official": "本子",
+      "hanzi": "本子",
+      "variants": [],
+      "pinyin": "běnzi",
+      "traditional": null
+    },
+    {
+      "id": "w024",
+      "officialNo": 24,
+      "official": "比",
+      "hanzi": "比",
+      "variants": [],
+      "pinyin": "bǐ",
+      "traditional": null
+    },
+    {
+      "id": "w025",
+      "officialNo": 25,
+      "official": "别（副）",
+      "hanzi": "别",
+      "variants": [],
+      "pinyin": "bié",
+      "traditional": "別"
+    },
+    {
+      "id": "w026",
+      "officialNo": 26,
+      "official": "别的",
+      "hanzi": "别的",
+      "variants": [],
+      "pinyin": "biéde",
+      "traditional": "別的"
+    },
+    {
+      "id": "w027",
+      "officialNo": 27,
+      "official": "别人",
+      "hanzi": "别人",
+      "variants": [],
+      "pinyin": "biéren",
+      "traditional": "別人"
+    },
+    {
+      "id": "w028",
+      "officialNo": 28,
+      "official": "病",
+      "hanzi": "病",
+      "variants": [],
+      "pinyin": "bìng",
+      "traditional": null
+    },
+    {
+      "id": "w029",
+      "officialNo": 29,
+      "official": "病人",
+      "hanzi": "病人",
+      "variants": [],
+      "pinyin": "bìngrén",
+      "traditional": null
+    },
+    {
+      "id": "w030",
+      "officialNo": 30,
+      "official": "不大",
+      "hanzi": "不大",
+      "variants": [],
+      "pinyin": "bùdà",
+      "traditional": null
+    },
+    {
+      "id": "w031",
+      "officialNo": 31,
+      "official": "不对",
+      "hanzi": "不对",
+      "variants": [],
+      "pinyin": "bùduì",
+      "traditional": "不對"
+    },
+    {
+      "id": "w032",
+      "officialNo": 32,
+      "official": "不客气",
+      "hanzi": "不客气",
+      "variants": [],
+      "pinyin": "bùkèqi",
+      "traditional": "不客氣"
+    },
+    {
+      "id": "w033",
+      "officialNo": 33,
+      "official": "不用",
+      "hanzi": "不用",
+      "variants": [],
+      "pinyin": "bùyòng",
+      "traditional": null
+    },
+    {
+      "id": "w034",
+      "officialNo": 34,
+      "official": "不",
+      "hanzi": "不",
+      "variants": [],
+      "pinyin": "bù",
+      "traditional": null
+    },
+    {
+      "id": "w035",
+      "officialNo": 35,
+      "official": "菜",
+      "hanzi": "菜",
+      "variants": [],
+      "pinyin": "cài",
+      "traditional": null
+    },
+    {
+      "id": "w036",
+      "officialNo": 36,
+      "official": "茶",
+      "hanzi": "茶",
+      "variants": [],
+      "pinyin": "chá",
+      "traditional": null
+    },
+    {
+      "id": "w037",
+      "officialNo": 37,
+      "official": "差",
+      "hanzi": "差",
+      "variants": [],
+      "pinyin": "chà",
+      "traditional": null
+    },
+    {
+      "id": "w038",
+      "officialNo": 38,
+      "official": "常",
+      "hanzi": "常",
+      "variants": [],
+      "pinyin": "cháng",
+      "traditional": null
+    },
+    {
+      "id": "w039",
+      "officialNo": 39,
+      "official": "常常",
+      "hanzi": "常常",
+      "variants": [],
+      "pinyin": "chángcháng",
+      "traditional": null
+    },
+    {
+      "id": "w040",
+      "officialNo": 40,
+      "official": "唱",
+      "hanzi": "唱",
+      "variants": [],
+      "pinyin": "chàng",
+      "traditional": null
+    },
+    {
+      "id": "w041",
+      "officialNo": 41,
+      "official": "唱歌",
+      "hanzi": "唱歌",
+      "variants": [],
+      "pinyin": "chànggē",
+      "traditional": null
+    },
+    {
+      "id": "w042",
+      "officialNo": 42,
+      "official": "车",
+      "hanzi": "车",
+      "variants": [],
+      "pinyin": "chē",
+      "traditional": "車"
+    },
+    {
+      "id": "w043",
+      "officialNo": 43,
+      "official": "车票",
+      "hanzi": "车票",
+      "variants": [],
+      "pinyin": "chēpiào",
+      "traditional": "車票"
+    },
+    {
+      "id": "w044",
+      "officialNo": 44,
+      "official": "车上",
+      "hanzi": "车上",
+      "variants": [],
+      "pinyin": "chēshàng",
+      "traditional": "車上"
+    },
+    {
+      "id": "w045",
+      "officialNo": 45,
+      "official": "车站",
+      "hanzi": "车站",
+      "variants": [],
+      "pinyin": "chēzhàn",
+      "traditional": "車站"
+    },
+    {
+      "id": "w046",
+      "officialNo": 46,
+      "official": "吃",
+      "hanzi": "吃",
+      "variants": [],
+      "pinyin": "chī",
+      "traditional": null
+    },
+    {
+      "id": "w047",
+      "officialNo": 47,
+      "official": "吃饭",
+      "hanzi": "吃饭",
+      "variants": [],
+      "pinyin": "chīfàn",
+      "traditional": "吃飯"
+    },
+    {
+      "id": "w048",
+      "officialNo": 48,
+      "official": "出",
+      "hanzi": "出",
+      "variants": [],
+      "pinyin": "chū",
+      "traditional": null
+    },
+    {
+      "id": "w049",
+      "officialNo": 49,
+      "official": "出来",
+      "hanzi": "出来",
+      "variants": [],
+      "pinyin": "chūlái",
+      "traditional": "出來"
+    },
+    {
+      "id": "w050",
+      "officialNo": 50,
+      "official": "出去",
+      "hanzi": "出去",
+      "variants": [],
+      "pinyin": "chūqù",
+      "traditional": null
+    },
+    {
+      "id": "w051",
+      "officialNo": 51,
+      "official": "穿",
+      "hanzi": "穿",
+      "variants": [],
+      "pinyin": "chuān",
+      "traditional": null
+    },
+    {
+      "id": "w052",
+      "officialNo": 52,
+      "official": "床",
+      "hanzi": "床",
+      "variants": [],
+      "pinyin": "chuáng",
+      "traditional": null
+    },
+    {
+      "id": "w053",
+      "officialNo": 53,
+      "official": "次（量）",
+      "hanzi": "次",
+      "variants": [],
+      "pinyin": "cì",
+      "traditional": null
+    },
+    {
+      "id": "w054",
+      "officialNo": 54,
+      "official": "从",
+      "hanzi": "从",
+      "variants": [],
+      "pinyin": "cóng",
+      "traditional": "從"
+    },
+    {
+      "id": "w055",
+      "officialNo": 55,
+      "official": "错",
+      "hanzi": "错",
+      "variants": [],
+      "pinyin": "cuò",
+      "traditional": "錯"
+    },
+    {
+      "id": "w056",
+      "officialNo": 56,
+      "official": "打（动）",
+      "hanzi": "打",
+      "variants": [],
+      "pinyin": "dǎ",
+      "traditional": null
+    },
+    {
+      "id": "w057",
+      "officialNo": 57,
+      "official": "打车",
+      "hanzi": "打车",
+      "variants": [],
+      "pinyin": "dǎchē",
+      "traditional": "打車"
+    },
+    {
+      "id": "w058",
+      "officialNo": 58,
+      "official": "打电话",
+      "hanzi": "打电话",
+      "variants": [],
+      "pinyin": "dǎdiànhuà",
+      "traditional": "打電話"
+    },
+    {
+      "id": "w059",
+      "officialNo": 59,
+      "official": "打开",
+      "hanzi": "打开",
+      "variants": [],
+      "pinyin": "dǎkāi",
+      "traditional": "打開"
+    },
+    {
+      "id": "w060",
+      "officialNo": 60,
+      "official": "打球",
+      "hanzi": "打球",
+      "variants": [],
+      "pinyin": "dǎqiú",
+      "traditional": null
+    },
+    {
+      "id": "w061",
+      "officialNo": 61,
+      "official": "大",
+      "hanzi": "大",
+      "variants": [],
+      "pinyin": "dà",
+      "traditional": null
+    },
+    {
+      "id": "w062",
+      "officialNo": 62,
+      "official": "大学",
+      "hanzi": "大学",
+      "variants": [],
+      "pinyin": "dàxué",
+      "traditional": "大學"
+    },
+    {
+      "id": "w063",
+      "officialNo": 63,
+      "official": "大学生",
+      "hanzi": "大学生",
+      "variants": [],
+      "pinyin": "dàxuéshēng",
+      "traditional": "大學生"
+    },
+    {
+      "id": "w064",
+      "officialNo": 64,
+      "official": "到",
+      "hanzi": "到",
+      "variants": [],
+      "pinyin": "dào",
+      "traditional": null
+    },
+    {
+      "id": "w065",
+      "officialNo": 65,
+      "official": "得到",
+      "hanzi": "得到",
+      "variants": [],
+      "pinyin": "dédào",
+      "traditional": null
+    },
+    {
+      "id": "w066",
+      "officialNo": 66,
+      "official": "地",
+      "hanzi": "地",
+      "variants": [],
+      "pinyin": "de",
+      "traditional": null
+    },
+    {
+      "id": "w067",
+      "officialNo": 67,
+      "official": "的",
+      "hanzi": "的",
+      "variants": [],
+      "pinyin": "de",
+      "traditional": null
+    },
+    {
+      "id": "w068",
+      "officialNo": 68,
+      "official": "等（动）",
+      "hanzi": "等",
+      "variants": [],
+      "pinyin": "děng",
+      "traditional": null
+    },
+    {
+      "id": "w069",
+      "officialNo": 69,
+      "official": "地",
+      "hanzi": "地",
+      "variants": [],
+      "pinyin": "dì",
+      "traditional": null
+    },
+    {
+      "id": "w070",
+      "officialNo": 70,
+      "official": "地点",
+      "hanzi": "地点",
+      "variants": [],
+      "pinyin": "dìdiǎn",
+      "traditional": "地點"
+    },
+    {
+      "id": "w071",
+      "officialNo": 71,
+      "official": "地方",
+      "hanzi": "地方",
+      "variants": [],
+      "pinyin": "dìfang",
+      "traditional": null
+    },
+    {
+      "id": "w072",
+      "officialNo": 72,
+      "official": "地上",
+      "hanzi": "地上",
+      "variants": [],
+      "pinyin": "dìshang",
+      "traditional": null
+    },
+    {
+      "id": "w073",
+      "officialNo": 73,
+      "official": "地图",
+      "hanzi": "地图",
+      "variants": [],
+      "pinyin": "dìtú",
+      "traditional": "地圖"
+    },
+    {
+      "id": "w074",
+      "officialNo": 74,
+      "official": "弟弟｜弟",
+      "hanzi": "弟弟",
+      "variants": [
+        "弟"
+      ],
+      "pinyin": "dìdi",
+      "traditional": null
+    },
+    {
+      "id": "w075",
+      "officialNo": 75,
+      "official": "第（第二）",
+      "hanzi": "第",
+      "variants": [],
+      "pinyin": "dì",
+      "traditional": null
+    },
+    {
+      "id": "w076",
+      "officialNo": 76,
+      "official": "点",
+      "hanzi": "点",
+      "variants": [],
+      "pinyin": "diǎn",
+      "traditional": "點"
+    },
+    {
+      "id": "w077",
+      "officialNo": 77,
+      "official": "电",
+      "hanzi": "电",
+      "variants": [],
+      "pinyin": "diàn",
+      "traditional": "電"
+    },
+    {
+      "id": "w078",
+      "officialNo": 78,
+      "official": "电话",
+      "hanzi": "电话",
+      "variants": [],
+      "pinyin": "diànhuà",
+      "traditional": "電話"
+    },
+    {
+      "id": "w079",
+      "officialNo": 79,
+      "official": "电脑",
+      "hanzi": "电脑",
+      "variants": [],
+      "pinyin": "diànnǎo",
+      "traditional": "電腦"
+    },
+    {
+      "id": "w080",
+      "officialNo": 80,
+      "official": "电视",
+      "hanzi": "电视",
+      "variants": [],
+      "pinyin": "diànshì",
+      "traditional": "電視"
+    },
+    {
+      "id": "w081",
+      "officialNo": 81,
+      "official": "电视机",
+      "hanzi": "电视机",
+      "variants": [],
+      "pinyin": "diànshìjī",
+      "traditional": "電視機"
+    },
+    {
+      "id": "w082",
+      "officialNo": 82,
+      "official": "电影",
+      "hanzi": "电影",
+      "variants": [],
+      "pinyin": "diànyǐng",
+      "traditional": "電影"
+    },
+    {
+      "id": "w083",
+      "officialNo": 83,
+      "official": "电影院",
+      "hanzi": "电影院",
+      "variants": [],
+      "pinyin": "diànyǐngyuàn",
+      "traditional": "電影院"
+    },
+    {
+      "id": "w084",
+      "officialNo": 84,
+      "official": "东",
+      "hanzi": "东",
+      "variants": [],
+      "pinyin": "dōng",
+      "traditional": "東"
+    },
+    {
+      "id": "w085",
+      "officialNo": 85,
+      "official": "东边",
+      "hanzi": "东边",
+      "variants": [],
+      "pinyin": "dōngbian",
+      "traditional": "東邊"
+    },
+    {
+      "id": "w086",
+      "officialNo": 86,
+      "official": "东西",
+      "hanzi": "东西",
+      "variants": [],
+      "pinyin": "dōngxi",
+      "traditional": "東西"
+    },
+    {
+      "id": "w087",
+      "officialNo": 87,
+      "official": "动",
+      "hanzi": "动",
+      "variants": [],
+      "pinyin": "dòng",
+      "traditional": "動"
+    },
+    {
+      "id": "w088",
+      "officialNo": 88,
+      "official": "动作",
+      "hanzi": "动作",
+      "variants": [],
+      "pinyin": "dòngzuò",
+      "traditional": "動作"
+    },
+    {
+      "id": "w089",
+      "officialNo": 89,
+      "official": "都",
+      "hanzi": "都",
+      "variants": [],
+      "pinyin": "dōu",
+      "traditional": null
+    },
+    {
+      "id": "w090",
+      "officialNo": 90,
+      "official": "读",
+      "hanzi": "读",
+      "variants": [],
+      "pinyin": "dú",
+      "traditional": "讀"
+    },
+    {
+      "id": "w091",
+      "officialNo": 91,
+      "official": "读书",
+      "hanzi": "读书",
+      "variants": [],
+      "pinyin": "dúshū",
+      "traditional": "讀書"
+    },
+    {
+      "id": "w092",
+      "officialNo": 92,
+      "official": "对（形）",
+      "hanzi": "对",
+      "variants": [],
+      "pinyin": "duì",
+      "traditional": "對"
+    },
+    {
+      "id": "w093",
+      "officialNo": 93,
+      "official": "对不起",
+      "hanzi": "对不起",
+      "variants": [],
+      "pinyin": "duìbuqǐ",
+      "traditional": "對不起"
+    },
+    {
+      "id": "w094",
+      "officialNo": 94,
+      "official": "多（形、代）",
+      "hanzi": "多",
+      "variants": [],
+      "pinyin": "duō",
+      "traditional": null
+    },
+    {
+      "id": "w095",
+      "officialNo": 95,
+      "official": "多少",
+      "hanzi": "多少",
+      "variants": [],
+      "pinyin": "duōshao",
+      "traditional": null
+    },
+    {
+      "id": "w096",
+      "officialNo": 96,
+      "official": "饿",
+      "hanzi": "饿",
+      "variants": [],
+      "pinyin": "è",
+      "traditional": "餓"
+    },
+    {
+      "id": "w097",
+      "officialNo": 97,
+      "official": "儿子",
+      "hanzi": "儿子",
+      "variants": [],
+      "pinyin": "érzi",
+      "traditional": "兒子"
+    },
+    {
+      "id": "w098",
+      "officialNo": 98,
+      "official": "二",
+      "hanzi": "二",
+      "variants": [],
+      "pinyin": "èr",
+      "traditional": null
+    },
+    {
+      "id": "w099",
+      "officialNo": 99,
+      "official": "饭",
+      "hanzi": "饭",
+      "variants": [],
+      "pinyin": "fàn",
+      "traditional": "飯"
+    },
+    {
+      "id": "w100",
+      "officialNo": 100,
+      "official": "饭店",
+      "hanzi": "饭店",
+      "variants": [],
+      "pinyin": "fàndiàn",
+      "traditional": "飯店"
+    },
+    {
+      "id": "w101",
+      "officialNo": 101,
+      "official": "房间",
+      "hanzi": "房间",
+      "variants": [],
+      "pinyin": "fángjiān",
+      "traditional": "房間"
+    },
+    {
+      "id": "w102",
+      "officialNo": 102,
+      "official": "房子",
+      "hanzi": "房子",
+      "variants": [],
+      "pinyin": "fángzi",
+      "traditional": null
+    },
+    {
+      "id": "w103",
+      "officialNo": 103,
+      "official": "放",
+      "hanzi": "放",
+      "variants": [],
+      "pinyin": "fàng",
+      "traditional": null
+    },
+    {
+      "id": "w104",
+      "officialNo": 104,
+      "official": "放假",
+      "hanzi": "放假",
+      "variants": [],
+      "pinyin": "fàngjià",
+      "traditional": null
+    },
+    {
+      "id": "w105",
+      "officialNo": 105,
+      "official": "放学",
+      "hanzi": "放学",
+      "variants": [],
+      "pinyin": "fàngxué",
+      "traditional": "放學"
+    },
+    {
+      "id": "w106",
+      "officialNo": 106,
+      "official": "飞",
+      "hanzi": "飞",
+      "variants": [],
+      "pinyin": "fēi",
+      "traditional": "飛"
+    },
+    {
+      "id": "w107",
+      "officialNo": 107,
+      "official": "飞机",
+      "hanzi": "飞机",
+      "variants": [],
+      "pinyin": "fēijī",
+      "traditional": "飛機"
+    },
+    {
+      "id": "w108",
+      "officialNo": 108,
+      "official": "非常",
+      "hanzi": "非常",
+      "variants": [],
+      "pinyin": "fēicháng",
+      "traditional": null
+    },
+    {
+      "id": "w109",
+      "officialNo": 109,
+      "official": "分（名、量）",
+      "hanzi": "分",
+      "variants": [],
+      "pinyin": "fēn",
+      "traditional": null
+    },
+    {
+      "id": "w110",
+      "officialNo": 110,
+      "official": "风",
+      "hanzi": "风",
+      "variants": [],
+      "pinyin": "fēng",
+      "traditional": "風"
+    },
+    {
+      "id": "w111",
+      "officialNo": 111,
+      "official": "干",
+      "hanzi": "干",
+      "variants": [],
+      "pinyin": "gān",
+      "traditional": "乾"
+    },
+    {
+      "id": "w112",
+      "officialNo": 112,
+      "official": "干净",
+      "hanzi": "干净",
+      "variants": [],
+      "pinyin": "gānjìng",
+      "traditional": "乾淨"
+    },
+    {
+      "id": "w113",
+      "officialNo": 113,
+      "official": "干",
+      "hanzi": "干",
+      "variants": [],
+      "pinyin": "gàn",
+      "traditional": "幹"
+    },
+    {
+      "id": "w114",
+      "officialNo": 114,
+      "official": "干什么",
+      "hanzi": "干什么",
+      "variants": [],
+      "pinyin": "gànshénme",
+      "traditional": "幹什麼"
+    },
+    {
+      "id": "w115",
+      "officialNo": 115,
+      "official": "高",
+      "hanzi": "高",
+      "variants": [],
+      "pinyin": "gāo",
+      "traditional": null
+    },
+    {
+      "id": "w116",
+      "officialNo": 116,
+      "official": "高兴",
+      "hanzi": "高兴",
+      "variants": [],
+      "pinyin": "gāoxìng",
+      "traditional": "高興"
+    },
+    {
+      "id": "w117",
+      "officialNo": 117,
+      "official": "告诉",
+      "hanzi": "告诉",
+      "variants": [],
+      "pinyin": "gàosu",
+      "traditional": "告訴"
+    },
+    {
+      "id": "w118",
+      "officialNo": 118,
+      "official": "哥哥｜哥",
+      "hanzi": "哥哥",
+      "variants": [
+        "哥"
+      ],
+      "pinyin": "gēge",
+      "traditional": null
+    },
+    {
+      "id": "w119",
+      "officialNo": 119,
+      "official": "歌",
+      "hanzi": "歌",
+      "variants": [],
+      "pinyin": "gē",
+      "traditional": null
+    },
+    {
+      "id": "w120",
+      "officialNo": 120,
+      "official": "个",
+      "hanzi": "个",
+      "variants": [],
+      "pinyin": "gè",
+      "traditional": "個"
+    },
+    {
+      "id": "w121",
+      "officialNo": 121,
+      "official": "给",
+      "hanzi": "给",
+      "variants": [],
+      "pinyin": "gěi",
+      "traditional": "給"
+    },
+    {
+      "id": "w122",
+      "officialNo": 122,
+      "official": "跟",
+      "hanzi": "跟",
+      "variants": [],
+      "pinyin": "gēn",
+      "traditional": null
+    },
+    {
+      "id": "w123",
+      "officialNo": 123,
+      "official": "工人",
+      "hanzi": "工人",
+      "variants": [],
+      "pinyin": "gōngrén",
+      "traditional": null
+    },
+    {
+      "id": "w124",
+      "officialNo": 124,
+      "official": "工作",
+      "hanzi": "工作",
+      "variants": [],
+      "pinyin": "gōngzuò",
+      "traditional": null
+    },
+    {
+      "id": "w125",
+      "officialNo": 125,
+      "official": "关（动）",
+      "hanzi": "关",
+      "variants": [],
+      "pinyin": "guān",
+      "traditional": "關"
+    },
+    {
+      "id": "w126",
+      "officialNo": 126,
+      "official": "关上",
+      "hanzi": "关上",
+      "variants": [],
+      "pinyin": "guānshàng",
+      "traditional": "關上"
+    },
+    {
+      "id": "w127",
+      "officialNo": 127,
+      "official": "贵",
+      "hanzi": "贵",
+      "variants": [],
+      "pinyin": "guì",
+      "traditional": "貴"
+    },
+    {
+      "id": "w128",
+      "officialNo": 128,
+      "official": "国",
+      "hanzi": "国",
+      "variants": [],
+      "pinyin": "guó",
+      "traditional": "國"
+    },
+    {
+      "id": "w129",
+      "officialNo": 129,
+      "official": "国家",
+      "hanzi": "国家",
+      "variants": [],
+      "pinyin": "guójiā",
+      "traditional": "國家"
+    },
+    {
+      "id": "w130",
+      "officialNo": 130,
+      "official": "国外",
+      "hanzi": "国外",
+      "variants": [],
+      "pinyin": "guówài",
+      "traditional": "國外"
+    },
+    {
+      "id": "w131",
+      "officialNo": 131,
+      "official": "过",
+      "hanzi": "过",
+      "variants": [],
+      "pinyin": "guò",
+      "traditional": "過"
+    },
+    {
+      "id": "w132",
+      "officialNo": 132,
+      "official": "还",
+      "hanzi": "还",
+      "variants": [],
+      "pinyin": "hái",
+      "traditional": "還"
+    },
+    {
+      "id": "w133",
+      "officialNo": 133,
+      "official": "还是",
+      "hanzi": "还是",
+      "variants": [],
+      "pinyin": "háishi",
+      "traditional": "還是"
+    },
+    {
+      "id": "w134",
+      "officialNo": 134,
+      "official": "还有",
+      "hanzi": "还有",
+      "variants": [],
+      "pinyin": "háiyǒu",
+      "traditional": "還有"
+    },
+    {
+      "id": "w135",
+      "officialNo": 135,
+      "official": "孩子",
+      "hanzi": "孩子",
+      "variants": [],
+      "pinyin": "háizi",
+      "traditional": null
+    },
+    {
+      "id": "w136",
+      "officialNo": 136,
+      "official": "汉语",
+      "hanzi": "汉语",
+      "variants": [],
+      "pinyin": "Hànyǔ",
+      "traditional": "漢語"
+    },
+    {
+      "id": "w137",
+      "officialNo": 137,
+      "official": "汉字",
+      "hanzi": "汉字",
+      "variants": [],
+      "pinyin": "hànzì",
+      "traditional": "漢字"
+    },
+    {
+      "id": "w138",
+      "officialNo": 138,
+      "official": "好（形）",
+      "hanzi": "好",
+      "variants": [],
+      "pinyin": "hǎo",
+      "traditional": null
+    },
+    {
+      "id": "w139",
+      "officialNo": 139,
+      "official": "好吃",
+      "hanzi": "好吃",
+      "variants": [],
+      "pinyin": "hǎochī",
+      "traditional": null
+    },
+    {
+      "id": "w140",
+      "officialNo": 140,
+      "official": "好看",
+      "hanzi": "好看",
+      "variants": [],
+      "pinyin": "hǎokàn",
+      "traditional": null
+    },
+    {
+      "id": "w141",
+      "officialNo": 141,
+      "official": "好听",
+      "hanzi": "好听",
+      "variants": [],
+      "pinyin": "hǎotīng",
+      "traditional": "好聽"
+    },
+    {
+      "id": "w142",
+      "officialNo": 142,
+      "official": "好玩儿",
+      "hanzi": "好玩儿",
+      "variants": [],
+      "pinyin": "hǎowánr",
+      "traditional": "好玩兒"
+    },
+    {
+      "id": "w143",
+      "officialNo": 143,
+      "official": "号",
+      "hanzi": "号",
+      "variants": [],
+      "pinyin": "hào",
+      "traditional": "號"
+    },
+    {
+      "id": "w144",
+      "officialNo": 144,
+      "official": "喝",
+      "hanzi": "喝",
+      "variants": [],
+      "pinyin": "hē",
+      "traditional": null
+    },
+    {
+      "id": "w145",
+      "officialNo": 145,
+      "official": "和",
+      "hanzi": "和",
+      "variants": [],
+      "pinyin": "hé",
+      "traditional": null
+    },
+    {
+      "id": "w146",
+      "officialNo": 146,
+      "official": "很",
+      "hanzi": "很",
+      "variants": [],
+      "pinyin": "hěn",
+      "traditional": null
+    },
+    {
+      "id": "w147",
+      "officialNo": 147,
+      "official": "后",
+      "hanzi": "后",
+      "variants": [],
+      "pinyin": "hòu",
+      "traditional": null
+    },
+    {
+      "id": "w148",
+      "officialNo": 148,
+      "official": "后边",
+      "hanzi": "后边",
+      "variants": [],
+      "pinyin": "hòubian",
+      "traditional": "後邊"
+    },
+    {
+      "id": "w149",
+      "officialNo": 149,
+      "official": "后天",
+      "hanzi": "后天",
+      "variants": [],
+      "pinyin": "hòutiān",
+      "traditional": "後天"
+    },
+    {
+      "id": "w150",
+      "officialNo": 150,
+      "official": "花（名）",
+      "hanzi": "花",
+      "variants": [],
+      "pinyin": "huā",
+      "traditional": null
+    },
+    {
+      "id": "w151",
+      "officialNo": 151,
+      "official": "话",
+      "hanzi": "话",
+      "variants": [],
+      "pinyin": "huà",
+      "traditional": "話"
+    },
+    {
+      "id": "w152",
+      "officialNo": 152,
+      "official": "坏",
+      "hanzi": "坏",
+      "variants": [],
+      "pinyin": "huài",
+      "traditional": "壞"
+    },
+    {
+      "id": "w153",
+      "officialNo": 153,
+      "official": "还",
+      "hanzi": "还",
+      "variants": [],
+      "pinyin": "huán",
+      "traditional": "還"
+    },
+    {
+      "id": "w154",
+      "officialNo": 154,
+      "official": "回（动）",
+      "hanzi": "回",
+      "variants": [],
+      "pinyin": "huí",
+      "traditional": null
+    },
+    {
+      "id": "w155",
+      "officialNo": 155,
+      "official": "回答",
+      "hanzi": "回答",
+      "variants": [],
+      "pinyin": "huídá",
+      "traditional": null
+    },
+    {
+      "id": "w156",
+      "officialNo": 156,
+      "official": "回到",
+      "hanzi": "回到",
+      "variants": [],
+      "pinyin": "huídào",
+      "traditional": null
+    },
+    {
+      "id": "w157",
+      "officialNo": 157,
+      "official": "回家",
+      "hanzi": "回家",
+      "variants": [],
+      "pinyin": "huíjiā",
+      "traditional": null
+    },
+    {
+      "id": "w158",
+      "officialNo": 158,
+      "official": "回来",
+      "hanzi": "回来",
+      "variants": [],
+      "pinyin": "huílai",
+      "traditional": "回來"
+    },
+    {
+      "id": "w159",
+      "officialNo": 159,
+      "official": "回去",
+      "hanzi": "回去",
+      "variants": [],
+      "pinyin": "huíqu",
+      "traditional": null
+    },
+    {
+      "id": "w160",
+      "officialNo": 160,
+      "official": "会（动）",
+      "hanzi": "会",
+      "variants": [],
+      "pinyin": "huì",
+      "traditional": "會"
+    },
+    {
+      "id": "w161",
+      "officialNo": 161,
+      "official": "火车",
+      "hanzi": "火车",
+      "variants": [],
+      "pinyin": "huǒchē",
+      "traditional": "火車"
+    },
+    {
+      "id": "w162",
+      "officialNo": 162,
+      "official": "机场",
+      "hanzi": "机场",
+      "variants": [],
+      "pinyin": "jīchǎng",
+      "traditional": "機場"
+    },
+    {
+      "id": "w163",
+      "officialNo": 163,
+      "official": "机票",
+      "hanzi": "机票",
+      "variants": [],
+      "pinyin": "jīpiào",
+      "traditional": "機票"
+    },
+    {
+      "id": "w164",
+      "officialNo": 164,
+      "official": "鸡蛋",
+      "hanzi": "鸡蛋",
+      "variants": [],
+      "pinyin": "jīdàn",
+      "traditional": "雞蛋"
+    },
+    {
+      "id": "w165",
+      "officialNo": 165,
+      "official": "几",
+      "hanzi": "几",
+      "variants": [],
+      "pinyin": "jǐ",
+      "traditional": "幾"
+    },
+    {
+      "id": "w166",
+      "officialNo": 166,
+      "official": "记",
+      "hanzi": "记",
+      "variants": [],
+      "pinyin": "jì",
+      "traditional": "記"
+    },
+    {
+      "id": "w167",
+      "officialNo": 167,
+      "official": "记得",
+      "hanzi": "记得",
+      "variants": [],
+      "pinyin": "jìde",
+      "traditional": "記得"
+    },
+    {
+      "id": "w168",
+      "officialNo": 168,
+      "official": "记住",
+      "hanzi": "记住",
+      "variants": [],
+      "pinyin": "jìzhu",
+      "traditional": "記住"
+    },
+    {
+      "id": "w169",
+      "officialNo": 169,
+      "official": "家",
+      "hanzi": "家",
+      "variants": [],
+      "pinyin": "jiā",
+      "traditional": null
+    },
+    {
+      "id": "w170",
+      "officialNo": 170,
+      "official": "家里",
+      "hanzi": "家里",
+      "variants": [],
+      "pinyin": "jiālǐ",
+      "traditional": "家裡"
+    },
+    {
+      "id": "w171",
+      "officialNo": 171,
+      "official": "家人",
+      "hanzi": "家人",
+      "variants": [],
+      "pinyin": "jiārén",
+      "traditional": null
+    },
+    {
+      "id": "w172",
+      "officialNo": 172,
+      "official": "间",
+      "hanzi": "间",
+      "variants": [],
+      "pinyin": "jiān",
+      "traditional": "間"
+    },
+    {
+      "id": "w173",
+      "officialNo": 173,
+      "official": "见",
+      "hanzi": "见",
+      "variants": [],
+      "pinyin": "jiàn",
+      "traditional": "見"
+    },
+    {
+      "id": "w174",
+      "officialNo": 174,
+      "official": "见面",
+      "hanzi": "见面",
+      "variants": [],
+      "pinyin": "jiànmiàn",
+      "traditional": "見面"
+    },
+    {
+      "id": "w175",
+      "officialNo": 175,
+      "official": "教",
+      "hanzi": "教",
+      "variants": [],
+      "pinyin": "jiāo",
+      "traditional": null
+    },
+    {
+      "id": "w176",
+      "officialNo": 176,
+      "official": "叫（动）",
+      "hanzi": "叫",
+      "variants": [],
+      "pinyin": "jiào",
+      "traditional": null
+    },
+    {
+      "id": "w177",
+      "officialNo": 177,
+      "official": "教学楼",
+      "hanzi": "教学楼",
+      "variants": [],
+      "pinyin": "jiàoxuélóu",
+      "traditional": "教學樓"
+    },
+    {
+      "id": "w178",
+      "officialNo": 178,
+      "official": "姐姐｜姐",
+      "hanzi": "姐姐",
+      "variants": [
+        "姐"
+      ],
+      "pinyin": "jiějie",
+      "traditional": null
+    },
+    {
+      "id": "w179",
+      "officialNo": 179,
+      "official": "介绍",
+      "hanzi": "介绍",
+      "variants": [],
+      "pinyin": "jièshào",
+      "traditional": "介紹"
+    },
+    {
+      "id": "w180",
+      "officialNo": 180,
+      "official": "今年",
+      "hanzi": "今年",
+      "variants": [],
+      "pinyin": "jīnnián",
+      "traditional": null
+    },
+    {
+      "id": "w181",
+      "officialNo": 181,
+      "official": "今天",
+      "hanzi": "今天",
+      "variants": [],
+      "pinyin": "jīntiān",
+      "traditional": null
+    },
+    {
+      "id": "w182",
+      "officialNo": 182,
+      "official": "进",
+      "hanzi": "进",
+      "variants": [],
+      "pinyin": "jìn",
+      "traditional": "進"
+    },
+    {
+      "id": "w183",
+      "officialNo": 183,
+      "official": "进来",
+      "hanzi": "进来",
+      "variants": [],
+      "pinyin": "jìnlái",
+      "traditional": "進來"
+    },
+    {
+      "id": "w184",
+      "officialNo": 184,
+      "official": "进去",
+      "hanzi": "进去",
+      "variants": [],
+      "pinyin": "jìnqù",
+      "traditional": "進去"
+    },
+    {
+      "id": "w185",
+      "officialNo": 185,
+      "official": "九",
+      "hanzi": "九",
+      "variants": [],
+      "pinyin": "jiǔ",
+      "traditional": null
+    },
+    {
+      "id": "w186",
+      "officialNo": 186,
+      "official": "就",
+      "hanzi": "就",
+      "variants": [],
+      "pinyin": "jiù",
+      "traditional": null
+    },
+    {
+      "id": "w187",
+      "officialNo": 187,
+      "official": "觉得",
+      "hanzi": "觉得",
+      "variants": [],
+      "pinyin": "juéde",
+      "traditional": "覺得"
+    },
+    {
+      "id": "w188",
+      "officialNo": 188,
+      "official": "开",
+      "hanzi": "开",
+      "variants": [],
+      "pinyin": "kāi",
+      "traditional": "開"
+    },
+    {
+      "id": "w189",
+      "officialNo": 189,
+      "official": "开车",
+      "hanzi": "开车",
+      "variants": [],
+      "pinyin": "kāichē",
+      "traditional": "開車"
+    },
+    {
+      "id": "w190",
+      "officialNo": 190,
+      "official": "开会",
+      "hanzi": "开会",
+      "variants": [],
+      "pinyin": "kāihuì",
+      "traditional": "開會"
+    },
+    {
+      "id": "w191",
+      "officialNo": 191,
+      "official": "开玩笑",
+      "hanzi": "开玩笑",
+      "variants": [],
+      "pinyin": "kāiwánxiào",
+      "traditional": "開玩笑"
+    },
+    {
+      "id": "w192",
+      "officialNo": 192,
+      "official": "看",
+      "hanzi": "看",
+      "variants": [],
+      "pinyin": "kàn",
+      "traditional": null
+    },
+    {
+      "id": "w193",
+      "officialNo": 193,
+      "official": "看病",
+      "hanzi": "看病",
+      "variants": [],
+      "pinyin": "kànbìng",
+      "traditional": null
+    },
+    {
+      "id": "w194",
+      "officialNo": 194,
+      "official": "看到",
+      "hanzi": "看到",
+      "variants": [],
+      "pinyin": "kàndào",
+      "traditional": null
+    },
+    {
+      "id": "w195",
+      "officialNo": 195,
+      "official": "看见",
+      "hanzi": "看见",
+      "variants": [],
+      "pinyin": "kànjiàn",
+      "traditional": "看見"
+    },
+    {
+      "id": "w196",
+      "officialNo": 196,
+      "official": "考",
+      "hanzi": "考",
+      "variants": [],
+      "pinyin": "kǎo",
+      "traditional": "攷"
+    },
+    {
+      "id": "w197",
+      "officialNo": 197,
+      "official": "考试",
+      "hanzi": "考试",
+      "variants": [],
+      "pinyin": "kǎoshì",
+      "traditional": "考試"
+    },
+    {
+      "id": "w198",
+      "officialNo": 198,
+      "official": "渴",
+      "hanzi": "渴",
+      "variants": [],
+      "pinyin": "kě",
+      "traditional": null
+    },
+    {
+      "id": "w199",
+      "officialNo": 199,
+      "official": "课",
+      "hanzi": "课",
+      "variants": [],
+      "pinyin": "kè",
+      "traditional": "課"
+    },
+    {
+      "id": "w200",
+      "officialNo": 200,
+      "official": "课本",
+      "hanzi": "课本",
+      "variants": [],
+      "pinyin": "kèběn",
+      "traditional": "課本"
+    },
+    {
+      "id": "w201",
+      "officialNo": 201,
+      "official": "课文",
+      "hanzi": "课文",
+      "variants": [],
+      "pinyin": "kèwén",
+      "traditional": "課文"
+    },
+    {
+      "id": "w202",
+      "officialNo": 202,
+      "official": "口",
+      "hanzi": "口",
+      "variants": [],
+      "pinyin": "kǒu",
+      "traditional": null
+    },
+    {
+      "id": "w203",
+      "officialNo": 203,
+      "official": "块",
+      "hanzi": "块",
+      "variants": [],
+      "pinyin": "kuài",
+      "traditional": "塊"
+    },
+    {
+      "id": "w204",
+      "officialNo": 204,
+      "official": "快",
+      "hanzi": "快",
+      "variants": [],
+      "pinyin": "kuài",
+      "traditional": null
+    },
+    {
+      "id": "w205",
+      "officialNo": 205,
+      "official": "来",
+      "hanzi": "来",
+      "variants": [],
+      "pinyin": "lái",
+      "traditional": "來"
+    },
+    {
+      "id": "w206",
+      "officialNo": 206,
+      "official": "来到",
+      "hanzi": "来到",
+      "variants": [],
+      "pinyin": "láidào",
+      "traditional": "來到"
+    },
+    {
+      "id": "w207",
+      "officialNo": 207,
+      "official": "老（形）",
+      "hanzi": "老",
+      "variants": [],
+      "pinyin": "lǎo",
+      "traditional": null
+    },
+    {
+      "id": "w208",
+      "officialNo": 208,
+      "official": "老人",
+      "hanzi": "老人",
+      "variants": [],
+      "pinyin": "lǎorén",
+      "traditional": null
+    },
+    {
+      "id": "w209",
+      "officialNo": 209,
+      "official": "老师",
+      "hanzi": "老师",
+      "variants": [],
+      "pinyin": "lǎoshī",
+      "traditional": "老師"
+    },
+    {
+      "id": "w210",
+      "officialNo": 210,
+      "official": "了",
+      "hanzi": "了",
+      "variants": [],
+      "pinyin": "le",
+      "traditional": null
+    },
+    {
+      "id": "w211",
+      "officialNo": 211,
+      "official": "累",
+      "hanzi": "累",
+      "variants": [],
+      "pinyin": "lèi",
+      "traditional": null
+    },
+    {
+      "id": "w212",
+      "officialNo": 212,
+      "official": "冷",
+      "hanzi": "冷",
+      "variants": [],
+      "pinyin": "lěng",
+      "traditional": null
+    },
+    {
+      "id": "w213",
+      "officialNo": 213,
+      "official": "里",
+      "hanzi": "里",
+      "variants": [],
+      "pinyin": "lǐ",
+      "traditional": "裡"
+    },
+    {
+      "id": "w214",
+      "officialNo": 214,
+      "official": "里边",
+      "hanzi": "里边",
+      "variants": [],
+      "pinyin": "lǐbian",
+      "traditional": "裡邊"
+    },
+    {
+      "id": "w215",
+      "officialNo": 215,
+      "official": "两（数）",
+      "hanzi": "两",
+      "variants": [],
+      "pinyin": "liǎng",
+      "traditional": "兩"
+    },
+    {
+      "id": "w216",
+      "officialNo": 216,
+      "official": "零｜〇",
+      "hanzi": "零",
+      "variants": [
+        "〇"
+      ],
+      "pinyin": "líng",
+      "traditional": null
+    },
+    {
+      "id": "w217",
+      "officialNo": 217,
+      "official": "六",
+      "hanzi": "六",
+      "variants": [],
+      "pinyin": "liù",
+      "traditional": null
+    },
+    {
+      "id": "w218",
+      "officialNo": 218,
+      "official": "楼",
+      "hanzi": "楼",
+      "variants": [],
+      "pinyin": "lóu",
+      "traditional": "樓"
+    },
+    {
+      "id": "w219",
+      "officialNo": 219,
+      "official": "楼上",
+      "hanzi": "楼上",
+      "variants": [],
+      "pinyin": "lóushàng",
+      "traditional": "樓上"
+    },
+    {
+      "id": "w220",
+      "officialNo": 220,
+      "official": "楼下",
+      "hanzi": "楼下",
+      "variants": [],
+      "pinyin": "lóuxià",
+      "traditional": "樓下"
+    },
+    {
+      "id": "w221",
+      "officialNo": 221,
+      "official": "路",
+      "hanzi": "路",
+      "variants": [],
+      "pinyin": "lù",
+      "traditional": null
+    },
+    {
+      "id": "w222",
+      "officialNo": 222,
+      "official": "路口",
+      "hanzi": "路口",
+      "variants": [],
+      "pinyin": "lùkǒu",
+      "traditional": null
+    },
+    {
+      "id": "w223",
+      "officialNo": 223,
+      "official": "路上",
+      "hanzi": "路上",
+      "variants": [],
+      "pinyin": "lùshang",
+      "traditional": null
+    },
+    {
+      "id": "w224",
+      "officialNo": 224,
+      "official": "妈妈｜妈",
+      "hanzi": "妈妈",
+      "variants": [
+        "妈"
+      ],
+      "pinyin": "māma",
+      "traditional": "媽媽"
+    },
+    {
+      "id": "w225",
+      "officialNo": 225,
+      "official": "马路",
+      "hanzi": "马路",
+      "variants": [],
+      "pinyin": "mǎlù",
+      "traditional": "馬路"
+    },
+    {
+      "id": "w226",
+      "officialNo": 226,
+      "official": "马上",
+      "hanzi": "马上",
+      "variants": [],
+      "pinyin": "mǎshàng",
+      "traditional": "馬上"
+    },
+    {
+      "id": "w227",
+      "officialNo": 227,
+      "official": "吗",
+      "hanzi": "吗",
+      "variants": [],
+      "pinyin": "ma",
+      "traditional": "嗎"
+    },
+    {
+      "id": "w228",
+      "officialNo": 228,
+      "official": "买",
+      "hanzi": "买",
+      "variants": [],
+      "pinyin": "mǎi",
+      "traditional": "買"
+    },
+    {
+      "id": "w229",
+      "officialNo": 229,
+      "official": "慢",
+      "hanzi": "慢",
+      "variants": [],
+      "pinyin": "màn",
+      "traditional": null
+    },
+    {
+      "id": "w230",
+      "officialNo": 230,
+      "official": "忙",
+      "hanzi": "忙",
+      "variants": [],
+      "pinyin": "máng",
+      "traditional": null
+    },
+    {
+      "id": "w231",
+      "officialNo": 231,
+      "official": "毛（量）",
+      "hanzi": "毛",
+      "variants": [],
+      "pinyin": "máo",
+      "traditional": null
+    },
+    {
+      "id": "w232",
+      "officialNo": 232,
+      "official": "没",
+      "hanzi": "没",
+      "variants": [],
+      "pinyin": "méi",
+      "traditional": "沒"
+    },
+    {
+      "id": "w233",
+      "officialNo": 233,
+      "official": "没关系",
+      "hanzi": "没关系",
+      "variants": [],
+      "pinyin": "méiguānxi",
+      "traditional": "沒關係"
+    },
+    {
+      "id": "w234",
+      "officialNo": 234,
+      "official": "没什么",
+      "hanzi": "没什么",
+      "variants": [],
+      "pinyin": "méishénme",
+      "traditional": "沒什麼"
+    },
+    {
+      "id": "w235",
+      "officialNo": 235,
+      "official": "没事儿",
+      "hanzi": "没事儿",
+      "variants": [],
+      "pinyin": "méishìr",
+      "traditional": "沒事兒"
+    },
+    {
+      "id": "w236",
+      "officialNo": 236,
+      "official": "没有",
+      "hanzi": "没有",
+      "variants": [],
+      "pinyin": "méiyǒu",
+      "traditional": "沒有"
+    },
+    {
+      "id": "w237",
+      "officialNo": 237,
+      "official": "妹妹｜妹",
+      "hanzi": "妹妹",
+      "variants": [
+        "妹"
+      ],
+      "pinyin": "mèimei",
+      "traditional": null
+    },
+    {
+      "id": "w238",
+      "officialNo": 238,
+      "official": "门",
+      "hanzi": "门",
+      "variants": [],
+      "pinyin": "mén",
+      "traditional": "門"
+    },
+    {
+      "id": "w239",
+      "officialNo": 239,
+      "official": "门口",
+      "hanzi": "门口",
+      "variants": [],
+      "pinyin": "ménkǒu",
+      "traditional": "門口"
+    },
+    {
+      "id": "w240",
+      "officialNo": 240,
+      "official": "门票",
+      "hanzi": "门票",
+      "variants": [],
+      "pinyin": "ménpiào",
+      "traditional": "門票"
+    },
+    {
+      "id": "w241",
+      "officialNo": 241,
+      "official": "们（朋友们）",
+      "hanzi": "们",
+      "variants": [],
+      "pinyin": "men",
+      "traditional": "們"
+    },
+    {
+      "id": "w242",
+      "officialNo": 242,
+      "official": "米饭",
+      "hanzi": "米饭",
+      "variants": [],
+      "pinyin": "mǐfàn",
+      "traditional": "米飯"
+    },
+    {
+      "id": "w243",
+      "officialNo": 243,
+      "official": "面包",
+      "hanzi": "面包",
+      "variants": [],
+      "pinyin": "miànbāo",
+      "traditional": "麵包"
+    },
+    {
+      "id": "w244",
+      "officialNo": 244,
+      "official": "面条儿",
+      "hanzi": "面条儿",
+      "variants": [],
+      "pinyin": "miàntiáor",
+      "traditional": "麵條兒"
+    },
+    {
+      "id": "w245",
+      "officialNo": 245,
+      "official": "名字",
+      "hanzi": "名字",
+      "variants": [],
+      "pinyin": "míngzi",
+      "traditional": null
+    },
+    {
+      "id": "w246",
+      "officialNo": 246,
+      "official": "明白",
+      "hanzi": "明白",
+      "variants": [],
+      "pinyin": "míngbai",
+      "traditional": null
+    },
+    {
+      "id": "w247",
+      "officialNo": 247,
+      "official": "明年",
+      "hanzi": "明年",
+      "variants": [],
+      "pinyin": "míngnián",
+      "traditional": null
+    },
+    {
+      "id": "w248",
+      "officialNo": 248,
+      "official": "明天",
+      "hanzi": "明天",
+      "variants": [],
+      "pinyin": "míngtiān",
+      "traditional": null
+    },
+    {
+      "id": "w249",
+      "officialNo": 249,
+      "official": "拿",
+      "hanzi": "拿",
+      "variants": [],
+      "pinyin": "ná",
+      "traditional": null
+    },
+    {
+      "id": "w250",
+      "officialNo": 250,
+      "official": "哪",
+      "hanzi": "哪",
+      "variants": [],
+      "pinyin": "nǎ",
+      "traditional": null
+    },
+    {
+      "id": "w251",
+      "officialNo": 251,
+      "official": "哪里",
+      "hanzi": "哪里",
+      "variants": [],
+      "pinyin": "nǎlǐ",
+      "traditional": "哪裏"
+    },
+    {
+      "id": "w252",
+      "officialNo": 252,
+      "official": "哪儿",
+      "hanzi": "哪儿",
+      "variants": [],
+      "pinyin": "nǎr",
+      "traditional": "哪兒"
+    },
+    {
+      "id": "w253",
+      "officialNo": 253,
+      "official": "哪些",
+      "hanzi": "哪些",
+      "variants": [],
+      "pinyin": "nǎxiē",
+      "traditional": null
+    },
+    {
+      "id": "w254",
+      "officialNo": 254,
+      "official": "那（代）",
+      "hanzi": "那",
+      "variants": [],
+      "pinyin": "nà",
+      "traditional": null
+    },
+    {
+      "id": "w255",
+      "officialNo": 255,
+      "official": "那边",
+      "hanzi": "那边",
+      "variants": [],
+      "pinyin": "nàbian",
+      "traditional": "那邊"
+    },
+    {
+      "id": "w256",
+      "officialNo": 256,
+      "official": "那里",
+      "hanzi": "那里",
+      "variants": [],
+      "pinyin": "nàli",
+      "traditional": "那裏"
+    },
+    {
+      "id": "w257",
+      "officialNo": 257,
+      "official": "那儿",
+      "hanzi": "那儿",
+      "variants": [],
+      "pinyin": "nàr",
+      "traditional": "那兒"
+    },
+    {
+      "id": "w258",
+      "officialNo": 258,
+      "official": "那些",
+      "hanzi": "那些",
+      "variants": [],
+      "pinyin": "nàxiē",
+      "traditional": null
+    },
+    {
+      "id": "w259",
+      "officialNo": 259,
+      "official": "奶",
+      "hanzi": "奶",
+      "variants": [],
+      "pinyin": "nǎi",
+      "traditional": null
+    },
+    {
+      "id": "w260",
+      "officialNo": 260,
+      "official": "奶奶",
+      "hanzi": "奶奶",
+      "variants": [],
+      "pinyin": "nǎinai",
+      "traditional": null
+    },
+    {
+      "id": "w261",
+      "officialNo": 261,
+      "official": "男",
+      "hanzi": "男",
+      "variants": [],
+      "pinyin": "nán",
+      "traditional": null
+    },
+    {
+      "id": "w262",
+      "officialNo": 262,
+      "official": "男孩儿",
+      "hanzi": "男孩儿",
+      "variants": [],
+      "pinyin": "nánháir",
+      "traditional": "男孩兒"
+    },
+    {
+      "id": "w263",
+      "officialNo": 263,
+      "official": "男朋友",
+      "hanzi": "男朋友",
+      "variants": [],
+      "pinyin": "nánpéngyou",
+      "traditional": null
+    },
+    {
+      "id": "w264",
+      "officialNo": 264,
+      "official": "男人",
+      "hanzi": "男人",
+      "variants": [],
+      "pinyin": "nánrén",
+      "traditional": null
+    },
+    {
+      "id": "w265",
+      "officialNo": 265,
+      "official": "男生",
+      "hanzi": "男生",
+      "variants": [],
+      "pinyin": "nánshēng",
+      "traditional": null
+    },
+    {
+      "id": "w266",
+      "officialNo": 266,
+      "official": "南",
+      "hanzi": "南",
+      "variants": [],
+      "pinyin": "nán",
+      "traditional": null
+    },
+    {
+      "id": "w267",
+      "officialNo": 267,
+      "official": "南边",
+      "hanzi": "南边",
+      "variants": [],
+      "pinyin": "nánbian",
+      "traditional": "南邊"
+    },
+    {
+      "id": "w268",
+      "officialNo": 268,
+      "official": "难",
+      "hanzi": "难",
+      "variants": [],
+      "pinyin": "nán",
+      "traditional": "難"
+    },
+    {
+      "id": "w269",
+      "officialNo": 269,
+      "official": "呢",
+      "hanzi": "呢",
+      "variants": [],
+      "pinyin": "ne",
+      "traditional": null
+    },
+    {
+      "id": "w270",
+      "officialNo": 270,
+      "official": "能",
+      "hanzi": "能",
+      "variants": [],
+      "pinyin": "néng",
+      "traditional": null
+    },
+    {
+      "id": "w271",
+      "officialNo": 271,
+      "official": "你",
+      "hanzi": "你",
+      "variants": [],
+      "pinyin": "nǐ",
+      "traditional": null
+    },
+    {
+      "id": "w272",
+      "officialNo": 272,
+      "official": "你们",
+      "hanzi": "你们",
+      "variants": [],
+      "pinyin": "nǐmen",
+      "traditional": "你們"
+    },
+    {
+      "id": "w273",
+      "officialNo": 273,
+      "official": "年",
+      "hanzi": "年",
+      "variants": [],
+      "pinyin": "nián",
+      "traditional": null
+    },
+    {
+      "id": "w274",
+      "officialNo": 274,
+      "official": "您",
+      "hanzi": "您",
+      "variants": [],
+      "pinyin": "nín",
+      "traditional": null
+    },
+    {
+      "id": "w275",
+      "officialNo": 275,
+      "official": "牛奶",
+      "hanzi": "牛奶",
+      "variants": [],
+      "pinyin": "niúnǎi",
+      "traditional": null
+    },
+    {
+      "id": "w276",
+      "officialNo": 276,
+      "official": "女",
+      "hanzi": "女",
+      "variants": [],
+      "pinyin": "nǚ",
+      "traditional": null
+    },
+    {
+      "id": "w277",
+      "officialNo": 277,
+      "official": "女儿",
+      "hanzi": "女儿",
+      "variants": [],
+      "pinyin": "nǚ'ér",
+      "traditional": "女兒"
+    },
+    {
+      "id": "w278",
+      "officialNo": 278,
+      "official": "女孩儿",
+      "hanzi": "女孩儿",
+      "variants": [],
+      "pinyin": "nǚháir",
+      "traditional": "女孩兒"
+    },
+    {
+      "id": "w279",
+      "officialNo": 279,
+      "official": "女朋友",
+      "hanzi": "女朋友",
+      "variants": [],
+      "pinyin": "nǚpéngyou",
+      "traditional": null
+    },
+    {
+      "id": "w280",
+      "officialNo": 280,
+      "official": "女人",
+      "hanzi": "女人",
+      "variants": [],
+      "pinyin": "nǚrén",
+      "traditional": null
+    },
+    {
+      "id": "w281",
+      "officialNo": 281,
+      "official": "女生",
+      "hanzi": "女生",
+      "variants": [],
+      "pinyin": "nǚshēng",
+      "traditional": null
+    },
+    {
+      "id": "w282",
+      "officialNo": 282,
+      "official": "旁边",
+      "hanzi": "旁边",
+      "variants": [],
+      "pinyin": "pángbiān",
+      "traditional": "旁邊"
+    },
+    {
+      "id": "w283",
+      "officialNo": 283,
+      "official": "跑",
+      "hanzi": "跑",
+      "variants": [],
+      "pinyin": "pǎo",
+      "traditional": null
+    },
+    {
+      "id": "w284",
+      "officialNo": 284,
+      "official": "朋友",
+      "hanzi": "朋友",
+      "variants": [],
+      "pinyin": "péngyou",
+      "traditional": null
+    },
+    {
+      "id": "w285",
+      "officialNo": 285,
+      "official": "票",
+      "hanzi": "票",
+      "variants": [],
+      "pinyin": "piào",
+      "traditional": null
+    },
+    {
+      "id": "w286",
+      "officialNo": 286,
+      "official": "七",
+      "hanzi": "七",
+      "variants": [],
+      "pinyin": "qī",
+      "traditional": null
+    },
+    {
+      "id": "w287",
+      "officialNo": 287,
+      "official": "起",
+      "hanzi": "起",
+      "variants": [],
+      "pinyin": "qǐ",
+      "traditional": null
+    },
+    {
+      "id": "w288",
+      "officialNo": 288,
+      "official": "起床",
+      "hanzi": "起床",
+      "variants": [],
+      "pinyin": "qǐchuáng",
+      "traditional": null
+    },
+    {
+      "id": "w289",
+      "officialNo": 289,
+      "official": "起来",
+      "hanzi": "起来",
+      "variants": [],
+      "pinyin": "qǐlai",
+      "traditional": "起來"
+    },
+    {
+      "id": "w290",
+      "officialNo": 290,
+      "official": "汽车",
+      "hanzi": "汽车",
+      "variants": [],
+      "pinyin": "qìchē",
+      "traditional": "汽車"
+    },
+    {
+      "id": "w291",
+      "officialNo": 291,
+      "official": "前",
+      "hanzi": "前",
+      "variants": [],
+      "pinyin": "qián",
+      "traditional": null
+    },
+    {
+      "id": "w292",
+      "officialNo": 292,
+      "official": "前边",
+      "hanzi": "前边",
+      "variants": [],
+      "pinyin": "qiánbian",
+      "traditional": "前邊"
+    },
+    {
+      "id": "w293",
+      "officialNo": 293,
+      "official": "前天",
+      "hanzi": "前天",
+      "variants": [],
+      "pinyin": "qiántiān",
+      "traditional": null
+    },
+    {
+      "id": "w294",
+      "officialNo": 294,
+      "official": "钱",
+      "hanzi": "钱",
+      "variants": [],
+      "pinyin": "qián",
+      "traditional": "錢"
+    },
+    {
+      "id": "w295",
+      "officialNo": 295,
+      "official": "钱包",
+      "hanzi": "钱包",
+      "variants": [],
+      "pinyin": "qiánbāo",
+      "traditional": "錢包"
+    },
+    {
+      "id": "w296",
+      "officialNo": 296,
+      "official": "请",
+      "hanzi": "请",
+      "variants": [],
+      "pinyin": "qǐng",
+      "traditional": "請"
+    },
+    {
+      "id": "w297",
+      "officialNo": 297,
+      "official": "请假",
+      "hanzi": "请假",
+      "variants": [],
+      "pinyin": "qǐngjià",
+      "traditional": "請假"
+    },
+    {
+      "id": "w298",
+      "officialNo": 298,
+      "official": "请进",
+      "hanzi": "请进",
+      "variants": [],
+      "pinyin": "qǐngjìn",
+      "traditional": "請進"
+    },
+    {
+      "id": "w299",
+      "officialNo": 299,
+      "official": "请问",
+      "hanzi": "请问",
+      "variants": [],
+      "pinyin": "qǐngwèn",
+      "traditional": "請問"
+    },
+    {
+      "id": "w300",
+      "officialNo": 300,
+      "official": "请坐",
+      "hanzi": "请坐",
+      "variants": [],
+      "pinyin": "qǐngzuò",
+      "traditional": "請坐"
+    },
+    {
+      "id": "w301",
+      "officialNo": 301,
+      "official": "球",
+      "hanzi": "球",
+      "variants": [],
+      "pinyin": "qiú",
+      "traditional": null
+    },
+    {
+      "id": "w302",
+      "officialNo": 302,
+      "official": "去",
+      "hanzi": "去",
+      "variants": [],
+      "pinyin": "qù",
+      "traditional": null
+    },
+    {
+      "id": "w303",
+      "officialNo": 303,
+      "official": "去年",
+      "hanzi": "去年",
+      "variants": [],
+      "pinyin": "qùnián",
+      "traditional": null
+    },
+    {
+      "id": "w304",
+      "officialNo": 304,
+      "official": "热",
+      "hanzi": "热",
+      "variants": [],
+      "pinyin": "rè",
+      "traditional": "熱"
+    },
+    {
+      "id": "w305",
+      "officialNo": 305,
+      "official": "人",
+      "hanzi": "人",
+      "variants": [],
+      "pinyin": "rén",
+      "traditional": null
+    },
+    {
+      "id": "w306",
+      "officialNo": 306,
+      "official": "认识",
+      "hanzi": "认识",
+      "variants": [],
+      "pinyin": "rènshi",
+      "traditional": "認識"
+    },
+    {
+      "id": "w307",
+      "officialNo": 307,
+      "official": "认真",
+      "hanzi": "认真",
+      "variants": [],
+      "pinyin": "rènzhēn",
+      "traditional": "認真"
+    },
+    {
+      "id": "w308",
+      "officialNo": 308,
+      "official": "日",
+      "hanzi": "日",
+      "variants": [],
+      "pinyin": "rì",
+      "traditional": null
+    },
+    {
+      "id": "w309",
+      "officialNo": 309,
+      "official": "日期",
+      "hanzi": "日期",
+      "variants": [],
+      "pinyin": "rìqī",
+      "traditional": null
+    },
+    {
+      "id": "w310",
+      "officialNo": 310,
+      "official": "肉",
+      "hanzi": "肉",
+      "variants": [],
+      "pinyin": "ròu",
+      "traditional": null
+    },
+    {
+      "id": "w311",
+      "officialNo": 311,
+      "official": "三",
+      "hanzi": "三",
+      "variants": [],
+      "pinyin": "sān",
+      "traditional": null
+    },
+    {
+      "id": "w312",
+      "officialNo": 312,
+      "official": "山",
+      "hanzi": "山",
+      "variants": [],
+      "pinyin": "shān",
+      "traditional": null
+    },
+    {
+      "id": "w313",
+      "officialNo": 313,
+      "official": "商场",
+      "hanzi": "商场",
+      "variants": [],
+      "pinyin": "shāngchǎng",
+      "traditional": "商場"
+    },
+    {
+      "id": "w314",
+      "officialNo": 314,
+      "official": "商店",
+      "hanzi": "商店",
+      "variants": [],
+      "pinyin": "shāngdiàn",
+      "traditional": null
+    },
+    {
+      "id": "w315",
+      "officialNo": 315,
+      "official": "上",
+      "hanzi": "上",
+      "variants": [],
+      "pinyin": "shàng",
+      "traditional": null
+    },
+    {
+      "id": "w316",
+      "officialNo": 316,
+      "official": "上班",
+      "hanzi": "上班",
+      "variants": [],
+      "pinyin": "shàngbān",
+      "traditional": null
+    },
+    {
+      "id": "w317",
+      "officialNo": 317,
+      "official": "上边",
+      "hanzi": "上边",
+      "variants": [],
+      "pinyin": "shàngbian",
+      "traditional": "上邊"
+    },
+    {
+      "id": "w318",
+      "officialNo": 318,
+      "official": "上车",
+      "hanzi": "上车",
+      "variants": [],
+      "pinyin": "shàngchē",
+      "traditional": "上車"
+    },
+    {
+      "id": "w319",
+      "officialNo": 319,
+      "official": "上次",
+      "hanzi": "上次",
+      "variants": [],
+      "pinyin": "shàngcì",
+      "traditional": null
+    },
+    {
+      "id": "w320",
+      "officialNo": 320,
+      "official": "上课",
+      "hanzi": "上课",
+      "variants": [],
+      "pinyin": "shàngkè",
+      "traditional": "上課"
+    },
+    {
+      "id": "w321",
+      "officialNo": 321,
+      "official": "上网",
+      "hanzi": "上网",
+      "variants": [],
+      "pinyin": "shàngwǎng",
+      "traditional": "上網"
+    },
+    {
+      "id": "w322",
+      "officialNo": 322,
+      "official": "上午",
+      "hanzi": "上午",
+      "variants": [],
+      "pinyin": "shàngwǔ",
+      "traditional": null
+    },
+    {
+      "id": "w323",
+      "officialNo": 323,
+      "official": "上学",
+      "hanzi": "上学",
+      "variants": [],
+      "pinyin": "shàngxué",
+      "traditional": "上學"
+    },
+    {
+      "id": "w324",
+      "officialNo": 324,
+      "official": "少",
+      "hanzi": "少",
+      "variants": [],
+      "pinyin": "shǎo",
+      "traditional": null
+    },
+    {
+      "id": "w325",
+      "officialNo": 325,
+      "official": "谁",
+      "hanzi": "谁",
+      "variants": [],
+      "pinyin": "shéi",
+      "traditional": "誰"
+    },
+    {
+      "id": "w326",
+      "officialNo": 326,
+      "official": "身上",
+      "hanzi": "身上",
+      "variants": [],
+      "pinyin": "shēnshang",
+      "traditional": null
+    },
+    {
+      "id": "w327",
+      "officialNo": 327,
+      "official": "身体",
+      "hanzi": "身体",
+      "variants": [],
+      "pinyin": "shēntǐ",
+      "traditional": "身體"
+    },
+    {
+      "id": "w328",
+      "officialNo": 328,
+      "official": "什么",
+      "hanzi": "什么",
+      "variants": [],
+      "pinyin": "shénme",
+      "traditional": "什麼"
+    },
+    {
+      "id": "w329",
+      "officialNo": 329,
+      "official": "生病",
+      "hanzi": "生病",
+      "variants": [],
+      "pinyin": "shēngbìng",
+      "traditional": null
+    },
+    {
+      "id": "w330",
+      "officialNo": 330,
+      "official": "生气",
+      "hanzi": "生气",
+      "variants": [],
+      "pinyin": "shēngqì",
+      "traditional": "生氣"
+    },
+    {
+      "id": "w331",
+      "officialNo": 331,
+      "official": "生日",
+      "hanzi": "生日",
+      "variants": [],
+      "pinyin": "shēngrì",
+      "traditional": null
+    },
+    {
+      "id": "w332",
+      "officialNo": 332,
+      "official": "十",
+      "hanzi": "十",
+      "variants": [],
+      "pinyin": "shí",
+      "traditional": null
+    },
+    {
+      "id": "w333",
+      "officialNo": 333,
+      "official": "时候",
+      "hanzi": "时候",
+      "variants": [],
+      "pinyin": "shíhou",
+      "traditional": "時候"
+    },
+    {
+      "id": "w334",
+      "officialNo": 334,
+      "official": "时间",
+      "hanzi": "时间",
+      "variants": [],
+      "pinyin": "shíjiān",
+      "traditional": "時間"
+    },
+    {
+      "id": "w335",
+      "officialNo": 335,
+      "official": "事",
+      "hanzi": "事",
+      "variants": [],
+      "pinyin": "shì",
+      "traditional": null
+    },
+    {
+      "id": "w336",
+      "officialNo": 336,
+      "official": "试",
+      "hanzi": "试",
+      "variants": [],
+      "pinyin": "shì",
+      "traditional": "試"
+    },
+    {
+      "id": "w337",
+      "officialNo": 337,
+      "official": "是",
+      "hanzi": "是",
+      "variants": [],
+      "pinyin": "shì",
+      "traditional": null
+    },
+    {
+      "id": "w338",
+      "officialNo": 338,
+      "official": "是不是",
+      "hanzi": "是不是",
+      "variants": [],
+      "pinyin": "shìbushì",
+      "traditional": null
+    },
+    {
+      "id": "w339",
+      "officialNo": 339,
+      "official": "手",
+      "hanzi": "手",
+      "variants": [],
+      "pinyin": "shǒu",
+      "traditional": null
+    },
+    {
+      "id": "w340",
+      "officialNo": 340,
+      "official": "手机",
+      "hanzi": "手机",
+      "variants": [],
+      "pinyin": "shǒujī",
+      "traditional": "手機"
+    },
+    {
+      "id": "w341",
+      "officialNo": 341,
+      "official": "书",
+      "hanzi": "书",
+      "variants": [],
+      "pinyin": "shū",
+      "traditional": "書"
+    },
+    {
+      "id": "w342",
+      "officialNo": 342,
+      "official": "书包",
+      "hanzi": "书包",
+      "variants": [],
+      "pinyin": "shūbāo",
+      "traditional": "書包"
+    },
+    {
+      "id": "w343",
+      "officialNo": 343,
+      "official": "书店",
+      "hanzi": "书店",
+      "variants": [],
+      "pinyin": "shūdiàn",
+      "traditional": "書店"
+    },
+    {
+      "id": "w344",
+      "officialNo": 344,
+      "official": "树",
+      "hanzi": "树",
+      "variants": [],
+      "pinyin": "shù",
+      "traditional": "樹"
+    },
+    {
+      "id": "w345",
+      "officialNo": 345,
+      "official": "水",
+      "hanzi": "水",
+      "variants": [],
+      "pinyin": "shuǐ",
+      "traditional": null
+    },
+    {
+      "id": "w346",
+      "officialNo": 346,
+      "official": "水果",
+      "hanzi": "水果",
+      "variants": [],
+      "pinyin": "shuǐguǒ",
+      "traditional": null
+    },
+    {
+      "id": "w347",
+      "officialNo": 347,
+      "official": "睡",
+      "hanzi": "睡",
+      "variants": [],
+      "pinyin": "shuì",
+      "traditional": null
+    },
+    {
+      "id": "w348",
+      "officialNo": 348,
+      "official": "睡觉",
+      "hanzi": "睡觉",
+      "variants": [],
+      "pinyin": "shuìjiào",
+      "traditional": "睡覺"
+    },
+    {
+      "id": "w349",
+      "officialNo": 349,
+      "official": "说",
+      "hanzi": "说",
+      "variants": [],
+      "pinyin": "shuō",
+      "traditional": "說"
+    },
+    {
+      "id": "w350",
+      "officialNo": 350,
+      "official": "说话",
+      "hanzi": "说话",
+      "variants": [],
+      "pinyin": "shuōhuà",
+      "traditional": "說話"
+    },
+    {
+      "id": "w351",
+      "officialNo": 351,
+      "official": "四",
+      "hanzi": "四",
+      "variants": [],
+      "pinyin": "sì",
+      "traditional": null
+    },
+    {
+      "id": "w352",
+      "officialNo": 352,
+      "official": "送",
+      "hanzi": "送",
+      "variants": [],
+      "pinyin": "sòng",
+      "traditional": null
+    },
+    {
+      "id": "w353",
+      "officialNo": 353,
+      "official": "岁",
+      "hanzi": "岁",
+      "variants": [],
+      "pinyin": "suì",
+      "traditional": "嵗"
+    },
+    {
+      "id": "w354",
+      "officialNo": 354,
+      "official": "他",
+      "hanzi": "他",
+      "variants": [],
+      "pinyin": "tā",
+      "traditional": null
+    },
+    {
+      "id": "w355",
+      "officialNo": 355,
+      "official": "他们",
+      "hanzi": "他们",
+      "variants": [],
+      "pinyin": "tāmen",
+      "traditional": "他們"
+    },
+    {
+      "id": "w356",
+      "officialNo": 356,
+      "official": "她",
+      "hanzi": "她",
+      "variants": [],
+      "pinyin": "tā",
+      "traditional": null
+    },
+    {
+      "id": "w357",
+      "officialNo": 357,
+      "official": "她们",
+      "hanzi": "她们",
+      "variants": [],
+      "pinyin": "tāmen",
+      "traditional": "她們"
+    },
+    {
+      "id": "w358",
+      "officialNo": 358,
+      "official": "太",
+      "hanzi": "太",
+      "variants": [],
+      "pinyin": "tài",
+      "traditional": null
+    },
+    {
+      "id": "w359",
+      "officialNo": 359,
+      "official": "天",
+      "hanzi": "天",
+      "variants": [],
+      "pinyin": "tiān",
+      "traditional": null
+    },
+    {
+      "id": "w360",
+      "officialNo": 360,
+      "official": "天气",
+      "hanzi": "天气",
+      "variants": [],
+      "pinyin": "tiānqì",
+      "traditional": "天氣"
+    },
+    {
+      "id": "w361",
+      "officialNo": 361,
+      "official": "听",
+      "hanzi": "听",
+      "variants": [],
+      "pinyin": "tīng",
+      "traditional": "聽"
+    },
+    {
+      "id": "w362",
+      "officialNo": 362,
+      "official": "听到",
+      "hanzi": "听到",
+      "variants": [],
+      "pinyin": "tīngdào",
+      "traditional": "聽到"
+    },
+    {
+      "id": "w363",
+      "officialNo": 363,
+      "official": "听见",
+      "hanzi": "听见",
+      "variants": [],
+      "pinyin": "tīngjiàn",
+      "traditional": "聽見"
+    },
+    {
+      "id": "w364",
+      "officialNo": 364,
+      "official": "听写",
+      "hanzi": "听写",
+      "variants": [],
+      "pinyin": "tīngxiě",
+      "traditional": "聽寫"
+    },
+    {
+      "id": "w365",
+      "officialNo": 365,
+      "official": "同学",
+      "hanzi": "同学",
+      "variants": [],
+      "pinyin": "tóngxué",
+      "traditional": "同學"
+    },
+    {
+      "id": "w366",
+      "officialNo": 366,
+      "official": "图书馆",
+      "hanzi": "图书馆",
+      "variants": [],
+      "pinyin": "túshūguǎn",
+      "traditional": "圖書館"
+    },
+    {
+      "id": "w367",
+      "officialNo": 367,
+      "official": "外",
+      "hanzi": "外",
+      "variants": [],
+      "pinyin": "wài",
+      "traditional": null
+    },
+    {
+      "id": "w368",
+      "officialNo": 368,
+      "official": "外边",
+      "hanzi": "外边",
+      "variants": [],
+      "pinyin": "wàibian",
+      "traditional": "外邊"
+    },
+    {
+      "id": "w369",
+      "officialNo": 369,
+      "official": "外国",
+      "hanzi": "外国",
+      "variants": [],
+      "pinyin": "wàiguó",
+      "traditional": "外國"
+    },
+    {
+      "id": "w370",
+      "officialNo": 370,
+      "official": "外语",
+      "hanzi": "外语",
+      "variants": [],
+      "pinyin": "wàiyǔ",
+      "traditional": "外語"
+    },
+    {
+      "id": "w371",
+      "officialNo": 371,
+      "official": "玩儿",
+      "hanzi": "玩儿",
+      "variants": [],
+      "pinyin": "wánr",
+      "traditional": "玩兒"
+    },
+    {
+      "id": "w372",
+      "officialNo": 372,
+      "official": "晚",
+      "hanzi": "晚",
+      "variants": [],
+      "pinyin": "wǎn",
+      "traditional": null
+    },
+    {
+      "id": "w373",
+      "officialNo": 373,
+      "official": "晚饭",
+      "hanzi": "晚饭",
+      "variants": [],
+      "pinyin": "wǎnfàn",
+      "traditional": "晚飯"
+    },
+    {
+      "id": "w374",
+      "officialNo": 374,
+      "official": "晚上",
+      "hanzi": "晚上",
+      "variants": [],
+      "pinyin": "wǎnshang",
+      "traditional": null
+    },
+    {
+      "id": "w375",
+      "officialNo": 375,
+      "official": "网上",
+      "hanzi": "网上",
+      "variants": [],
+      "pinyin": "wǎngshàng",
+      "traditional": "網上"
+    },
+    {
+      "id": "w376",
+      "officialNo": 376,
+      "official": "网友",
+      "hanzi": "网友",
+      "variants": [],
+      "pinyin": "wǎngyǒu",
+      "traditional": "網友"
+    },
+    {
+      "id": "w377",
+      "officialNo": 377,
+      "official": "忘",
+      "hanzi": "忘",
+      "variants": [],
+      "pinyin": "wàng",
+      "traditional": null
+    },
+    {
+      "id": "w378",
+      "officialNo": 378,
+      "official": "忘记",
+      "hanzi": "忘记",
+      "variants": [],
+      "pinyin": "wàngjì",
+      "traditional": "忘記"
+    },
+    {
+      "id": "w379",
+      "officialNo": 379,
+      "official": "问",
+      "hanzi": "问",
+      "variants": [],
+      "pinyin": "wèn",
+      "traditional": "問"
+    },
+    {
+      "id": "w380",
+      "officialNo": 380,
+      "official": "我",
+      "hanzi": "我",
+      "variants": [],
+      "pinyin": "wǒ",
+      "traditional": null
+    },
+    {
+      "id": "w381",
+      "officialNo": 381,
+      "official": "我们",
+      "hanzi": "我们",
+      "variants": [],
+      "pinyin": "wǒmen",
+      "traditional": "我們"
+    },
+    {
+      "id": "w382",
+      "officialNo": 382,
+      "official": "五",
+      "hanzi": "五",
+      "variants": [],
+      "pinyin": "wǔ",
+      "traditional": null
+    },
+    {
+      "id": "w383",
+      "officialNo": 383,
+      "official": "午饭",
+      "hanzi": "午饭",
+      "variants": [],
+      "pinyin": "wǔfàn",
+      "traditional": "午飯"
+    },
+    {
+      "id": "w384",
+      "officialNo": 384,
+      "official": "西",
+      "hanzi": "西",
+      "variants": [],
+      "pinyin": "xī",
+      "traditional": null
+    },
+    {
+      "id": "w385",
+      "officialNo": 385,
+      "official": "西边",
+      "hanzi": "西边",
+      "variants": [],
+      "pinyin": "xībian",
+      "traditional": "西邊"
+    },
+    {
+      "id": "w386",
+      "officialNo": 386,
+      "official": "洗",
+      "hanzi": "洗",
+      "variants": [],
+      "pinyin": "xǐ",
+      "traditional": null
+    },
+    {
+      "id": "w387",
+      "officialNo": 387,
+      "official": "洗手间",
+      "hanzi": "洗手间",
+      "variants": [],
+      "pinyin": "xǐshǒujiān",
+      "traditional": "洗手間"
+    },
+    {
+      "id": "w388",
+      "officialNo": 388,
+      "official": "喜欢",
+      "hanzi": "喜欢",
+      "variants": [],
+      "pinyin": "xǐhuan",
+      "traditional": "喜歡"
+    },
+    {
+      "id": "w389",
+      "officialNo": 389,
+      "official": "下（名、动）",
+      "hanzi": "下",
+      "variants": [],
+      "pinyin": "xià",
+      "traditional": null
+    },
+    {
+      "id": "w390",
+      "officialNo": 390,
+      "official": "下班",
+      "hanzi": "下班",
+      "variants": [],
+      "pinyin": "xiàbān",
+      "traditional": null
+    },
+    {
+      "id": "w391",
+      "officialNo": 391,
+      "official": "下边",
+      "hanzi": "下边",
+      "variants": [],
+      "pinyin": "xiàbian",
+      "traditional": "下邊"
+    },
+    {
+      "id": "w392",
+      "officialNo": 392,
+      "official": "下车",
+      "hanzi": "下车",
+      "variants": [],
+      "pinyin": "xiàchē",
+      "traditional": "下車"
+    },
+    {
+      "id": "w393",
+      "officialNo": 393,
+      "official": "下次",
+      "hanzi": "下次",
+      "variants": [],
+      "pinyin": "xiàcì",
+      "traditional": null
+    },
+    {
+      "id": "w394",
+      "officialNo": 394,
+      "official": "下课",
+      "hanzi": "下课",
+      "variants": [],
+      "pinyin": "xiàkè",
+      "traditional": "下課"
+    },
+    {
+      "id": "w395",
+      "officialNo": 395,
+      "official": "下午",
+      "hanzi": "下午",
+      "variants": [],
+      "pinyin": "xiàwǔ",
+      "traditional": null
+    },
+    {
+      "id": "w396",
+      "officialNo": 396,
+      "official": "下雨",
+      "hanzi": "下雨",
+      "variants": [],
+      "pinyin": "xiàyǔ",
+      "traditional": null
+    },
+    {
+      "id": "w397",
+      "officialNo": 397,
+      "official": "先",
+      "hanzi": "先",
+      "variants": [],
+      "pinyin": "xiān",
+      "traditional": null
+    },
+    {
+      "id": "w398",
+      "officialNo": 398,
+      "official": "先生",
+      "hanzi": "先生",
+      "variants": [],
+      "pinyin": "xiānsheng",
+      "traditional": null
+    },
+    {
+      "id": "w399",
+      "officialNo": 399,
+      "official": "现在",
+      "hanzi": "现在",
+      "variants": [],
+      "pinyin": "xiànzài",
+      "traditional": "現在"
+    },
+    {
+      "id": "w400",
+      "officialNo": 400,
+      "official": "想",
+      "hanzi": "想",
+      "variants": [],
+      "pinyin": "xiǎng",
+      "traditional": null
+    },
+    {
+      "id": "w401",
+      "officialNo": 401,
+      "official": "小",
+      "hanzi": "小",
+      "variants": [],
+      "pinyin": "xiǎo",
+      "traditional": null
+    },
+    {
+      "id": "w402",
+      "officialNo": 402,
+      "official": "小孩儿",
+      "hanzi": "小孩儿",
+      "variants": [],
+      "pinyin": "xiǎoháir",
+      "traditional": "小孩兒"
+    },
+    {
+      "id": "w403",
+      "officialNo": 403,
+      "official": "小姐",
+      "hanzi": "小姐",
+      "variants": [],
+      "pinyin": "xiǎojie",
+      "traditional": null
+    },
+    {
+      "id": "w404",
+      "officialNo": 404,
+      "official": "小朋友",
+      "hanzi": "小朋友",
+      "variants": [],
+      "pinyin": "xiǎopéngyǒu",
+      "traditional": null
+    },
+    {
+      "id": "w405",
+      "officialNo": 405,
+      "official": "小时",
+      "hanzi": "小时",
+      "variants": [],
+      "pinyin": "xiǎoshí",
+      "traditional": "小時"
+    },
+    {
+      "id": "w406",
+      "officialNo": 406,
+      "official": "小学",
+      "hanzi": "小学",
+      "variants": [],
+      "pinyin": "xiǎoxué",
+      "traditional": "小學"
+    },
+    {
+      "id": "w407",
+      "officialNo": 407,
+      "official": "小学生",
+      "hanzi": "小学生",
+      "variants": [],
+      "pinyin": "xiǎoxuéshēng",
+      "traditional": "小學生"
+    },
+    {
+      "id": "w408",
+      "officialNo": 408,
+      "official": "笑",
+      "hanzi": "笑",
+      "variants": [],
+      "pinyin": "xiào",
+      "traditional": null
+    },
+    {
+      "id": "w409",
+      "officialNo": 409,
+      "official": "写",
+      "hanzi": "写",
+      "variants": [],
+      "pinyin": "xiě",
+      "traditional": "寫"
+    },
+    {
+      "id": "w410",
+      "officialNo": 410,
+      "official": "谢谢",
+      "hanzi": "谢谢",
+      "variants": [],
+      "pinyin": "xièxie",
+      "traditional": "謝謝"
+    },
+    {
+      "id": "w411",
+      "officialNo": 411,
+      "official": "新",
+      "hanzi": "新",
+      "variants": [],
+      "pinyin": "xīn",
+      "traditional": null
+    },
+    {
+      "id": "w412",
+      "officialNo": 412,
+      "official": "新年",
+      "hanzi": "新年",
+      "variants": [],
+      "pinyin": "xīnnián",
+      "traditional": null
+    },
+    {
+      "id": "w413",
+      "officialNo": 413,
+      "official": "星期",
+      "hanzi": "星期",
+      "variants": [],
+      "pinyin": "xīngqī",
+      "traditional": null
+    },
+    {
+      "id": "w414",
+      "officialNo": 414,
+      "official": "星期日",
+      "hanzi": "星期日",
+      "variants": [],
+      "pinyin": "xīngqīrì",
+      "traditional": null
+    },
+    {
+      "id": "w415",
+      "officialNo": 415,
+      "official": "星期天",
+      "hanzi": "星期天",
+      "variants": [],
+      "pinyin": "xīngqītiān",
+      "traditional": null
+    },
+    {
+      "id": "w416",
+      "officialNo": 416,
+      "official": "行",
+      "hanzi": "行",
+      "variants": [],
+      "pinyin": "xíng",
+      "traditional": null
+    },
+    {
+      "id": "w417",
+      "officialNo": 417,
+      "official": "休息",
+      "hanzi": "休息",
+      "variants": [],
+      "pinyin": "xiūxi",
+      "traditional": null
+    },
+    {
+      "id": "w418",
+      "officialNo": 418,
+      "official": "学",
+      "hanzi": "学",
+      "variants": [],
+      "pinyin": "xué",
+      "traditional": "學"
+    },
+    {
+      "id": "w419",
+      "officialNo": 419,
+      "official": "学生",
+      "hanzi": "学生",
+      "variants": [],
+      "pinyin": "xuésheng",
+      "traditional": "學生"
+    },
+    {
+      "id": "w420",
+      "officialNo": 420,
+      "official": "学习",
+      "hanzi": "学习",
+      "variants": [],
+      "pinyin": "xuéxí",
+      "traditional": "學習"
+    },
+    {
+      "id": "w421",
+      "officialNo": 421,
+      "official": "学校",
+      "hanzi": "学校",
+      "variants": [],
+      "pinyin": "xuéxiào",
+      "traditional": "學校"
+    },
+    {
+      "id": "w422",
+      "officialNo": 422,
+      "official": "学院",
+      "hanzi": "学院",
+      "variants": [],
+      "pinyin": "xuéyuàn",
+      "traditional": "學院"
+    },
+    {
+      "id": "w423",
+      "officialNo": 423,
+      "official": "要（动）",
+      "hanzi": "要",
+      "variants": [],
+      "pinyin": "yào",
+      "traditional": null
+    },
+    {
+      "id": "w424",
+      "officialNo": 424,
+      "official": "爷爷",
+      "hanzi": "爷爷",
+      "variants": [],
+      "pinyin": "yéye",
+      "traditional": "爺爺"
+    },
+    {
+      "id": "w425",
+      "officialNo": 425,
+      "official": "也",
+      "hanzi": "也",
+      "variants": [],
+      "pinyin": "yě",
+      "traditional": null
+    },
+    {
+      "id": "w426",
+      "officialNo": 426,
+      "official": "页",
+      "hanzi": "页",
+      "variants": [],
+      "pinyin": "yè",
+      "traditional": "頁"
+    },
+    {
+      "id": "w427",
+      "officialNo": 427,
+      "official": "一",
+      "hanzi": "一",
+      "variants": [],
+      "pinyin": "yī",
+      "traditional": null
+    },
+    {
+      "id": "w428",
+      "officialNo": 428,
+      "official": "衣服",
+      "hanzi": "衣服",
+      "variants": [],
+      "pinyin": "yīfu",
+      "traditional": null
+    },
+    {
+      "id": "w429",
+      "officialNo": 429,
+      "official": "医生",
+      "hanzi": "医生",
+      "variants": [],
+      "pinyin": "yīshēng",
+      "traditional": "醫生"
+    },
+    {
+      "id": "w430",
+      "officialNo": 430,
+      "official": "医院",
+      "hanzi": "医院",
+      "variants": [],
+      "pinyin": "yīyuàn",
+      "traditional": "醫院"
+    },
+    {
+      "id": "w431",
+      "officialNo": 431,
+      "official": "一半",
+      "hanzi": "一半",
+      "variants": [],
+      "pinyin": "yībàn",
+      "traditional": null
+    },
+    {
+      "id": "w432",
+      "officialNo": 432,
+      "official": "一会儿",
+      "hanzi": "一会儿",
+      "variants": [],
+      "pinyin": "yīhuìr",
+      "traditional": "一會兒"
+    },
+    {
+      "id": "w433",
+      "officialNo": 433,
+      "official": "一块儿",
+      "hanzi": "一块儿",
+      "variants": [],
+      "pinyin": "yīkuàir",
+      "traditional": "一塊兒"
+    },
+    {
+      "id": "w434",
+      "officialNo": 434,
+      "official": "一下儿",
+      "hanzi": "一下儿",
+      "variants": [],
+      "pinyin": "yīxiàr",
+      "traditional": "一下兒"
+    },
+    {
+      "id": "w435",
+      "officialNo": 435,
+      "official": "一样",
+      "hanzi": "一样",
+      "variants": [],
+      "pinyin": "yīyàng",
+      "traditional": "一樣"
+    },
+    {
+      "id": "w436",
+      "officialNo": 436,
+      "official": "一边",
+      "hanzi": "一边",
+      "variants": [],
+      "pinyin": "yībiān",
+      "traditional": "一邊"
+    },
+    {
+      "id": "w437",
+      "officialNo": 437,
+      "official": "一点儿",
+      "hanzi": "一点儿",
+      "variants": [],
+      "pinyin": "yīdiǎnr",
+      "traditional": "一點兒"
+    },
+    {
+      "id": "w438",
+      "officialNo": 438,
+      "official": "一起",
+      "hanzi": "一起",
+      "variants": [],
+      "pinyin": "yīqǐ",
+      "traditional": null
+    },
+    {
+      "id": "w439",
+      "officialNo": 439,
+      "official": "一些",
+      "hanzi": "一些",
+      "variants": [],
+      "pinyin": "yīxiē",
+      "traditional": null
+    },
+    {
+      "id": "w440",
+      "officialNo": 440,
+      "official": "用",
+      "hanzi": "用",
+      "variants": [],
+      "pinyin": "yòng",
+      "traditional": null
+    },
+    {
+      "id": "w441",
+      "officialNo": 441,
+      "official": "有",
+      "hanzi": "有",
+      "variants": [],
+      "pinyin": "yǒu",
+      "traditional": null
+    },
+    {
+      "id": "w442",
+      "officialNo": 442,
+      "official": "有的",
+      "hanzi": "有的",
+      "variants": [],
+      "pinyin": "yǒude",
+      "traditional": null
+    },
+    {
+      "id": "w443",
+      "officialNo": 443,
+      "official": "有名",
+      "hanzi": "有名",
+      "variants": [],
+      "pinyin": "yǒumíng",
+      "traditional": null
+    },
+    {
+      "id": "w444",
+      "officialNo": 444,
+      "official": "有时候｜有时",
+      "hanzi": "有时候",
+      "variants": [
+        "有时"
+      ],
+      "pinyin": "yǒushíhou",
+      "traditional": "有時候"
+    },
+    {
+      "id": "w445",
+      "officialNo": 445,
+      "official": "有（一）些",
+      "hanzi": "有些",
+      "variants": [],
+      "pinyin": "yǒuxiē",
+      "traditional": null
+    },
+    {
+      "id": "w446",
+      "officialNo": 446,
+      "official": "有用",
+      "hanzi": "有用",
+      "variants": [],
+      "pinyin": "yǒuyòng",
+      "traditional": null
+    },
+    {
+      "id": "w447",
+      "officialNo": 447,
+      "official": "右",
+      "hanzi": "右",
+      "variants": [],
+      "pinyin": "yòu",
+      "traditional": null
+    },
+    {
+      "id": "w448",
+      "officialNo": 448,
+      "official": "右边",
+      "hanzi": "右边",
+      "variants": [],
+      "pinyin": "yòubian",
+      "traditional": "右邊"
+    },
+    {
+      "id": "w449",
+      "officialNo": 449,
+      "official": "雨",
+      "hanzi": "雨",
+      "variants": [],
+      "pinyin": "yǔ",
+      "traditional": null
+    },
+    {
+      "id": "w450",
+      "officialNo": 450,
+      "official": "元",
+      "hanzi": "元",
+      "variants": [],
+      "pinyin": "yuán",
+      "traditional": null
+    },
+    {
+      "id": "w451",
+      "officialNo": 451,
+      "official": "远",
+      "hanzi": "远",
+      "variants": [],
+      "pinyin": "yuǎn",
+      "traditional": "遠"
+    },
+    {
+      "id": "w452",
+      "officialNo": 452,
+      "official": "月",
+      "hanzi": "月",
+      "variants": [],
+      "pinyin": "yuè",
+      "traditional": null
+    },
+    {
+      "id": "w453",
+      "officialNo": 453,
+      "official": "再",
+      "hanzi": "再",
+      "variants": [],
+      "pinyin": "zài",
+      "traditional": null
+    },
+    {
+      "id": "w454",
+      "officialNo": 454,
+      "official": "再见",
+      "hanzi": "再见",
+      "variants": [],
+      "pinyin": "zàijiàn",
+      "traditional": "再見"
+    },
+    {
+      "id": "w455",
+      "officialNo": 455,
+      "official": "在",
+      "hanzi": "在",
+      "variants": [],
+      "pinyin": "zài",
+      "traditional": null
+    },
+    {
+      "id": "w456",
+      "officialNo": 456,
+      "official": "在家",
+      "hanzi": "在家",
+      "variants": [],
+      "pinyin": "zàijiā",
+      "traditional": null
+    },
+    {
+      "id": "w457",
+      "officialNo": 457,
+      "official": "早",
+      "hanzi": "早",
+      "variants": [],
+      "pinyin": "zǎo",
+      "traditional": null
+    },
+    {
+      "id": "w458",
+      "officialNo": 458,
+      "official": "早饭",
+      "hanzi": "早饭",
+      "variants": [],
+      "pinyin": "zǎofàn",
+      "traditional": "早飯"
+    },
+    {
+      "id": "w459",
+      "officialNo": 459,
+      "official": "早上",
+      "hanzi": "早上",
+      "variants": [],
+      "pinyin": "zǎoshang",
+      "traditional": null
+    },
+    {
+      "id": "w460",
+      "officialNo": 460,
+      "official": "怎么",
+      "hanzi": "怎么",
+      "variants": [],
+      "pinyin": "zěnme",
+      "traditional": "怎麼"
+    },
+    {
+      "id": "w461",
+      "officialNo": 461,
+      "official": "站（名）",
+      "hanzi": "站",
+      "variants": [],
+      "pinyin": "zhàn",
+      "traditional": null
+    },
+    {
+      "id": "w462",
+      "officialNo": 462,
+      "official": "找",
+      "hanzi": "找",
+      "variants": [],
+      "pinyin": "zhǎo",
+      "traditional": null
+    },
+    {
+      "id": "w463",
+      "officialNo": 463,
+      "official": "找到",
+      "hanzi": "找到",
+      "variants": [],
+      "pinyin": "zhǎodào",
+      "traditional": null
+    },
+    {
+      "id": "w464",
+      "officialNo": 464,
+      "official": "这",
+      "hanzi": "这",
+      "variants": [],
+      "pinyin": "zhè",
+      "traditional": "這"
+    },
+    {
+      "id": "w465",
+      "officialNo": 465,
+      "official": "这边",
+      "hanzi": "这边",
+      "variants": [],
+      "pinyin": "zhèbian",
+      "traditional": "這邊"
+    },
+    {
+      "id": "w466",
+      "officialNo": 466,
+      "official": "这里",
+      "hanzi": "这里",
+      "variants": [],
+      "pinyin": "zhèlǐ",
+      "traditional": "這裡"
+    },
+    {
+      "id": "w467",
+      "officialNo": 467,
+      "official": "这儿",
+      "hanzi": "这儿",
+      "variants": [],
+      "pinyin": "zhèr",
+      "traditional": "這兒"
+    },
+    {
+      "id": "w468",
+      "officialNo": 468,
+      "official": "这些",
+      "hanzi": "这些",
+      "variants": [],
+      "pinyin": "zhèxiē",
+      "traditional": "這些"
+    },
+    {
+      "id": "w469",
+      "officialNo": 469,
+      "official": "着",
+      "hanzi": "着",
+      "variants": [],
+      "pinyin": "zhe",
+      "traditional": "著"
+    },
+    {
+      "id": "w470",
+      "officialNo": 470,
+      "official": "真",
+      "hanzi": "真",
+      "variants": [],
+      "pinyin": "zhēn",
+      "traditional": null
+    },
+    {
+      "id": "w471",
+      "officialNo": 471,
+      "official": "真的",
+      "hanzi": "真的",
+      "variants": [],
+      "pinyin": "zhēnde",
+      "traditional": null
+    },
+    {
+      "id": "w472",
+      "officialNo": 472,
+      "official": "正（副）",
+      "hanzi": "正",
+      "variants": [],
+      "pinyin": "zhèng",
+      "traditional": null
+    },
+    {
+      "id": "w473",
+      "officialNo": 473,
+      "official": "正在",
+      "hanzi": "正在",
+      "variants": [],
+      "pinyin": "zhèngzài",
+      "traditional": null
+    },
+    {
+      "id": "w474",
+      "officialNo": 474,
+      "official": "知道",
+      "hanzi": "知道",
+      "variants": [],
+      "pinyin": "zhīdào",
+      "traditional": null
+    },
+    {
+      "id": "w475",
+      "officialNo": 475,
+      "official": "知识",
+      "hanzi": "知识",
+      "variants": [],
+      "pinyin": "zhīshi",
+      "traditional": "知識"
+    },
+    {
+      "id": "w476",
+      "officialNo": 476,
+      "official": "中",
+      "hanzi": "中",
+      "variants": [],
+      "pinyin": "zhōng",
+      "traditional": null
+    },
+    {
+      "id": "w477",
+      "officialNo": 477,
+      "official": "中国",
+      "hanzi": "中国",
+      "variants": [],
+      "pinyin": "Zhōngguó",
+      "traditional": "中國"
+    },
+    {
+      "id": "w478",
+      "officialNo": 478,
+      "official": "中间",
+      "hanzi": "中间",
+      "variants": [],
+      "pinyin": "zhōngjiān",
+      "traditional": "中間"
+    },
+    {
+      "id": "w479",
+      "officialNo": 479,
+      "official": "中文",
+      "hanzi": "中文",
+      "variants": [],
+      "pinyin": "Zhōngwén",
+      "traditional": null
+    },
+    {
+      "id": "w480",
+      "officialNo": 480,
+      "official": "中午",
+      "hanzi": "中午",
+      "variants": [],
+      "pinyin": "zhōngwǔ",
+      "traditional": null
+    },
+    {
+      "id": "w481",
+      "officialNo": 481,
+      "official": "中学",
+      "hanzi": "中学",
+      "variants": [],
+      "pinyin": "zhōngxué",
+      "traditional": "中學"
+    },
+    {
+      "id": "w482",
+      "officialNo": 482,
+      "official": "中学生",
+      "hanzi": "中学生",
+      "variants": [],
+      "pinyin": "zhōngxuéshēng",
+      "traditional": "中學生"
+    },
+    {
+      "id": "w483",
+      "officialNo": 483,
+      "official": "重",
+      "hanzi": "重",
+      "variants": [],
+      "pinyin": "zhòng",
+      "traditional": null
+    },
+    {
+      "id": "w484",
+      "officialNo": 484,
+      "official": "重要",
+      "hanzi": "重要",
+      "variants": [],
+      "pinyin": "zhòngyào",
+      "traditional": null
+    },
+    {
+      "id": "w485",
+      "officialNo": 485,
+      "official": "住",
+      "hanzi": "住",
+      "variants": [],
+      "pinyin": "zhù",
+      "traditional": null
+    },
+    {
+      "id": "w486",
+      "officialNo": 486,
+      "official": "准备",
+      "hanzi": "准备",
+      "variants": [],
+      "pinyin": "zhǔnbèi",
+      "traditional": "準備"
+    },
+    {
+      "id": "w487",
+      "officialNo": 487,
+      "official": "桌子",
+      "hanzi": "桌子",
+      "variants": [],
+      "pinyin": "zhuōzi",
+      "traditional": null
+    },
+    {
+      "id": "w488",
+      "officialNo": 488,
+      "official": "字",
+      "hanzi": "字",
+      "variants": [],
+      "pinyin": "zì",
+      "traditional": null
+    },
+    {
+      "id": "w489",
+      "officialNo": 489,
+      "official": "子（桌子）",
+      "hanzi": "子",
+      "variants": [],
+      "pinyin": "zi",
+      "traditional": null
+    },
+    {
+      "id": "w490",
+      "officialNo": 490,
+      "official": "走",
+      "hanzi": "走",
+      "variants": [],
+      "pinyin": "zǒu",
+      "traditional": null
+    },
+    {
+      "id": "w491",
+      "officialNo": 491,
+      "official": "走路",
+      "hanzi": "走路",
+      "variants": [],
+      "pinyin": "zǒulù",
+      "traditional": null
+    },
+    {
+      "id": "w492",
+      "officialNo": 492,
+      "official": "最",
+      "hanzi": "最",
+      "variants": [],
+      "pinyin": "zuì",
+      "traditional": null
+    },
+    {
+      "id": "w493",
+      "officialNo": 493,
+      "official": "最好",
+      "hanzi": "最好",
+      "variants": [],
+      "pinyin": "zuìhǎo",
+      "traditional": null
+    },
+    {
+      "id": "w494",
+      "officialNo": 494,
+      "official": "最后",
+      "hanzi": "最后",
+      "variants": [],
+      "pinyin": "zuìhòu",
+      "traditional": "最後"
+    },
+    {
+      "id": "w495",
+      "officialNo": 495,
+      "official": "昨天",
+      "hanzi": "昨天",
+      "variants": [],
+      "pinyin": "zuótiān",
+      "traditional": null
+    },
+    {
+      "id": "w496",
+      "officialNo": 496,
+      "official": "左",
+      "hanzi": "左",
+      "variants": [],
+      "pinyin": "zuǒ",
+      "traditional": null
+    },
+    {
+      "id": "w497",
+      "officialNo": 497,
+      "official": "左边",
+      "hanzi": "左边",
+      "variants": [],
+      "pinyin": "zuǒbian",
+      "traditional": "左邊"
+    },
+    {
+      "id": "w498",
+      "officialNo": 498,
+      "official": "坐",
+      "hanzi": "坐",
+      "variants": [],
+      "pinyin": "zuò",
+      "traditional": null
+    },
+    {
+      "id": "w499",
+      "officialNo": 499,
+      "official": "坐下",
+      "hanzi": "坐下",
+      "variants": [],
+      "pinyin": "zuòxia",
+      "traditional": null
+    },
+    {
+      "id": "w500",
+      "officialNo": 500,
+      "official": "做",
+      "hanzi": "做",
+      "variants": [],
+      "pinyin": "zuò",
+      "traditional": null
+    }
+  ]
+}

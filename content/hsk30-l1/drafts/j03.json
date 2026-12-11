@@ -1,0 +1,545 @@
+{
+  "lessons": {
+    "j03-v1": {
+      "title": "Hôm nay, ngày mai, hôm qua",
+      "titleEn": "Today, tomorrow, yesterday"
+    },
+    "j03-v2": {
+      "title": "Tuần, thứ và ngày sinh",
+      "titleEn": "Weeks, days and birthdays"
+    },
+    "j03-v3": {
+      "title": "Mấy giờ rồi?",
+      "titleEn": "What time is it?"
+    },
+    "j03-v4": {
+      "title": "Sáng, trưa, chiều, tối",
+      "titleEn": "Morning, noon, afternoon, evening"
+    },
+    "j03-v5": {
+      "title": "Năm nay, năm ngoái, năm mới",
+      "titleEn": "This year, last year, new year"
+    },
+    "j03-v6": {
+      "title": "Ngay, thường, đôi khi",
+      "titleEn": "Soon, often, sometimes"
+    },
+    "j03-v7": {
+      "title": "Lần trước, lần sau, đang, rồi",
+      "titleEn": "Last time, next time, ongoing, done"
+    }
+  },
+  "words": {
+    "w181": {
+      "meaningVi": "hôm nay",
+      "meaningEn": "today",
+      "example": {
+        "zh": "今天你高兴吗？",
+        "pinyin": "Jīntiān nǐ gāoxìng ma?",
+        "vi": "Hôm nay bạn có vui không?",
+        "en": "Are you happy today?"
+      }
+    },
+    "w248": {
+      "meaningVi": "ngày mai",
+      "meaningEn": "tomorrow",
+      "example": {
+        "zh": "明天我们见面。",
+        "pinyin": "Míngtiān wǒmen jiànmiàn.",
+        "vi": "Ngày mai chúng ta gặp nhau.",
+        "en": "We will meet tomorrow."
+      }
+    },
+    "w495": {
+      "meaningVi": "hôm qua",
+      "meaningEn": "yesterday",
+      "example": {
+        "zh": "昨天我很高兴。",
+        "pinyin": "Zuótiān wǒ hěn gāoxìng.",
+        "vi": "Hôm qua tôi rất vui.",
+        "en": "I was very happy yesterday."
+      }
+    },
+    "w359": {
+      "meaningVi": "ngày",
+      "meaningEn": "day",
+      "note": "天 vừa là \"ngày\" vừa là \"trời\"; sau số đếm dùng trực tiếp: 三天 (ba ngày).",
+      "example": {
+        "zh": "这几天你好吗？",
+        "pinyin": "Zhè jǐ tiān nǐ hǎo ma?",
+        "vi": "Mấy hôm nay bạn khỏe không?",
+        "en": "How have you been these past few days?"
+      }
+    },
+    "w273": {
+      "meaningVi": "năm",
+      "meaningEn": "year",
+      "example": {
+        "zh": "一年有十二个月。",
+        "pinyin": "Yì nián yǒu shí'èr gè yuè.",
+        "vi": "Một năm có mười hai tháng.",
+        "en": "A year has twelve months."
+      }
+    },
+    "w452": {
+      "meaningVi": "tháng",
+      "meaningEn": "month",
+      "note": "Tiếng Trung nói tháng trước, ngày sau: 几月几号.",
+      "example": {
+        "zh": "今天几月几号？",
+        "pinyin": "Jīntiān jǐ yuè jǐ hào?",
+        "vi": "Hôm nay là ngày mấy tháng mấy?",
+        "en": "What is the date today?"
+      }
+    },
+    "w308": {
+      "meaningVi": "ngày (trong ngày tháng)",
+      "meaningEn": "day of the month",
+      "note": "日 dùng trong văn viết; khi nói thường dùng 号.",
+      "example": {
+        "zh": "今天是八月九日。",
+        "pinyin": "Jīntiān shì bā yuè jiǔ rì.",
+        "vi": "Hôm nay là ngày 9 tháng 8.",
+        "en": "Today is August 9th."
+      }
+    },
+    "w413": {
+      "meaningVi": "tuần, thứ",
+      "meaningEn": "week; day of the week",
+      "note": "Thứ trong tuần: 星期 + số (星期一 là thứ Hai, ... 星期六 là thứ Bảy).",
+      "example": {
+        "zh": "今天星期几？",
+        "pinyin": "Jīntiān xīngqī jǐ?",
+        "vi": "Hôm nay là thứ mấy?",
+        "en": "What day of the week is it today?"
+      }
+    },
+    "w414": {
+      "meaningVi": "chủ nhật",
+      "meaningEn": "Sunday",
+      "note": "Cùng nghĩa với 星期天; 星期日 hơi trang trọng hơn.",
+      "example": {
+        "zh": "星期日我们见面。",
+        "pinyin": "Xīngqīrì wǒmen jiànmiàn.",
+        "vi": "Chủ nhật chúng ta gặp nhau.",
+        "en": "We will meet on Sunday."
+      }
+    },
+    "w415": {
+      "meaningVi": "chủ nhật",
+      "meaningEn": "Sunday",
+      "note": "Cách nói thường ngày của 星期日.",
+      "example": {
+        "zh": "星期天你高兴吗？",
+        "pinyin": "Xīngqītiān nǐ gāoxìng ma?",
+        "vi": "Chủ nhật bạn có vui không?",
+        "en": "Are you happy on Sunday?"
+      }
+    },
+    "w293": {
+      "meaningVi": "hôm kia",
+      "meaningEn": "the day before yesterday",
+      "example": {
+        "zh": "前天我没有见他。",
+        "pinyin": "Qiántiān wǒ méiyǒu jiàn tā.",
+        "vi": "Hôm kia tôi không gặp anh ấy.",
+        "en": "I did not see him the day before yesterday."
+      }
+    },
+    "w149": {
+      "meaningVi": "ngày kia",
+      "meaningEn": "the day after tomorrow",
+      "example": {
+        "zh": "后天是星期六。",
+        "pinyin": "Hòutiān shì xīngqīliù.",
+        "vi": "Ngày kia là thứ Bảy.",
+        "en": "The day after tomorrow is Saturday."
+      }
+    },
+    "w309": {
+      "meaningVi": "ngày tháng, thời hạn",
+      "meaningEn": "date",
+      "example": {
+        "zh": "今天是什么日期？",
+        "pinyin": "Jīntiān shì shénme rìqī?",
+        "vi": "Hôm nay là ngày bao nhiêu?",
+        "en": "What is today's date?"
+      }
+    },
+    "w331": {
+      "meaningVi": "sinh nhật",
+      "meaningEn": "birthday",
+      "example": {
+        "zh": "你生日是几月几号？",
+        "pinyin": "Nǐ shēngrì shì jǐ yuè jǐ hào?",
+        "vi": "Sinh nhật bạn là ngày mấy tháng mấy?",
+        "en": "When is your birthday?"
+      }
+    },
+    "w399": {
+      "meaningVi": "bây giờ, hiện nay",
+      "meaningEn": "now",
+      "example": {
+        "zh": "现在几点？",
+        "pinyin": "Xiànzài jǐ diǎn?",
+        "vi": "Bây giờ là mấy giờ?",
+        "en": "What time is it now?"
+      }
+    },
+    "w076": {
+      "meaningVi": "giờ (đồng hồ)",
+      "meaningEn": "o'clock",
+      "note": "Nói giờ: số + 点, ví dụ 八点 (8 giờ).",
+      "example": {
+        "zh": "现在八点。",
+        "pinyin": "Xiànzài bā diǎn.",
+        "vi": "Bây giờ là tám giờ.",
+        "en": "It is eight o'clock now."
+      }
+    },
+    "w109": {
+      "meaningVi": "phút",
+      "meaningEn": "minute",
+      "note": "Ở cấp 1 chỉ học 分 với nghĩa \"phút\" (và lượng từ liên quan).",
+      "example": {
+        "zh": "现在八点五十分。",
+        "pinyin": "Xiànzài bā diǎn wǔshí fēn.",
+        "vi": "Bây giờ là 8 giờ 50 phút.",
+        "en": "It is eight fifty now."
+      }
+    },
+    "w405": {
+      "meaningVi": "giờ, tiếng (khoảng thời gian)",
+      "meaningEn": "hour",
+      "note": "小时 chỉ độ dài thời gian; 点 chỉ giờ trên đồng hồ.",
+      "example": {
+        "zh": "一天有二十四个小时。",
+        "pinyin": "Yì tiān yǒu èrshísì gè xiǎoshí.",
+        "vi": "Một ngày có hai mươi bốn tiếng.",
+        "en": "A day has twenty-four hours."
+      }
+    },
+    "w334": {
+      "meaningVi": "thời gian",
+      "meaningEn": "time",
+      "example": {
+        "zh": "你有时间吗？",
+        "pinyin": "Nǐ yǒu shíjiān ma?",
+        "vi": "Bạn có thời gian không?",
+        "en": "Do you have time?"
+      }
+    },
+    "w333": {
+      "meaningVi": "lúc, khi, thời điểm",
+      "meaningEn": "time; when",
+      "note": "什么时候 = khi nào.",
+      "example": {
+        "zh": "你什么时候去？",
+        "pinyin": "Nǐ shénme shíhou qù?",
+        "vi": "Khi nào bạn đi?",
+        "en": "When are you going?"
+      }
+    },
+    "w012": {
+      "meaningVi": "nửa ngày, rất lâu",
+      "meaningEn": "half a day; a long time",
+      "note": "Trong khẩu ngữ 半天 thường mang nghĩa \"rất lâu\".",
+      "example": {
+        "zh": "我叫了你半天。",
+        "pinyin": "Wǒ jiàole nǐ bàntiān.",
+        "vi": "Tôi gọi bạn mãi nửa ngày trời.",
+        "en": "I called you for ages."
+      }
+    },
+    "w459": {
+      "meaningVi": "buổi sáng sớm",
+      "meaningEn": "early morning",
+      "example": {
+        "zh": "早上好！",
+        "pinyin": "Zǎoshang hǎo!",
+        "vi": "Chào buổi sáng!",
+        "en": "Good morning!"
+      }
+    },
+    "w322": {
+      "meaningVi": "buổi sáng (khoảng 8-12 giờ)",
+      "meaningEn": "morning",
+      "example": {
+        "zh": "上午我去北京。",
+        "pinyin": "Shàngwǔ wǒ qù Běijīng.",
+        "vi": "Buổi sáng tôi đi Bắc Kinh.",
+        "en": "I am going to Beijing in the morning."
+      }
+    },
+    "w480": {
+      "meaningVi": "buổi trưa",
+      "meaningEn": "noon",
+      "example": {
+        "zh": "中午你在哪儿？",
+        "pinyin": "Zhōngwǔ nǐ zài nǎr?",
+        "vi": "Buổi trưa bạn ở đâu?",
+        "en": "Where are you at noon?"
+      }
+    },
+    "w395": {
+      "meaningVi": "buổi chiều",
+      "meaningEn": "afternoon",
+      "example": {
+        "zh": "下午我们见面吧。",
+        "pinyin": "Xiàwǔ wǒmen jiànmiàn ba.",
+        "vi": "Chiều nay chúng ta gặp nhau nhé.",
+        "en": "Let's meet in the afternoon."
+      }
+    },
+    "w374": {
+      "meaningVi": "buổi tối",
+      "meaningEn": "evening; night",
+      "example": {
+        "zh": "你晚上去哪儿？",
+        "pinyin": "Nǐ wǎnshang qù nǎr?",
+        "vi": "Buổi tối bạn đi đâu?",
+        "en": "Where are you going this evening?"
+      }
+    },
+    "w007": {
+      "meaningVi": "ban ngày",
+      "meaningEn": "daytime",
+      "example": {
+        "zh": "白天人很多。",
+        "pinyin": "Báitiān rén hěn duō.",
+        "vi": "Ban ngày người rất đông.",
+        "en": "There are many people in the daytime."
+      }
+    },
+    "w372": {
+      "meaningVi": "muộn, khuya",
+      "meaningEn": "late",
+      "example": {
+        "zh": "现在很晚了。",
+        "pinyin": "Xiànzài hěn wǎn le.",
+        "vi": "Bây giờ muộn rồi.",
+        "en": "It is very late now."
+      }
+    },
+    "w180": {
+      "meaningVi": "năm nay",
+      "meaningEn": "this year",
+      "example": {
+        "zh": "今年我十八岁。",
+        "pinyin": "Jīnnián wǒ shíbā suì.",
+        "vi": "Năm nay tôi mười tám tuổi.",
+        "en": "I am eighteen this year."
+      }
+    },
+    "w247": {
+      "meaningVi": "sang năm, năm sau",
+      "meaningEn": "next year",
+      "example": {
+        "zh": "明年我去北京。",
+        "pinyin": "Míngnián wǒ qù Běijīng.",
+        "vi": "Sang năm tôi đi Bắc Kinh.",
+        "en": "I will go to Beijing next year."
+      }
+    },
+    "w303": {
+      "meaningVi": "năm ngoái",
+      "meaningEn": "last year",
+      "note": "Chữ 去 ở đây nghĩa là \"vừa qua\"; khi đứng một mình 去 nghĩa là \"đi\".",
+      "example": {
+        "zh": "去年我在中国。",
+        "pinyin": "Qùnián wǒ zài Zhōngguó.",
+        "vi": "Năm ngoái tôi ở Trung Quốc.",
+        "en": "I was in China last year."
+      }
+    },
+    "w412": {
+      "meaningVi": "năm mới",
+      "meaningEn": "New Year",
+      "example": {
+        "zh": "新年好！",
+        "pinyin": "Xīnnián hǎo!",
+        "vi": "Chúc mừng năm mới!",
+        "en": "Happy New Year!"
+      }
+    },
+    "w011": {
+      "meaningVi": "nửa năm",
+      "meaningEn": "half a year",
+      "example": {
+        "zh": "我在北京半年了。",
+        "pinyin": "Wǒ zài Běijīng bànnián le.",
+        "vi": "Tôi ở Bắc Kinh nửa năm rồi.",
+        "en": "I have been in Beijing for half a year."
+      }
+    },
+    "w457": {
+      "meaningVi": "sớm; chào buổi sáng",
+      "meaningEn": "early; morning",
+      "note": "你早 / 早 là lời chào buổi sáng ngắn gọn.",
+      "example": {
+        "zh": "你早！",
+        "pinyin": "Nǐ zǎo!",
+        "vi": "Chào buổi sáng!",
+        "en": "Good morning!"
+      }
+    },
+    "w397": {
+      "meaningVi": "trước, trước tiên",
+      "meaningEn": "first; before",
+      "example": {
+        "zh": "你先去吧。",
+        "pinyin": "Nǐ xiān qù ba.",
+        "vi": "Bạn đi trước đi.",
+        "en": "You go first."
+      }
+    },
+    "w226": {
+      "meaningVi": "ngay, lập tức",
+      "meaningEn": "right away",
+      "example": {
+        "zh": "我马上去。",
+        "pinyin": "Wǒ mǎshàng qù.",
+        "vi": "Tôi đi ngay.",
+        "en": "I will go right away."
+      }
+    },
+    "w432": {
+      "meaningVi": "một lát, lát nữa",
+      "meaningEn": "a moment; in a while",
+      "example": {
+        "zh": "我们一会儿见！",
+        "pinyin": "Wǒmen yíhuìr jiàn!",
+        "vi": "Lát nữa gặp nhé!",
+        "en": "See you in a bit!"
+      }
+    },
+    "w038": {
+      "meaningVi": "thường, hay",
+      "meaningEn": "often",
+      "note": "常 đặt trước động từ.",
+      "example": {
+        "zh": "我常去北京。",
+        "pinyin": "Wǒ cháng qù Běijīng.",
+        "vi": "Tôi hay đi Bắc Kinh.",
+        "en": "I often go to Beijing."
+      }
+    },
+    "w039": {
+      "meaningVi": "thường xuyên",
+      "meaningEn": "often; frequently",
+      "example": {
+        "zh": "我常常见他。",
+        "pinyin": "Wǒ chángcháng jiàn tā.",
+        "vi": "Tôi thường xuyên gặp anh ấy.",
+        "en": "I often see him."
+      }
+    },
+    "w444": {
+      "meaningVi": "đôi khi, có lúc",
+      "meaningEn": "sometimes",
+      "note": "Có thể rút gọn thành 有时.",
+      "example": {
+        "zh": "我有时候去北京。",
+        "pinyin": "Wǒ yǒu shíhou qù Běijīng.",
+        "vi": "Đôi khi tôi đi Bắc Kinh.",
+        "en": "I sometimes go to Beijing."
+      }
+    },
+    "w453": {
+      "meaningVi": "lại, rồi mới",
+      "meaningEn": "again; then",
+      "note": "再 chỉ hành động chưa xảy ra: \"lại, rồi mới\". Hành động đã xảy ra dùng 又.",
+      "example": {
+        "zh": "你明天再去吧。",
+        "pinyin": "Nǐ míngtiān zài qù ba.",
+        "vi": "Để mai bạn hãy đi nhé.",
+        "en": "Go tomorrow instead."
+      }
+    },
+    "w186": {
+      "meaningVi": "thì, liền, đã",
+      "meaningEn": "then; as early as",
+      "note": "就 đứng sau mốc thời gian, nhấn mạnh sớm hoặc nhanh.",
+      "example": {
+        "zh": "我马上就去。",
+        "pinyin": "Wǒ mǎshàng jiù qù.",
+        "vi": "Tôi đi ngay đây.",
+        "en": "I am going right now."
+      }
+    },
+    "w319": {
+      "meaningVi": "lần trước",
+      "meaningEn": "last time",
+      "example": {
+        "zh": "上次我们在北京见面。",
+        "pinyin": "Shàngcì wǒmen zài Běijīng jiànmiàn.",
+        "vi": "Lần trước chúng ta gặp nhau ở Bắc Kinh.",
+        "en": "Last time we met in Beijing."
+      }
+    },
+    "w393": {
+      "meaningVi": "lần sau",
+      "meaningEn": "next time",
+      "example": {
+        "zh": "下次再见！",
+        "pinyin": "Xiàcì zài jiàn!",
+        "vi": "Lần sau gặp lại nhé!",
+        "en": "See you next time!"
+      }
+    },
+    "w494": {
+      "meaningVi": "cuối cùng",
+      "meaningEn": "finally; last",
+      "example": {
+        "zh": "最后他去了北京。",
+        "pinyin": "Zuìhòu tā qù le Běijīng.",
+        "vi": "Cuối cùng anh ấy đã đi Bắc Kinh.",
+        "en": "In the end he went to Beijing."
+      }
+    },
+    "w473": {
+      "meaningVi": "đang",
+      "meaningEn": "in the process of",
+      "note": "正在 + động từ: hành động đang diễn ra.",
+      "example": {
+        "zh": "他正在见朋友。",
+        "pinyin": "Tā zhèngzài jiàn péngyou.",
+        "vi": "Anh ấy đang gặp bạn.",
+        "en": "He is meeting a friend."
+      }
+    },
+    "w472": {
+      "meaningVi": "đang, vừa lúc",
+      "meaningEn": "just; right then",
+      "note": "正 là dạng ngắn của 正在; hay đi kèm 呢 cuối câu.",
+      "example": {
+        "zh": "老师正叫你呢。",
+        "pinyin": "Lǎoshī zhèng jiào nǐ ne.",
+        "vi": "Thầy đang gọi bạn đấy.",
+        "en": "The teacher is calling you right now."
+      }
+    },
+    "w469": {
+      "meaningVi": "trợ từ chỉ trạng thái đang tiếp diễn",
+      "meaningEn": "particle for ongoing state",
+      "note": "着 đặt sau động từ để chỉ trạng thái kéo dài: 坐着 (đang ngồi).",
+      "example": {
+        "zh": "你坐着，我去。",
+        "pinyin": "Nǐ zuòzhe, wǒ qù.",
+        "vi": "Bạn cứ ngồi, để tôi đi.",
+        "en": "You stay seated; I'll go."
+      }
+    },
+    "w210": {
+      "meaningVi": "trợ từ chỉ hành động đã xảy ra",
+      "meaningEn": "particle for completed action",
+      "note": "了 đặt sau động từ để báo hành động đã hoàn thành; 了 cuối câu báo sự thay đổi, ví dụ 很晚了.",
+      "example": {
+        "zh": "我昨天去北京了。",
+        "pinyin": "Wǒ zuótiān qù Běijīng le.",
+        "vi": "Hôm qua tôi đi Bắc Kinh rồi.",
+        "en": "I went to Beijing yesterday."
+      }
+    }
+  }
+}

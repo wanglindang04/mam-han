@@ -1,0 +1,551 @@
+{
+  "lessons": {
+    "j01-v1": {
+      "title": "Chào hỏi và cảm ơn",
+      "titleEn": "Greetings and thanks"
+    },
+    "j01-v2": {
+      "title": "Là, không là, ai",
+      "titleEn": "To be, not to be, who"
+    },
+    "j01-v3": {
+      "title": "Tên tuổi và làm quen",
+      "titleEn": "Names and getting acquainted"
+    },
+    "j01-v4": {
+      "title": "Chúng ta và bạn bè",
+      "titleEn": "We and friends"
+    },
+    "j01-v5": {
+      "title": "Xin lỗi, mời, nhờ",
+      "titleEn": "Sorry, please, no problem"
+    },
+    "j01-v6": {
+      "title": "Trung Quốc và các nước",
+      "titleEn": "China and other countries"
+    },
+    "j01-v7": {
+      "title": "Thầy cô, học sinh, gặp gỡ",
+      "titleEn": "Teachers, students, meeting"
+    }
+  },
+  "words": {
+    "w271": {
+      "meaningVi": "bạn, anh, chị (ngôi thứ hai)",
+      "meaningEn": "you",
+      "example": {
+        "zh": "你好吗？",
+        "pinyin": "Nǐ hǎo ma?",
+        "vi": "Bạn khỏe không?",
+        "en": "How are you?"
+      }
+    },
+    "w138": {
+      "meaningVi": "tốt, khỏe, hay",
+      "meaningEn": "good, well",
+      "note": "Làm vị ngữ thường có 很 đứng trước: 我很好.",
+      "example": {
+        "zh": "老师很好。",
+        "pinyin": "Lǎoshī hěn hǎo.",
+        "vi": "Thầy giáo rất tốt.",
+        "en": "The teacher is very good."
+      }
+    },
+    "w380": {
+      "meaningVi": "tôi, tớ, mình",
+      "meaningEn": "I, me",
+      "example": {
+        "zh": "我是学生。",
+        "pinyin": "Wǒ shì xuésheng.",
+        "vi": "Tôi là học sinh.",
+        "en": "I am a student."
+      }
+    },
+    "w274": {
+      "meaningVi": "ngài, ông, bà (lịch sự)",
+      "meaningEn": "you (polite)",
+      "note": "Dạng lịch sự của 你, dùng với người lớn tuổi hoặc cần tôn trọng.",
+      "example": {
+        "zh": "老师，您好！",
+        "pinyin": "Lǎoshī, nín hǎo!",
+        "vi": "Chào thầy ạ!",
+        "en": "Hello, teacher!"
+      }
+    },
+    "w454": {
+      "meaningVi": "tạm biệt, hẹn gặp lại",
+      "meaningEn": "goodbye, see you",
+      "example": {
+        "zh": "老师，再见！",
+        "pinyin": "Lǎoshī, zàijiàn!",
+        "vi": "Tạm biệt thầy ạ!",
+        "en": "Goodbye, teacher!"
+      }
+    },
+    "w410": {
+      "meaningVi": "cảm ơn",
+      "meaningEn": "thank you",
+      "note": "Chữ 谢 thứ hai đọc nhẹ.",
+      "example": {
+        "zh": "谢谢您！",
+        "pinyin": "Xièxie nín!",
+        "vi": "Cảm ơn ngài!",
+        "en": "Thank you!"
+      }
+    },
+    "w032": {
+      "meaningVi": "đừng khách sáo, không có gì",
+      "meaningEn": "you are welcome",
+      "note": "Đáp lại lời cảm ơn. 不 đọc bú vì đứng trước thanh 4.",
+      "example": {
+        "zh": "不客气！",
+        "pinyin": "Bú kèqi!",
+        "vi": "Không có gì!",
+        "en": "You are welcome!"
+      }
+    },
+    "w337": {
+      "meaningVi": "là",
+      "meaningEn": "to be",
+      "note": "Nối chủ ngữ với danh từ; không dùng trước tính từ.",
+      "example": {
+        "zh": "她是我老师。",
+        "pinyin": "Tā shì wǒ lǎoshī.",
+        "vi": "Cô ấy là giáo viên của tôi.",
+        "en": "She is my teacher."
+      }
+    },
+    "w034": {
+      "meaningVi": "không, chẳng",
+      "meaningEn": "not, no",
+      "note": "Đứng trước thanh 4 thì đọc bú (bú shì).",
+      "example": {
+        "zh": "我不是老师。",
+        "pinyin": "Wǒ bú shì lǎoshī.",
+        "vi": "Tôi không phải là giáo viên.",
+        "en": "I am not a teacher."
+      }
+    },
+    "w354": {
+      "meaningVi": "anh ấy, ông ấy, cậu ấy",
+      "meaningEn": "he, him",
+      "example": {
+        "zh": "他是我同学。",
+        "pinyin": "Tā shì wǒ tóngxué.",
+        "vi": "Anh ấy là bạn học của tôi.",
+        "en": "He is my classmate."
+      }
+    },
+    "w356": {
+      "meaningVi": "cô ấy, chị ấy, bà ấy",
+      "meaningEn": "she, her",
+      "note": "Phát âm giống 他, chỉ khác chữ viết.",
+      "example": {
+        "zh": "她是我朋友。",
+        "pinyin": "Tā shì wǒ péngyou.",
+        "vi": "Cô ấy là bạn của tôi.",
+        "en": "She is my friend."
+      }
+    },
+    "w305": {
+      "meaningVi": "người",
+      "meaningEn": "person, people",
+      "example": {
+        "zh": "他是好人。",
+        "pinyin": "Tā shì hǎo rén.",
+        "vi": "Anh ấy là người tốt.",
+        "en": "He is a good person."
+      }
+    },
+    "w325": {
+      "meaningVi": "ai",
+      "meaningEn": "who",
+      "example": {
+        "zh": "他是谁？",
+        "pinyin": "Tā shì shéi?",
+        "vi": "Anh ấy là ai?",
+        "en": "Who is he?"
+      }
+    },
+    "w227": {
+      "meaningVi": "trợ từ cuối câu hỏi có/không",
+      "meaningEn": "question particle (yes/no)",
+      "note": "Thêm 吗 vào cuối câu trần thuật để thành câu hỏi có/không.",
+      "example": {
+        "zh": "你是老师吗？",
+        "pinyin": "Nǐ shì lǎoshī ma?",
+        "vi": "Bạn là giáo viên à?",
+        "en": "Are you a teacher?"
+      }
+    },
+    "w176": {
+      "meaningVi": "gọi, tên là",
+      "meaningEn": "to call, to be called",
+      "note": "Cũng dùng để nói tên: 我叫… (tôi tên là…).",
+      "example": {
+        "zh": "老师叫你。",
+        "pinyin": "Lǎoshī jiào nǐ.",
+        "vi": "Thầy giáo gọi bạn.",
+        "en": "The teacher is calling you."
+      }
+    },
+    "w245": {
+      "meaningVi": "tên",
+      "meaningEn": "name",
+      "example": {
+        "zh": "请问，您叫什么名字？",
+        "pinyin": "Qǐngwèn, nín jiào shénme míngzi?",
+        "vi": "Xin hỏi, ngài tên là gì?",
+        "en": "Excuse me, what is your name?"
+      }
+    },
+    "w328": {
+      "meaningVi": "cái gì, gì",
+      "meaningEn": "what",
+      "note": "Từ để hỏi, đặt đúng vị trí của phần được hỏi, không đảo lên đầu câu.",
+      "example": {
+        "zh": "你叫什么名字？",
+        "pinyin": "Nǐ jiào shénme míngzi?",
+        "vi": "Bạn tên là gì?",
+        "en": "What is your name?"
+      }
+    },
+    "w269": {
+      "meaningVi": "trợ từ hỏi lại: còn… thì sao?",
+      "meaningEn": "particle: and you? what about?",
+      "note": "Dùng để hỏi lại cùng chủ đề vừa nói.",
+      "example": {
+        "zh": "我很好，你呢？",
+        "pinyin": "Wǒ hěn hǎo, nǐ ne?",
+        "vi": "Tôi rất khỏe, còn bạn?",
+        "en": "I am fine, and you?"
+      }
+    },
+    "w425": {
+      "meaningVi": "cũng",
+      "meaningEn": "also, too",
+      "note": "Đứng trước động từ, không đứng cuối câu.",
+      "example": {
+        "zh": "我也是学生。",
+        "pinyin": "Wǒ yě shì xuésheng.",
+        "vi": "Tôi cũng là học sinh.",
+        "en": "I am also a student."
+      }
+    },
+    "w146": {
+      "meaningVi": "rất",
+      "meaningEn": "very",
+      "note": "Đặt trước tính từ làm vị ngữ; nghĩa thường nhẹ.",
+      "example": {
+        "zh": "她很高兴。",
+        "pinyin": "Tā hěn gāoxìng.",
+        "vi": "Cô ấy rất vui.",
+        "en": "She is very happy."
+      }
+    },
+    "w306": {
+      "meaningVi": "quen biết, nhận ra",
+      "meaningEn": "to know (a person), to recognize",
+      "example": {
+        "zh": "我认识他。",
+        "pinyin": "Wǒ rènshi tā.",
+        "vi": "Tôi quen anh ấy.",
+        "en": "I know him."
+      }
+    },
+    "w241": {
+      "meaningVi": "hậu tố chỉ số nhiều (người)",
+      "meaningEn": "plural suffix for people",
+      "note": "Thêm sau danh từ chỉ người để chỉ số nhiều; không dùng với số đếm.",
+      "example": {
+        "zh": "朋友们，你们好！",
+        "pinyin": "Péngyoumen, nǐmen hǎo!",
+        "vi": "Các bạn ơi, chào các bạn!",
+        "en": "Hello, friends!"
+      }
+    },
+    "w381": {
+      "meaningVi": "chúng tôi, chúng ta",
+      "meaningEn": "we, us",
+      "example": {
+        "zh": "我们是朋友。",
+        "pinyin": "Wǒmen shì péngyou.",
+        "vi": "Chúng ta là bạn bè.",
+        "en": "We are friends."
+      }
+    },
+    "w272": {
+      "meaningVi": "các bạn, các anh chị",
+      "meaningEn": "you (plural)",
+      "example": {
+        "zh": "你们好！",
+        "pinyin": "Nǐmen hǎo!",
+        "vi": "Chào các bạn!",
+        "en": "Hello, everyone!"
+      }
+    },
+    "w355": {
+      "meaningVi": "họ, các anh ấy",
+      "meaningEn": "they, them (male or mixed)",
+      "example": {
+        "zh": "他们是中国人。",
+        "pinyin": "Tāmen shì Zhōngguó rén.",
+        "vi": "Họ là người Trung Quốc.",
+        "en": "They are Chinese."
+      }
+    },
+    "w357": {
+      "meaningVi": "họ, các cô ấy",
+      "meaningEn": "they, them (female)",
+      "note": "Phát âm giống 他们, chỉ nhóm toàn nữ.",
+      "example": {
+        "zh": "她们是老师。",
+        "pinyin": "Tāmen shì lǎoshī.",
+        "vi": "Họ là các cô giáo.",
+        "en": "They are teachers."
+      }
+    },
+    "w284": {
+      "meaningVi": "bạn bè, bạn",
+      "meaningEn": "friend",
+      "example": {
+        "zh": "他是我朋友。",
+        "pinyin": "Tā shì wǒ péngyou.",
+        "vi": "Anh ấy là bạn của tôi.",
+        "en": "He is my friend."
+      }
+    },
+    "w365": {
+      "meaningVi": "bạn học, bạn cùng lớp",
+      "meaningEn": "classmate",
+      "example": {
+        "zh": "她是我同学。",
+        "pinyin": "Tā shì wǒ tóngxué.",
+        "vi": "Cô ấy là bạn học của tôi.",
+        "en": "She is my classmate."
+      }
+    },
+    "w093": {
+      "meaningVi": "xin lỗi",
+      "meaningEn": "sorry",
+      "example": {
+        "zh": "对不起，老师！",
+        "pinyin": "Duìbuqǐ, lǎoshī!",
+        "vi": "Em xin lỗi thầy!",
+        "en": "I am sorry, teacher!"
+      }
+    },
+    "w233": {
+      "meaningVi": "không sao, không có gì",
+      "meaningEn": "it does not matter, never mind",
+      "note": "Thường dùng để đáp lại lời xin lỗi 对不起.",
+      "example": {
+        "zh": "没关系，同学。",
+        "pinyin": "Méiguānxi, tóngxué.",
+        "vi": "Không sao đâu bạn.",
+        "en": "It is okay, classmate."
+      }
+    },
+    "w296": {
+      "meaningVi": "mời, xin, làm ơn",
+      "meaningEn": "please, to invite",
+      "note": "Đứng trước động từ để mời hoặc nhờ lịch sự.",
+      "example": {
+        "zh": "请你们进！",
+        "pinyin": "Qǐng nǐmen jìn!",
+        "vi": "Mời các bạn vào!",
+        "en": "Please come in, everyone!"
+      }
+    },
+    "w299": {
+      "meaningVi": "xin hỏi",
+      "meaningEn": "excuse me, may I ask",
+      "note": "Đặt ở đầu câu khi hỏi người khác.",
+      "example": {
+        "zh": "请问，你是谁？",
+        "pinyin": "Qǐngwèn, nǐ shì shéi?",
+        "vi": "Xin hỏi, bạn là ai?",
+        "en": "Excuse me, who are you?"
+      }
+    },
+    "w298": {
+      "meaningVi": "mời vào",
+      "meaningEn": "please come in",
+      "example": {
+        "zh": "请进！",
+        "pinyin": "Qǐngjìn!",
+        "vi": "Mời vào!",
+        "en": "Please come in!"
+      }
+    },
+    "w300": {
+      "meaningVi": "mời ngồi",
+      "meaningEn": "please sit down",
+      "example": {
+        "zh": "老师，请坐！",
+        "pinyin": "Lǎoshī, qǐngzuò!",
+        "vi": "Thầy ơi, mời thầy ngồi!",
+        "en": "Teacher, please have a seat!"
+      }
+    },
+    "w235": {
+      "meaningVi": "không sao, không có chuyện gì",
+      "meaningEn": "no problem, never mind",
+      "note": "Có 儿 cuối từ: đọc nuốt thành shìr.",
+      "example": {
+        "zh": "没事儿，朋友。",
+        "pinyin": "Méishìr, péngyou.",
+        "vi": "Không sao đâu bạn.",
+        "en": "No problem, my friend."
+      }
+    },
+    "w477": {
+      "meaningVi": "Trung Quốc",
+      "meaningEn": "China",
+      "example": {
+        "zh": "我是中国学生。",
+        "pinyin": "Wǒ shì Zhōngguó xuésheng.",
+        "vi": "Tôi là học sinh Trung Quốc.",
+        "en": "I am a Chinese student."
+      }
+    },
+    "w128": {
+      "meaningVi": "nước, quốc gia (thường trong từ ghép)",
+      "meaningEn": "country, nation",
+      "note": "Ít đứng một mình, thường nằm trong từ ghép như 中国, 外国.",
+      "example": {
+        "zh": "他不是外国人，是中国人。",
+        "pinyin": "Tā bú shì wàiguó rén, shì Zhōngguó rén.",
+        "vi": "Anh ấy không phải người nước ngoài, mà là người Trung Quốc.",
+        "en": "He is not a foreigner; he is Chinese."
+      }
+    },
+    "w129": {
+      "meaningVi": "quốc gia, đất nước",
+      "meaningEn": "country, nation",
+      "example": {
+        "zh": "我们国家很好。",
+        "pinyin": "Wǒmen guójiā hěn hǎo.",
+        "vi": "Đất nước chúng tôi rất tốt.",
+        "en": "Our country is very good."
+      }
+    },
+    "w369": {
+      "meaningVi": "nước ngoài",
+      "meaningEn": "foreign country, foreign",
+      "note": "Thêm 人 để chỉ người nước ngoài: 外国人.",
+      "example": {
+        "zh": "他是外国学生。",
+        "pinyin": "Tā shì wàiguó xuésheng.",
+        "vi": "Anh ấy là học sinh nước ngoài.",
+        "en": "He is a foreign student."
+      }
+    },
+    "w021": {
+      "meaningVi": "Bắc Kinh",
+      "meaningEn": "Beijing",
+      "example": {
+        "zh": "我是北京人。",
+        "pinyin": "Wǒ shì Běijīng rén.",
+        "vi": "Tôi là người Bắc Kinh.",
+        "en": "I am from Beijing."
+      }
+    },
+    "w136": {
+      "meaningVi": "tiếng Hán, tiếng Trung",
+      "meaningEn": "Chinese language",
+      "example": {
+        "zh": "她是汉语老师。",
+        "pinyin": "Tā shì Hànyǔ lǎoshī.",
+        "vi": "Cô ấy là giáo viên tiếng Trung.",
+        "en": "She is a Chinese teacher."
+      }
+    },
+    "w479": {
+      "meaningVi": "tiếng Trung, chữ Trung",
+      "meaningEn": "Chinese (language, writing)",
+      "example": {
+        "zh": "她是中文老师。",
+        "pinyin": "Tā shì Zhōngwén lǎoshī.",
+        "vi": "Cô ấy là giáo viên tiếng Trung.",
+        "en": "She is a Chinese teacher."
+      }
+    },
+    "w209": {
+      "meaningVi": "giáo viên, thầy cô",
+      "meaningEn": "teacher",
+      "note": "Dùng làm cách gọi thầy cô: 老师.",
+      "example": {
+        "zh": "老师，请进！",
+        "pinyin": "Lǎoshī, qǐngjìn!",
+        "vi": "Thầy ơi, mời thầy vào!",
+        "en": "Please come in, teacher!"
+      }
+    },
+    "w419": {
+      "meaningVi": "học sinh, sinh viên",
+      "meaningEn": "student",
+      "note": "Chữ 生 thứ hai đọc nhẹ.",
+      "example": {
+        "zh": "他们是学生。",
+        "pinyin": "Tāmen shì xuésheng.",
+        "vi": "Họ là học sinh.",
+        "en": "They are students."
+      }
+    },
+    "w116": {
+      "meaningVi": "vui, vui mừng",
+      "meaningEn": "happy, glad",
+      "note": "Câu chào thông dụng khi mới quen.",
+      "example": {
+        "zh": "认识你很高兴。",
+        "pinyin": "Rènshi nǐ hěn gāoxìng.",
+        "vi": "Rất vui được quen bạn.",
+        "en": "Nice to meet you."
+      }
+    },
+    "w179": {
+      "meaningVi": "giới thiệu",
+      "meaningEn": "to introduce",
+      "example": {
+        "zh": "请老师介绍。",
+        "pinyin": "Qǐng lǎoshī jièshào.",
+        "vi": "Mời thầy giới thiệu.",
+        "en": "Teacher, please introduce it."
+      }
+    },
+    "w173": {
+      "meaningVi": "gặp, thấy",
+      "meaningEn": "to see, to meet",
+      "note": "Hay nằm trong từ ghép 再见, 见面.",
+      "example": {
+        "zh": "你见谁？",
+        "pinyin": "Nǐ jiàn shéi?",
+        "vi": "Bạn gặp ai?",
+        "en": "Who are you meeting?"
+      }
+    },
+    "w174": {
+      "meaningVi": "gặp mặt",
+      "meaningEn": "to meet, to see each other",
+      "note": "Không mang tân ngữ: nói 我们见面, không nói 见面他.",
+      "example": {
+        "zh": "我们见面吧！",
+        "pinyin": "Wǒmen jiànmiàn ba!",
+        "vi": "Chúng ta gặp nhau nhé!",
+        "en": "Let's meet!"
+      }
+    },
+    "w005": {
+      "meaningVi": "trợ từ cuối câu: nhé, nhỉ, đi",
+      "meaningEn": "particle: suggestion or presumption",
+      "note": "Cuối câu để đề nghị, thúc giục hoặc suy đoán nhẹ.",
+      "example": {
+        "zh": "你是他同学吧？",
+        "pinyin": "Nǐ shì tā tóngxué ba?",
+        "vi": "Bạn là bạn học của anh ấy nhỉ?",
+        "en": "You are his classmate, right?"
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@ import syllableList from "./pinyin-syllables.json";
 
 // #region Bảng âm tiết
 /** Âm tiết hợp lệ nhưng không có trong bảng tần suất Unihan. */
-const extraSyllables = ["en", "eng", "lo", "nve"];
+const extraSyllables = ["en", "eng", "lo", "nve", "shei"];
 
 const syllables = new Set<string>([...syllableList, ...extraSyllables]);
 const longestSyllable = 6;

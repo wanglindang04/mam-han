@@ -36,9 +36,10 @@ export class AttemptService {
   async snapshot(userId: string, attemptId: string) {
     const { rows } = await this.db.query<SavedExercise & {
       lessonId: string; lessonVersion: number; title: string; shuffleSeed: string; submittedAt: Date | null;
+      kind: string; intro: unknown[];
     }>(`
       SELECT a.lesson_id AS "lessonId", a.lesson_version AS "lessonVersion", a.submitted_at AS "submittedAt",
-        a.shuffle_seed AS "shuffleSeed", COALESCE(v.title,l.title) AS title, ${exerciseColumns}, x.value, x.correct,
+        a.shuffle_seed AS "shuffleSeed", COALESCE(v.title,l.title) AS title, l.kind, v.intro, ${exerciseColumns}, x.value, x.correct,
         CASE WHEN x.exercise_id IS NOT NULL THEN e.private_rubric->>'feedback' END AS feedback
       FROM mam_han.attempts a
       JOIN mam_han.lessons l ON l.id = a.lesson_id
@@ -52,7 +53,7 @@ export class AttemptService {
 
     return {
       id: attemptId, lessonId: attempt.lessonId, lessonVersion: attempt.lessonVersion,
-      title: attempt.title, submitted: attempt.submittedAt !== null,
+      title: attempt.title, kind: attempt.kind, intro: attempt.intro, submitted: attempt.submittedAt !== null,
       exercises: rows.map((exercise) => ({
         id: exercise.id,
         type: exercise.type,
