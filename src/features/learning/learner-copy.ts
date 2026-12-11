@@ -42,6 +42,8 @@ const vi = {
   answered: (count: number, total: number) =>
     `${count}/${total} câu đã trả lời`,
   allAnswered: "Đã trả lời hết",
+  wordCardsStage: "Thẻ từ",
+  lessonStages: "Các chặng của bài",
   submitHelp: "Nộp bài để xem điểm và kết quả.",
   submit: "Nộp bài",
   check: "Kiểm tra",
@@ -150,6 +152,8 @@ const en: typeof vi = {
   lesson: "Lesson",
   answered: (count, total) => `${count}/${total} answered`,
   allAnswered: "All questions answered",
+  wordCardsStage: "Word cards",
+  lessonStages: "Lesson stages",
   submitHelp: "Submit the lesson to see your score.",
   submit: "Submit lesson",
   check: "Check",

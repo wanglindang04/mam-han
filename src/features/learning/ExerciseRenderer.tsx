@@ -4,6 +4,7 @@ import { HanziInput } from "@/features/input/HanziInput";
 import { PinyinKeys } from "@/features/input/PinyinKeys";
 import { convertToneDigits } from "@/features/input/pinyin";
 import { learnerCopy } from "./learner-copy";
+import { MatchExercise } from "./MatchExercise";
 import type { LearnerPreferences } from "./learner-settings";
 import type { Exercise } from "./types";
 
@@ -69,6 +70,7 @@ const renderers: Record<string, ComponentType<RendererProps>> = {
   "singleChoice:1": SingleChoice,
   "pinyin:1": PinyinInput,
   "hanzi:1": HanziExercise,
+  "match:1": MatchExercise,
 };
 
 export function supportsExercise(exercise: Exercise) {

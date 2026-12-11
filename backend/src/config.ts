@@ -23,6 +23,8 @@ const envSchema = z.object({
   AUTH_REQUIRE_VERIFIED_EMAIL: z.enum(["true", "false"]).optional(),
   CONSENT_REQUIRED: z.enum(["true", "false"]).optional(),
   ADMIN_MFA_REQUIRED: z.enum(["true", "false"]).default("false"),
+  /** Bí mật Vercel Cron gửi trong header Authorization; bỏ trống thì endpoint cron bị tắt. */
+  CRON_SECRET: z.string().min(16).optional(),
 });
 
 export function readConfig() {
@@ -61,6 +63,18 @@ export function readConfig() {
       "Email delivery configuration is required when verification is enforced.",
     );
   return config;
+}
+
+/**
+ * Origin được gọi API có cookie: WEB_ORIGIN, cộng các domain Vercel tự cấp cho bản deploy này
+ * (production, nhánh, từng bản preview) khi chạy trên Vercel.
+ */
+export function allowedOrigins(config: ReturnType<typeof readConfig>) {
+  const vercelHosts = process.env.VERCEL === "1"
+    ? [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]
+    : [];
+  const origins = vercelHosts.filter((host): host is string => Boolean(host)).map((host) => `https://${host}`);
+  return [...new Set([config.WEB_ORIGIN, ...origins])];
 }
 
 export function identityPolicy() {

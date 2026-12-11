@@ -121,7 +121,9 @@ export async function publishContent(
       type: exercise.type,
       prompt: exercise.prompt,
       cue: exercise.cue,
-      public_config: { options: exercise.options },
+      public_config: exercise.stage
+        ? { options: exercise.options, stage: exercise.stage }
+        : { options: exercise.options },
       private_rubric: {
         answer: exercise.expected,
         feedback: exercise.feedback,

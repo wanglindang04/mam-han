@@ -3,7 +3,7 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import { json, type NextFunction, type Request, type Response } from "express";
 import helmet from "helmet";
 import { randomUUID } from "node:crypto";
-import { readConfig } from "../config";
+import { allowedOrigins, readConfig } from "../config";
 
 export function configureHttp(app: NestExpressApplication, config: ReturnType<typeof readConfig>) {
   const logger = new Logger("HTTP");
@@ -24,9 +24,10 @@ export function configureHttp(app: NestExpressApplication, config: ReturnType<ty
     }));
     next();
   });
-  app.enableCors({ origin: config.WEB_ORIGIN, credentials: true, exposedHeaders: ["X-Request-Id"] });
+  const origins = allowedOrigins(config);
+  app.enableCors({ origin: origins, credentials: true, exposedHeaders: ["X-Request-Id"] });
   app.use((request: Request, _response: Response, next: NextFunction) => {
-    if (["GET", "HEAD", "OPTIONS"].includes(request.method) || request.get("Origin") === config.WEB_ORIGIN) {
+    if (["GET", "HEAD", "OPTIONS"].includes(request.method) || origins.includes(request.get("Origin") ?? "")) {
       return next();
     }
     next(new ForbiddenException({ code: "ORIGIN_DENIED", message: "The request origin is not allowed." }));

@@ -99,6 +99,16 @@ test("Hanzi grading ignores whitespace and edge punctuation but not wrong charac
   assert.throws(() => grade({ type: "hanzi", schemaVersion: 2, expected: "你好" }, "你好"), /UNSUPPORTED|unavailable/i);
 });
 
+test("Match grading accepts every correct pairing in any order and rejects incomplete answers", () => {
+  const options = ["La", "Lb", "Lc", "Rx", "Ry", "Rz"].map((id) => ({ id, text: id }));
+  const exercise = { type: "match", schemaVersion: 1, options, expected: "La=Rx,Lb=Ry,Lc=Rz" };
+  assert.equal(grade(exercise, "Lc=Rz,La=Rx,Lb=Ry"), true);
+  assert.equal(grade(exercise, "La=Ry,Lb=Rx,Lc=Rz"), false);
+  for (const value of ["La=Rx,Lb=Ry", "La=Rx,Lb=Rx,Lc=Rz", "La=Rx,La=Ry,Lc=Rz", "La=Rq,Lb=Ry,Lc=Rz", "Rx=La,Lb=Ry,Lc=Rz", "La=Rx=Ry,Lb=Ry,Lc=Rz", ""]) {
+    assert.throws(() => grade(exercise, value), /INVALID_MATCH|exactly once/i, value);
+  }
+});
+
 test("AC10–11 — passing threshold and perfect-score bonus use server policy", () => {
   assert.deepEqual(scoreAttempt(80, 100, 80), {
     score: 80,

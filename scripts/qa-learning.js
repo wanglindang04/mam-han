@@ -33,20 +33,45 @@ async (page) => {
   await button("Bảng tiến độ").click();
   await heading("Chào, Học viên QA!").waitFor();
   assert(await page.getByRole("link", { name: "Mục tiêu 15 phút mỗi ngày" }).isVisible(), "Onboarding duration appears on the journey");
-  // Đáp án lấy từ content/hsk30-l1 (hành trình 1): chữ → [nghĩa tiếng Việt, pinyin].
-  const words = {"你":["bạn, anh, chị (ngôi thứ hai)","nǐ"],"好":["tốt, khỏe, hay","hǎo"],"我":["tôi, tớ, mình","wǒ"],"您":["ngài, ông, bà (lịch sự)","nín"],"再见":["tạm biệt, hẹn gặp lại","zàijiàn"],"谢谢":["cảm ơn","xièxie"],"不客气":["đừng khách sáo, không có gì","bùkèqi"],"是":["là","shì"],"不":["không, chẳng","bù"],"他":["anh ấy, ông ấy, cậu ấy","tā"],"她":["cô ấy, chị ấy, bà ấy","tā"],"人":["người","rén"],"谁":["ai","shéi"],"吗":["trợ từ cuối câu hỏi có/không","ma"]};
+  // Đáp án lấy từ content/hsk30-l1 (hành trình 1): chữ → [nghĩa tiếng Việt, pinyin, câu ví dụ].
+  const words = {"你":["bạn, anh, chị (ngôi thứ hai)","nǐ","你好吗？"],"好":["tốt, khỏe, hay","hǎo","老师很好。"],"我":["tôi, tớ, mình","wǒ","我是学生。"],"您":["ngài, ông, bà (lịch sự)","nín","老师，您好！"],"再见":["tạm biệt, hẹn gặp lại","zàijiàn","老师，再见！"],"谢谢":["cảm ơn","xièxie","谢谢您！"],"不客气":["đừng khách sáo, không có gì","bùkèqi","不客气！"],"是":["là","shì","她是我老师。"],"不":["không, chẳng","bù","我不是老师。"],"他":["anh ấy, ông ấy, cậu ấy","tā","他是我同学。"],"她":["cô ấy, chị ấy, bà ấy","tā","她是我朋友。"],"人":["người","rén","他是好人。"],"谁":["ai","shéi","他是谁？"],"吗":["trợ từ cuối câu hỏi có/không","ma","你是老师吗？"]};
   const hanziByMeaning = Object.fromEntries(Object.entries(words).map(([hanzi, [meaning]]) => [meaning, hanzi]));
+  /** "＿＿好吗？" → 你: từ có câu ví dụ trùng khi khoét chính từ đó. */
+  const hanziForBlank = (sentence) => Object.keys(words).find((hanzi) => words[hanzi][2].replace(hanzi, "＿＿") === sentence);
   const toneDigits = { "ā": "a1", "á": "a2", "ǎ": "a3", "à": "a4", "ē": "e1", "é": "e2", "ě": "e3", "è": "e4", "ī": "i1", "í": "i2", "ǐ": "i3", "ì": "i4", "ō": "o1", "ó": "o2", "ǒ": "o3", "ò": "o4", "ū": "u1", "ú": "u2", "ǔ": "u3", "ù": "u4" };
   // "zàijiàn" → "zai4jian4": số thanh gõ sau âm tiết để kiểm tra bộ chuyển dấu thanh.
   const asDigits = (pinyin) => pinyin.replace(/([āáǎàēéěèīíǐìōóǒòūúǔù])([a-z]*?)(?=[bcdfghjklmnpqrstwxyz][aeiouāáǎàēéěèīíǐìōóǒòūúǔù]|$)/g,
     (match, mark, rest) => toneDigits[mark][0] + rest + toneDigits[mark][1]);
   const plain = (pinyin) => pinyin.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
+  /** Ghép từng chữ Hán ở cột trái với nghĩa / cách đọc của nó ở cột phải. */
+  async function matchAll(side) {
+    const left = page.getByRole("list", { name: "Chữ Hán" });
+    const right = page.getByRole("list", { name: "Đáp án" });
+    for (const hanzi of await left.locator(".match-item span[lang]").allTextContents()) {
+      await left.getByRole("button", { name: hanzi, exact: true }).click();
+      await right.getByRole("button", { name: words[hanzi][side], exact: true }).click();
+    }
+  }
+
+  let keyboardChoiceChecked = false;
   /** Trả lời đúng câu hỏi đang hiện, dựa vào đề và gợi ý. */
   async function answerCurrent() {
     const prompt = await page.locator(".question-prompt").textContent();
-    const cue = await page.locator(".academy-cue").textContent();
-    if (prompt === "Từ này có nghĩa là gì?") await page.getByRole("radio", { name: words[cue][0], exact: true }).check();
+    const cue = await page.locator(".academy-cue, .question-hint").textContent();
+    if (prompt === "Ghép chữ Hán với nghĩa của nó.") await matchAll(0);
+    else if (prompt === "Ghép chữ Hán với cách đọc.") await matchAll(1);
+    else if (prompt === "Từ này có nghĩa là gì?" && !keyboardChoiceChecked) {
+      const radio = page.getByRole("radio", { name: words[cue][0], exact: true });
+      await radio.focus();
+      await page.keyboard.press("Space");
+      assert(await radio.isChecked(), "MCQ selectable by keyboard");
+      keyboardChoiceChecked = true;
+    } else if (prompt === "Từ này có nghĩa là gì?") await page.getByRole("radio", { name: words[cue][0], exact: true }).check();
+    else if (prompt === "Chọn cách đọc đúng.") await page.getByRole("radio", { name: words[cue][1], exact: true }).check();
+    else if (prompt === "Chọn từ đúng để điền vào chỗ trống.") {
+      await page.getByRole("radio", { name: hanziForBlank(cue.split(" · ")[0]), exact: true }).check();
+    }
     else if (prompt === "Chọn chữ Hán đúng với nghĩa này.") await page.getByRole("radio", { name: hanziByMeaning[cue], exact: true }).check();
     else if (prompt === "Gõ pinyin có dấu thanh cho từ này.") await page.getByRole("textbox", { name: "Pinyin", exact: true }).fill(asDigits(words[cue][1]));
     else if (prompt === "Gõ chữ Hán cho từ này.") {
@@ -79,18 +104,32 @@ async (page) => {
   assert(await page.getByText("Thẻ 7/7").isVisible(), "Cards can be paged to the last word");
   await button("Bắt đầu luyện tập").click();
 
-  const radio = page.getByRole("radio", { name: words["你"][0], exact: true });
-  await radio.focus();
-  await page.keyboard.press("Space");
-  assert(await radio.isChecked(), "MCQ selectable by keyboard");
+  // Chặng ghép nối: chọn bằng bàn phím, gỡ cặp, rồi ghép đúng hết.
+  const stages = page.getByRole("list", { name: "Các chặng của bài" });
+  assert(await stages.locator("[aria-current='step']").textContent() === "Ghép nghĩa", "Stage trail marks the matching stage as current");
+  assert((await stages.locator("li").allTextContents()).length === 7, "Lesson shows its seven stages (cards + six question stages)");
+  assert(await page.getByText("0/16 câu đã trả lời").isVisible(), "Multi-stage lesson has 16 questions");
+  const firstLeft = page.getByRole("list", { name: "Chữ Hán" }).getByRole("button").first();
+  await firstLeft.focus();
+  await page.keyboard.press("Enter");
+  assert(await firstLeft.getAttribute("aria-pressed") === "true", "Match item selectable by keyboard");
+  await page.getByRole("list", { name: "Đáp án" }).getByRole("button").first().click();
+  assert(await page.getByText("Đã ghép 1/").isVisible(), "A left and a right item form a pair");
+  await firstLeft.click();
+  assert(await page.getByText("Đã ghép 0/").isVisible(), "Tapping a paired item undoes the pair");
+  await firstLeft.click();
+  assert(await button("Kiểm tra").isDisabled(), "Check stays disabled until every item is paired");
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Matching board fits at 360px");
+  await matchAll(0);
   await button("Kiểm tra").click();
   await page.getByRole("status").filter({ hasText: "Chính xác." }).waitFor();
   const attemptUrl = page.url();
   await page.reload();
-  await heading("Từ này có nghĩa là gì?").waitFor();
+  await heading("Ghép chữ Hán với nghĩa của nó.").waitFor();
   assert(page.url() === attemptUrl, "Deep link resumes the same attempt");
-  assert(await page.getByText("1/10 câu đã trả lời").isVisible(), "Saved step restored after refresh without the cards");
-  for (let step = 1; step < 10; step += 1) await answerCurrent();
+  assert(await page.getByText("1/16 câu đã trả lời").isVisible(), "Saved step restored after refresh without the cards");
+  for (let step = 1; step < 16; step += 1) await answerCurrent();
+  assert(keyboardChoiceChecked, "Lesson reached the choose-meaning stage");
 
   await button("Nộp bài").click();
   await heading("Đã hoàn thành bài học!").waitFor();
@@ -99,7 +138,7 @@ async (page) => {
   await page.getByRole("link", { name: "Xem thẻ đến hạn" }).click();
   await heading("Thẻ đến hạn").waitFor();
   await page.locator(".academy-review-card").first().waitFor();
-  assert(await page.locator(".academy-review-card").count() === 9, "Nine cards (word × skill) loaded from the review queue");
+  assert(await page.locator(".academy-review-card").count() === 14, "Fourteen cards (word × skill) loaded from the review queue");
   const summary = page.locator(".academy-review-card summary").first();
   await summary.focus();
   await page.keyboard.press("Enter");
@@ -115,10 +154,13 @@ async (page) => {
   await heading(secondLesson).waitFor();
   for (let card = 1; card < 7; card += 1) await button("Thẻ tiếp").click();
   await button("Bắt đầu luyện tập").click();
-  for (let step = 0; step < 10; step += 1) {
+  let toneKeysChecked = false;
+  let imeChecked = false;
+  for (let step = 0; step < 16; step += 1) {
     const prompt = await page.locator(".question-prompt").textContent();
-    const cue = await page.locator(".academy-cue").textContent();
-    if (prompt === "Gõ pinyin có dấu thanh cho từ này.") {
+    const cue = await page.locator(".academy-cue, .question-hint").textContent();
+    if (prompt === "Gõ pinyin có dấu thanh cho từ này." && !toneKeysChecked) {
+      toneKeysChecked = true;
       const pinyinBox = page.getByRole("textbox", { name: "Pinyin", exact: true });
       await pinyinBox.fill("ni3");
       assert(await pinyinBox.inputValue() === "nǐ", "Tone number after a syllable becomes a tone mark");
@@ -131,7 +173,8 @@ async (page) => {
       await button("Kiểm tra").click();
       await page.getByRole("status").filter({ hasText: "Chính xác." }).waitFor();
       await button("Tiếp tục").click();
-    } else if (prompt === "Gõ chữ Hán cho từ này.") {
+    } else if (prompt === "Gõ chữ Hán cho từ này." && !imeChecked) {
+      imeChecked = true;
       const hanziBox = page.getByRole("combobox", { name: "Chữ Hán" });
       const suggestions = page.getByRole("listbox", { name: "Gợi ý chữ Hán" });
       await hanziBox.pressSequentially("ni");
@@ -139,6 +182,17 @@ async (page) => {
       await page.keyboard.press("1");
       assert(await hanziBox.inputValue() === "你", "Number key picks a suggestion");
       await page.keyboard.press("Backspace");
+      const firstSuggestion = async (typed, word, label) => {
+        await hanziBox.fill("");
+        await hanziBox.pressSequentially(typed);
+        await suggestions.getByRole("option", { name: word, exact: true }).waitFor();
+        assert((await suggestions.getByRole("option").first().textContent()) === `1${word}`, label);
+      };
+      await firstSuggestion("xuesheng", "学生", "Whole word from the dictionary: xuesheng → 学生");
+      await firstSuggestion("xs", "学生", "Initials abbreviation: xs → 学生");
+      await firstSuggestion("xuesh", "学生", "Unfinished last syllable: xuesh → 学生");
+      await firstSuggestion("woshixuesheng", "我是学生", "Sentence input: woshixuesheng → 我是学生");
+      await hanziBox.fill("");
       const [pinyin, meaning] = cue.split(" · ");
       const expected = hanziByMeaning[meaning];
       await hanziBox.pressSequentially(plain(pinyin));
@@ -152,6 +206,7 @@ async (page) => {
       await button("Tiếp tục").click();
     } else await answerCurrent();
   }
+  assert(toneKeysChecked && imeChecked, "Second lesson covered the tone keys and the Chinese IME");
   await button("Nộp bài").click();
   await heading("Đã hoàn thành bài học!").waitFor();
   await page.getByRole("link", { name: "Về hành trình" }).click();

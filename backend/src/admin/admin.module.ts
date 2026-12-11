@@ -14,6 +14,7 @@ import { AdminOpsService } from "./admin-ops.service";
 import { AdminMediaService } from "./admin-media.service";
 import { AdminMapService } from "./admin-map.service";
 import { JourneyConfigService } from "./journey-config.service";
+import { CronController } from "./cron.controller";
 
 @Injectable()
 class ContentScheduler implements OnModuleInit, OnApplicationShutdown {
@@ -22,7 +23,8 @@ class ContentScheduler implements OnModuleInit, OnApplicationShutdown {
   private readonly logger = new Logger("ContentScheduler");
   constructor(private readonly content: AdminContentService) {}
   onModuleInit() {
-    if (process.env.NODE_ENV === "test") return;
+    // Serverless (Vercel) không giữ tiến trình chạy nền: lịch đăng bài do Vercel Cron gọi CronController.
+    if (process.env.NODE_ENV === "test" || process.env.VERCEL === "1") return;
     this.timer = setInterval(() => {
       if (this.running) return;
       this.running = true;
@@ -41,7 +43,7 @@ class ContentScheduler implements OnModuleInit, OnApplicationShutdown {
 }
 @Module({
   imports: [DatabaseModule],
-  controllers: [AdminController, WorldLayoutController],
+  controllers: [AdminController, WorldLayoutController, CronController],
   providers: [
     AdminContentService,
     AdminUsersService,

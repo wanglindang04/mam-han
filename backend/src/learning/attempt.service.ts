@@ -60,6 +60,7 @@ export class AttemptService {
         schemaVersion: exercise.schemaVersion,
         prompt: exercise.prompt,
         cue: exercise.cue,
+        stage: exercise.stage ?? null,
         options: shuffleOptions(exercise.options, exercise.shuffleSeed, exercise.id),
         answer: exercise.value === null ? null : {
           value: exercise.value,

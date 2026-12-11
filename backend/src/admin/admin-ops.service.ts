@@ -40,7 +40,7 @@ export class AdminOpsService {
       apiVersion: "v1",
       database: "PostgreSQL",
       features: {
-        lessonTypes: ["singleChoice", "pinyin", "hanzi"],
+        lessonTypes: ["singleChoice", "pinyin", "hanzi", "match"],
         examEngine: false,
         externalVirusScanner: false,
       },

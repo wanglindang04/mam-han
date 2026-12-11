@@ -42,7 +42,11 @@ export function ExerciseStep({ exercise, saveAnswer, onNext, locale = "vi-VN", s
   return (
     <form className="academy-panel academy-form academy-question" data-outcome={outcome} onSubmit={submit}>
       <h2 ref={heading} tabIndex={-1} lang="vi" className="question-prompt">{exercise.prompt}</h2>
-      <p className="academy-cue" data-hanzi={cueIsHanzi || undefined} lang={cueIsHanzi ? "zh-CN" : "vi"}>{exercise.cue}</p>
+      {exercise.type === "match" ? (
+        <p className="question-hint" lang="vi">{exercise.cue}</p>
+      ) : (
+        <p className="academy-cue" data-hanzi={cueIsHanzi || undefined} lang={cueIsHanzi ? "zh-CN" : "vi"}>{exercise.cue}</p>
+      )}
       <ExerciseRenderer exercise={exercise} value={value} onChange={setValue} disabled={busy || !!feedback} locale={locale} script={script} outcome={outcome} />
       {error && <p className="academy-error" role="alert">{error}</p>}
       {feedback ? (

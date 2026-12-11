@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { api, messageFor } from "./api";
 import { ExerciseStep } from "./ExerciseStep";
 import { IntroDeck } from "./IntroDeck";
+import { StageTrail } from "./StageTrail";
 import { useLearner } from "./learner-context";
 import { isJourneyAttempt } from "./learner-routes";
 import type { AnswerFeedback, Attempt } from "./types";
@@ -43,6 +44,13 @@ export function LessonPlayer({ attempt }: { attempt: Attempt }) {
         <h1 lang="vi">{attempt.title}</h1>
         <progress value={answered} max={attempt.exercises.length} aria-labelledby="lesson-progress" />
         <p id="lesson-progress">{copy.answered(answered, attempt.exercises.length)}</p>
+        <StageTrail
+          exercises={attempt.exercises}
+          answered={answered}
+          showingCards={showIntro}
+          cardsLabel={attempt.intro?.length ? copy.wordCardsStage : undefined}
+          label={copy.lessonStages}
+        />
       </header>
       {showIntro && attempt.intro ? (
         <IntroDeck cards={attempt.intro} onDone={() => setShowIntro(false)} />

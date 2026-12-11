@@ -897,6 +897,23 @@ textarea.admin-input {
 .admin-form-grid > .form-field {
   min-width: 0;
 }
+.admin-match-pairs {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.admin-match-pairs legend {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.admin-match-pairs__actions {
+  display: flex;
+  gap: 18px;
+}
 .admin-form > .admin-card,
 .admin-editor-aside > .admin-card {
   padding: 23px;

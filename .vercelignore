@@ -1,0 +1,13 @@
+# Không tải lên Vercel khi deploy bằng CLI: bản dựng, dữ liệu nháp ảnh, ảnh kiểm thử, file môi trường.
+node_modules
+backend/node_modules
+dist
+backend/dist
+tmp
+evidence
+assets/source
+.playwright-cli
+.env*
+backend/.env*
+!backend/.env.example
+*.tsbuildinfo

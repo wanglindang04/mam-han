@@ -1,6 +1,8 @@
 // Sinh seed SQL cho 100 bài nhập môn (HSK 3.0 cấp 1) từ content/hsk30-l1.
 // Chạy: node scripts/content/build-hsk1-seed.mjs   →  backend/seed/hsk1-v1.sql
 // Mỗi hành trình: V1 V2 V3 Q1 V4 V5 V6 V7 Q2 T (7 bài học từ, 2 bài luyện tập, 1 bài kiểm tra).
+// Bài học từ (phiên bản 2) là một chuỗi chặng quanh cùng nhóm từ: thẻ từ → ghép nghĩa → ghép cách đọc
+// → chọn nghĩa → chọn cách đọc → điền từ vào câu → gõ. Phiên bản 1 (chỉ chọn nghĩa và gõ) giữ lại cho lượt làm cũ.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -12,6 +14,8 @@ const FIRST_POSITION = 101;
 const SOURCE = "hsk30-l1-original";
 const LICENSE = "Danh mục từ: GF0025-2021 (chuẩn quốc gia). Nghĩa, ví dụ, câu hỏi: nội dung gốc của dự án.";
 const PASS_PERCENT = { vocab: 70, quiz: 70, test: 80 };
+/** Phiên bản nội dung theo loại bài: bài học từ lên 2 khi chuyển sang dạng nhiều chặng. */
+const VERSION = { vocab: 2, quiz: 1, test: 1 };
 
 // #region Dữ liệu từ: ghép danh mục chuẩn với bản soạn đã duyệt
 const words = new Map();
@@ -185,6 +189,49 @@ function hanziInput(word) {
   };
 }
 
+/** Hai từ có thể bị ghép nhầm cho nhau: cùng nhóm gần nghĩa hoặc chung một nghĩa (他们/她们 đều là "họ"). */
+function sameSense(word, other) {
+  if (synonymOf.get(word.hanzi)?.has(other.hanzi)) return true;
+  const mine = senses(word);
+  return [...senses(other)].some((sense) => mine.has(sense));
+}
+
+/**
+ * Chia từ thành các vòng ghép ≤ 4 cặp. Trong một vòng, mục cột phải không được trùng (他/她 cùng đọc tā)
+ * và (khi ghép nghĩa) không có hai từ cùng nghĩa. Thử lại vài cách xáo nếu cách đầu không chia được.
+ */
+function matchRounds(lessonWords, display, random, clash = () => false) {
+  const roundCount = Math.ceil(lessonWords.length / 4);
+  const capacity = Math.ceil(lessonWords.length / roundCount);
+  const fits = (items, word) => items.length < capacity
+    && !items.some((item) => display(item) === display(word) || clash(item, word));
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    const rounds = Array.from({ length: roundCount }, () => []);
+    const placed = shuffled(lessonWords, random).every((word) => {
+      const round = rounds.find((items) => fits(items, word));
+      return round ? round.push(word) : false;
+    });
+    if (placed) return rounds;
+  }
+  // Quá nhiều từ cùng nghĩa (一些/有些/有的): bỏ ràng buộc nghĩa, nghĩa vẫn phải khác chữ.
+  if (clash.length) return matchRounds(lessonWords, display, random);
+  throw new Error(`Không chia được vòng ghép cho ${lessonWords.map((word) => word.hanzi).join(" ")}`);
+}
+
+/** Ghép nối: cột trái chữ Hán (L…), cột phải nghĩa hoặc pinyin (R…); đáp án "L…=R…,…". */
+function matching(key, roundWords, side) {
+  const right = side === "meaning" ? (word) => word.meaningVi : (word) => word.pinyin;
+  const pairs = roundWords.map((word) => ({ word, left: `L${optionId(key, `L:${word.hanzi}`)}`, right: `R${optionId(key, `R:${right(word)}`)}` }));
+  return {
+    type: "match", skill: side === "meaning" ? "recognition" : "pinyin", word: roundWords[0],
+    prompt: side === "meaning" ? "Ghép chữ Hán với nghĩa của nó." : "Ghép chữ Hán với cách đọc.",
+    cue: "Chọn một chữ Hán rồi chọn mục tương ứng ở cột bên cạnh.",
+    options: pairs.flatMap((pair) => [{ id: pair.left, text: pair.word.hanzi }, { id: pair.right, text: right(pair.word) }]),
+    expected: pairs.map((pair) => `${pair.left}=${pair.right}`).sort().join(","),
+    feedback: roundWords.map((word) => `${word.hanzi} — ${right(word)}`).join(" · "),
+  };
+}
+
 /** Dạng chữ của từ xuất hiện đúng một lần trong câu ví dụ (từ gốc hoặc biến thể). */
 function formInExample(word) {
   const forms = [word.hanzi, ...(word.variants ?? [])].sort((left, right) => right.length - left.length);
@@ -210,6 +257,42 @@ const canFillBlank = (word) => Boolean(formInExample(word));
 // #endregion
 
 // #region Ghép bài: học từ, luyện tập, kiểm tra
+/** Chọn count từ, ưu tiên từ đã dùng ít lần nhất (usage đếm qua các chặng) để mọi từ đều được ôn. */
+function pickSpread(list, count, random, usage) {
+  const picked = shuffled(list, random)
+    .sort((left, right) => (usage.get(left.id) ?? 0) - (usage.get(right.id) ?? 0))
+    .slice(0, count);
+  for (const word of picked) usage.set(word.id, (usage.get(word.id) ?? 0) + 1);
+  return picked;
+}
+
+/** Bài học từ nhiều chặng (phiên bản 2): mỗi câu mang tên chặng để thanh tiến độ gom lại. */
+function stagedExercises(lessonId, lessonWords, random) {
+  const key = (n) => `${lessonId}:v2:${n}`;
+  const usage = new Map();
+  const staged = (stage, items) => items.filter(Boolean).map((item) => ({ ...item, stage }));
+  const distinct = (list, count) => pickSpread(list, count, random, usage);
+  const meaningRounds = matchRounds(lessonWords, (word) => word.meaningVi, random, sameSense);
+  const pinyinRounds = matchRounds(lessonWords, (word) => word.pinyin, random);
+  const recognitionWords = distinct(lessonWords, 3);
+  const hanziChoiceWords = distinct(lessonWords.filter((word) => !recognitionWords.includes(word)), 2);
+  const readWords = distinct(lessonWords.filter(canChoosePinyin), 2);
+  const fillWords = distinct(lessonWords.filter(canFillBlank), 2);
+  const typedPinyin = distinct(lessonWords.filter(canTypePinyin), 1);
+  const typedHanzi = distinct(lessonWords.filter((word) => !typedPinyin.includes(word)), 2);
+  return [
+    ...staged("Ghép nghĩa", meaningRounds.map((round, n) => matching(key(`gm${n}`), round, "meaning"))),
+    ...staged("Ghép cách đọc", pinyinRounds.map((round, n) => matching(key(`gp${n}`), round, "pinyin"))),
+    ...staged("Chọn nghĩa", [
+      ...recognitionWords.map((word, n) => recognition(key(`r${n}`), word, random)),
+      ...hanziChoiceWords.map((word, n) => meaningToHanzi(key(`m${n}`), word, random)),
+    ]),
+    ...staged("Chọn cách đọc", readWords.map((word, n) => pinyinChoice(key(`p${n}`), word, random))),
+    ...staged("Điền từ vào câu", fillWords.map((word, n) => fillBlank(key(`f${n}`), word, random))),
+    ...staged("Gõ pinyin và chữ Hán", [...typedPinyin.map(pinyinInput), ...typedHanzi.map(hanziInput)]),
+  ];
+}
+
 function pick(list, count, random, used = new Set()) {
   const picked = shuffled(list.filter((word) => !used.has(word.id)), random).slice(0, count);
   for (const word of picked) used.add(word.id);
@@ -267,7 +350,7 @@ function buildLessons() {
         id, journey, kind: "vocab", title: titled(lesson).title,
         summary: `Học ${lesson.words.length} từ: ${lesson.words.map((word) => word.hanzi).join(", ")}.`,
         intro: lesson.words.map(introCard),
-        exercises: vocabExercises(id, lesson.words, randomFor(id)),
+        exercises: stagedExercises(id, lesson.words, randomFor(id)),
       };
     };
     const quizLesson = (n, pool, scope) => {
@@ -302,7 +385,17 @@ function cmsExercise(item) {
   return {
     type: item.type, prompt: item.prompt, cue: item.cue, options: item.options ?? [],
     expected: item.expected, feedback: item.feedback, reviewTargetId: targetId(item.word), skill: item.skill,
+    ...(item.stage ? { stage: item.stage } : {}),
   };
+}
+
+/** Phần công khai của câu: lựa chọn (nếu có) và tên chặng (nếu có). */
+function publicConfig(item) {
+  const config = {
+    ...(item.options?.length ? { options: item.options } : {}),
+    ...(item.stage ? { stage: item.stage } : {}),
+  };
+  return Object.keys(config).length ? json(config) : "'{}'::jsonb";
 }
 
 function render(lessons) {
@@ -315,14 +408,14 @@ function render(lessons) {
   ]);
   const lessonRows = lessons.map((lesson, index) => [
     sql(lesson.id), sql(lesson.title), sql(lesson.summary), FIRST_POSITION + index,
-    sql(index ? lessons[index - 1].id : null), 1, sql(`hsk1-${lesson.journey.id}`), sql(lesson.kind),
+    sql(index ? lessons[index - 1].id : null), VERSION[lesson.kind], sql(`hsk1-${lesson.journey.id}`), sql(lesson.kind),
   ]);
   const versionRows = lessons.map((lesson) => [
-    sql(lesson.id), 1, PASS_PERCENT[lesson.kind], sql(SOURCE), sql(lesson.title), sql(lesson.summary), json(lesson.intro),
+    sql(lesson.id), VERSION[lesson.kind], PASS_PERCENT[lesson.kind], sql(SOURCE), sql(lesson.title), sql(lesson.summary), json(lesson.intro),
   ]);
   const exerciseRows = lessons.flatMap((lesson) => lesson.exercises.map((item, index) => [
-    sql(lesson.id), 1, index + 1, sql(item.type), sql(item.prompt), sql(item.cue),
-    item.type === "singleChoice" ? json({ options: item.options }) : "'{}'::jsonb",
+    sql(lesson.id), VERSION[lesson.kind], index + 1, sql(item.type), sql(item.prompt), sql(item.cue),
+    publicConfig(item),
     json({ answer: item.expected, feedback: item.feedback }), sql(targetId(item.word)), sql(item.skill),
   ]));
   const cmsLessons = lessons.map((lesson, index) => [
@@ -331,7 +424,7 @@ function render(lessons) {
       position: FIRST_POSITION + index, prerequisiteId: index ? lessons[index - 1].id : null,
       passPercent: PASS_PERCENT[lesson.kind], exercises: lesson.exercises.map(cmsExercise),
       source: SOURCE, license: LICENSE, mediaIds: [],
-    }), 1,
+    }), VERSION[lesson.kind],
   ]);
   const cmsWords = allWords.map((word) => [
     "'vocabulary'", sql(targetId(word)), sql(word.hanzi), "''", "'published'",
@@ -343,7 +436,8 @@ function render(lessons) {
 
   return `-- SINH TỰ ĐỘNG bởi scripts/content/build-hsk1-seed.mjs từ content/hsk30-l1. Không sửa tay.
 -- 100 bài nhập môn theo danh mục HSK 3.0 cấp 1 (GF0025-2021). Nghĩa, ví dụ và câu hỏi là nội dung gốc.
--- Chạy được nhiều lần: bản ghi đã có được giữ nguyên.
+-- Chạy được nhiều lần: bản ghi đã có được giữ nguyên. Bài học từ dùng phiên bản 2 (nhiều chặng);
+-- DB đã seed phiên bản 1 được chuyển sang phiên bản 2, lượt làm bài cũ vẫn gắn với phiên bản 1.
 
 INSERT INTO mam_han.journeys (id, title, title_en, summary, summary_en, position, source) VALUES
 ${rows(journeyRows)}
@@ -367,6 +461,11 @@ INSERT INTO mam_han.exercises (
 ${rows(exerciseRows)}
 ON CONFLICT (lesson_id, lesson_version, position) DO NOTHING;
 
+-- Nâng bản cũ: bài học từ hệ thống (chưa ai sửa qua CMS) chuyển sang phiên bản nhiều chặng.
+UPDATE mam_han.lessons l SET current_version = 2
+WHERE l.id LIKE 'hsk1-%' AND l.kind = 'vocab' AND l.current_version = 1
+  AND EXISTS (SELECT 1 FROM mam_han.lesson_versions v WHERE v.lesson_id = l.id AND v.version = 2);
+
 -- Hai bài demo cũ được thay bằng hành trình mới (bài đang làm dở vẫn hoàn thành được).
 UPDATE mam_han.lessons SET retired_at = now()
 WHERE id IN ('tu-gioi-thieu', 'chao-hoi') AND retired_at IS NULL;
@@ -380,11 +479,16 @@ WHERE key = 'worldMap' AND (value::text LIKE '%"tu-gioi-thieu"%' OR value::text 
 -- Bản sao CMS để quản trị viên xem và chỉnh nội dung.
 INSERT INTO mam_han.admin_content (kind, slug, title, summary, status, body, published_version) VALUES
 ${rows([...cmsLessons, ...cmsWords])}
-ON CONFLICT (kind, slug) DO NOTHING;
+ON CONFLICT (kind, slug) DO UPDATE SET
+  title = EXCLUDED.title, summary = EXCLUDED.summary, body = EXCLUDED.body,
+  published_version = EXCLUDED.published_version, revision = mam_han.admin_content.revision + 1, updated_at = now()
+WHERE mam_han.admin_content.author_id IS NULL AND mam_han.admin_content.status = 'published'
+  AND mam_han.admin_content.body->>'source' = ${sql(SOURCE)}
+  AND mam_han.admin_content.published_version < EXCLUDED.published_version;
 
 INSERT INTO mam_han.admin_content_versions (content_id, version, title, summary, body)
-SELECT c.id, 1, c.title, c.summary, c.body FROM mam_han.admin_content c
-WHERE c.body->>'source' = ${sql(SOURCE)} AND c.published_version = 1 AND c.author_id IS NULL
+SELECT c.id, c.published_version, c.title, c.summary, c.body FROM mam_han.admin_content c
+WHERE c.body->>'source' = ${sql(SOURCE)} AND c.author_id IS NULL AND c.published_version IS NOT NULL
 ON CONFLICT DO NOTHING;
 `;
 }
@@ -397,9 +501,13 @@ if (preview > 0) {
   for (const lesson of lessons.filter((item) => item.id.startsWith(process.argv[preview + 1]))) {
     console.log(`## ${lesson.id} · ${lesson.title} · ${lesson.summary}`);
     for (const item of lesson.exercises) {
+      if (item.type === "match") {
+        console.log(`- [${item.stage}] [match/${item.skill}] ${item.prompt} → ${item.feedback}`);
+        continue;
+      }
       const answer = item.options?.find((option) => option.id === item.expected)?.text ?? item.expected;
       const others = (item.options ?? []).map((option) => option.text).filter((text) => text !== answer);
-      console.log(`- [${item.type}/${item.skill}] ${item.prompt} ${item.cue} → ${answer}${others.length ? `  (nhiễu: ${others.join(" | ")})` : ""}`);
+      console.log(`- ${item.stage ? `[${item.stage}] ` : ""}[${item.type}/${item.skill}] ${item.prompt} ${item.cue} → ${answer}${others.length ? `  (nhiễu: ${others.join(" | ")})` : ""}`);
     }
   }
   process.exit(0);

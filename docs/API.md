@@ -15,8 +15,8 @@ API mặc định `http://127.0.0.1:57200`. Xem OpenAPI tại `/docs/openapi.jso
 | `GET /learning/home` | `{xp,dueCount,lessons,journeys}`. Mỗi bài có `journeyId` (hoặc `null`) và `kind` (`vocab` học từ, `quiz` luyện tập, `test` kiểm tra). `journeys[]` = `{id,title,summary,completed,total}` theo thứ tự hành trình; tiêu đề theo ngôn ngữ hỗ trợ, `completed/total` tính trên các bài đang hiện. Có quyền `Learning.Use` |
 | `GET /learning/input-lexicon` | `{items:[{hanzi,pinyin}]}`. Từ vựng đã xuất bản (`review_targets`) cho bộ gõ pinyin→Hán phía client; sắp theo độ dài chữ Hán rồi chữ, tối đa 5000 mục, `pinyin` giữ dấu thanh như đã lưu. Có quyền `Learning.Use`; header `Cache-Control: private, max-age=3600` |
 | `POST /lessons/:lessonId/attempts` | Trả `{attemptId}`. Cùng bài trả phiên đang mở, bài khóa trả `403` |
-| `GET /attempts/:attemptId` | Snapshot phiên của mình, thứ tự lựa chọn ổn định, feedback chỉ ở câu đã lưu. Có `kind` và `intro[]`: thẻ từ mới của bài học từ (`hanzi,pinyin,traditional,meaningVi,meaningEn,note?,example{zh,pinyin,vi,en}`), rỗng với luyện tập/kiểm tra |
-| `PUT /attempts/:attemptId/answers/:exerciseId` | `{value}` với ID lựa chọn, Pinyin hoặc chuỗi chữ Hán (dạng `hanzi`). Retry cùng value trả feedback đã lưu, đổi đáp án trả `409` |
+| `GET /attempts/:attemptId` | Snapshot phiên của mình, thứ tự lựa chọn ổn định, feedback chỉ ở câu đã lưu. Có `kind` và `intro[]`: thẻ từ mới của bài học từ (`hanzi,pinyin,traditional,meaningVi,meaningEn,note?,example{zh,pinyin,vi,en}`), rỗng với luyện tập/kiểm tra. Mỗi câu có `stage` (tên chặng, ví dụ `"Ghép nghĩa"`; `null` với bài một chặng) |
+| `PUT /attempts/:attemptId/answers/:exerciseId` | `{value}` với ID lựa chọn, Pinyin, chuỗi chữ Hán (dạng `hanzi`) hoặc các cặp ghép `L…=R…,…` (dạng `match`; thiếu/trùng cặp trả `422 INVALID_MATCH`). Retry cùng value trả feedback đã lưu, đổi đáp án trả `409` |
 | `POST /attempts/:attemptId/submit` | Đòi trả lời đủ. Trả cùng kết quả sau khi đã nộp, gồm `score`, `passed`, `xpAwarded` |
 | `GET /attempts/:attemptId/result` | Kết quả đã finalize. Truy cập phiên người khác trả `404` |
 | `GET /review/queue?page=1&pageSize=20` | `{items,page,pageSize,hasMore}`. Tối đa 100 thẻ đến hạn của chính chủ mỗi trang. Mỗi thẻ có `glyph`, `glyphScript`, `alternateGlyph` theo dữ liệu biến thể, và `meaning` theo ngôn ngữ hỗ trợ |
@@ -42,3 +42,10 @@ Browser gửi cookie session và `Origin` khớp `WEB_ORIGIN` cho mutation. Dùn
 - Learner gõ chữ Hán; snapshot bài làm trả `type: "hanzi"`, `schemaVersion: 1`, `prompt`, `cue` và `options: null` (không có lựa chọn). Kỹ năng ôn tập là `hanziInput`.
 - Chấm trên server: chuẩn hóa NFC, bỏ mọi khoảng trắng, bỏ dấu câu ASCII/toàn chiều ở hai đầu (ví dụ `。`, `!`, `！`), phần còn lại so khớp chính xác từng chữ. Cả đáp án và đáp án đúng đều được chuẩn hóa.
 - Admin soạn bài: `type: "hanzi"`, `skill: "hanziInput"`, `expected` là chuỗi chữ Hán, `options` rỗng.
+
+## Dạng bài `match` (ghép nối, schemaVersion 1)
+
+- Snapshot trả `options` gồm mục cột trái (id bắt đầu bằng `L`, chữ Hán) và cột phải (id bắt đầu bằng `R`, nghĩa hoặc pinyin), thứ tự xáo ổn định theo phiên. Học viên chạm một mục trái rồi một mục phải để ghép; chạm lại mục đã ghép để gỡ.
+- Đáp án gửi lên: mọi mục trái ghép đúng một lần, dạng `L1=R2,L2=R1,…` (thứ tự cặp tùy ý). Chấm cả câu: đúng khi mọi cặp đúng. Feedback liệt kê các cặp đúng.
+- Kỹ năng ôn tập: `recognition` (ghép nghĩa) hoặc `pinyin` (ghép cách đọc); thẻ ôn gắn với `reviewTargetId` của câu.
+- Admin soạn bài: `type: "match"`, 2–5 cặp, `expected` ghép mỗi mục trái đúng một lần. Trường `stage` (không bắt buộc, mọi dạng câu) đặt tên chặng; các câu liền nhau cùng tên được gom thành một chặng trên thanh tiến độ.

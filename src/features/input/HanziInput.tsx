@@ -3,7 +3,10 @@ import { useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
 import { FormInput } from "@/components/ui/FormInput";
 import { learnerCopy } from "@/features/learning/learner-copy";
 import type { LearnerPreferences } from "@/features/learning/learner-settings";
-import { findCandidates, loadLexicon, loadReadings, type HanziCandidate, type IndexedWord, type Readings } from "./hanzi-candidates";
+import {
+  buildWordIndex, findCandidates, loadDictionary, loadLexicon, loadReadings,
+  type DictionaryWord, type HanziCandidate, type IndexedWord, type Readings,
+} from "./hanzi-candidates";
 
 const pageSize = 8;
 /** Phần pinyin đang gõ dở ở cuối ô. */
@@ -21,31 +24,34 @@ type HanziInputProps = {
 // #region Dữ liệu gợi ý
 function useHanziData() {
   const [readings, setReadings] = useState<Readings | null>(null);
+  const [dictionary, setDictionary] = useState<DictionaryWord[]>([]);
   const [lexicon, setLexicon] = useState<IndexedWord[]>([]);
   useEffect(() => {
     let active = true;
     loadReadings().then((data) => active && setReadings(data));
+    loadDictionary().then((data) => active && setDictionary(data));
     loadLexicon().then((data) => active && setLexicon(data));
     return () => {
       active = false;
     };
   }, []);
-  return { readings, lexicon };
+  const words = useMemo(() => buildWordIndex(dictionary, lexicon), [dictionary, lexicon]);
+  return { readings, words };
 }
 // #endregion
 
 export function HanziInput({ value, disabled, onChange, locale, script, outcome }: HanziInputProps) {
   const copy = learnerCopy(locale);
   const listId = useId();
-  const { readings, lexicon } = useHanziData();
+  const { readings, words } = useHanziData();
   const [page, setPage] = useState(0);
   const [highlight, setHighlight] = useState(0);
 
   const buffer = disabled ? "" : pendingPinyin.exec(value)?.[0] ?? "";
   const bufferStart = value.length - buffer.length;
   const candidates = useMemo(
-    () => (buffer && readings ? findCandidates(buffer, readings, lexicon, script) : []),
-    [buffer, readings, lexicon, script],
+    () => (buffer && readings ? findCandidates(buffer, readings, words, script) : []),
+    [buffer, readings, words, script],
   );
   const pageCount = Math.ceil(candidates.length / pageSize);
   const visible = candidates.slice(page * pageSize, page * pageSize + pageSize);

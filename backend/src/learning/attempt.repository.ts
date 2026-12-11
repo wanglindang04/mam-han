@@ -18,7 +18,7 @@ export const attemptColumns = `
 
 export const exerciseColumns = `
   e.id, e.type, e.schema_version AS "schemaVersion", e.prompt, e.cue,
-  e.public_config->'options' AS options
+  e.public_config->'options' AS options, e.public_config->>'stage' AS stage
 `;
 
 export async function lockAttempt(client: PoolClient, userId: string, attemptId: string) {

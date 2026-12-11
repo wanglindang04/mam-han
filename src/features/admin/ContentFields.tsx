@@ -1,8 +1,9 @@
 import type { ContentKind } from "./admin-model";
+import { MatchPairsFields, blankPairs, matchFields } from "./MatchPairsFields";
 import { useId } from 'react';
 
 export interface ExerciseValue {
-  type: "singleChoice" | "pinyin" | "hanzi";
+  type: "singleChoice" | "pinyin" | "hanzi" | "match";
   prompt: string;
   cue: string;
   options: { id: string; text: string }[];
@@ -10,6 +11,8 @@ export interface ExerciseValue {
   feedback: string;
   reviewTargetId: string;
   skill: "recognition" | "pinyin" | "hanziInput";
+  /** Tên chặng khi bài có nhiều chặng (ví dụ "Ghép nghĩa"). */
+  stage?: string;
 }
 export const blankExercise = (): ExerciseValue => ({
   type: "singleChoice",
@@ -155,17 +158,18 @@ export function ExerciseFields({
                     : event.target.value === "hanzi"
                       ? "hanziInput"
                       : "recognition",
-                expected: event.target.value === "singleChoice" ? "a" : "",
-                options:
-                  event.target.value === "singleChoice"
-                    ? blankExercise().options
-                    : [],
+                ...(event.target.value === "singleChoice"
+                  ? { expected: "a", options: blankExercise().options }
+                  : event.target.value === "match"
+                    ? matchFields(blankPairs())
+                    : { expected: "", options: [] }),
               })
             }
           >
             <option value="singleChoice">Chọn một đáp án</option>
             <option value="pinyin">Nhập Pinyin</option>
             <option value="hanzi">Gõ chữ Hán</option>
+            <option value="match">Ghép nối</option>
           </select>
         </label>
         <label className="admin-field">
@@ -186,6 +190,13 @@ export function ExerciseFields({
         </label>
       </div>
       <TextField
+        label="Chặng"
+        required={false}
+        hint="Các câu liền nhau cùng tên chặng được gom thành một chặng trên thanh tiến độ."
+        value={value.stage ?? ""}
+        onChange={(next) => set("stage", next || undefined)}
+      />
+      <TextField
         label="Yêu cầu"
         value={value.prompt}
         onChange={(next) => set("prompt", next)}
@@ -195,7 +206,22 @@ export function ExerciseFields({
         value={value.cue}
         onChange={(next) => set("cue", next)}
       />
-      {value.type === "singleChoice" ? (
+      {value.type === "match" ? (
+        <>
+          <MatchPairsFields value={value} onChange={(fields) => onChange({ ...value, ...fields })} />
+          <label className="admin-field">
+            <span>Kỹ năng ôn tập</span>
+            <select
+              className="admin-input"
+              value={value.skill}
+              onChange={(event) => set("skill", event.target.value)}
+            >
+              <option value="recognition">Nhận diện nghĩa</option>
+              <option value="pinyin">Cách đọc</option>
+            </select>
+          </label>
+        </>
+      ) : value.type === "singleChoice" ? (
         <>
           <div className="admin-form-grid">
             {value.options.map((option, index) => (

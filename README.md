@@ -54,7 +54,9 @@ Stack: React 19, Vite 8, React Router, TypeScript strict, Tailwind v4 qua Vite p
 
 ## Triển khai tĩnh
 
-Upload toàn bộ **nội dung** thư mục `dist/` lên web root của hosting tĩnh. Landing và showcase tự chạy với bản build này. Khu vực lớp học dùng thêm NestJS qua proxy `/api/`. Dùng `vite preview` để xem thử cục bộ. [Hướng dẫn deploy Vite](https://vite.dev/guide/static-deploy.html).
+Deploy lên Vercel (frontend + API cùng một domain, Vercel Services): xem [docs/DEPLOY_VERCEL.md](docs/DEPLOY_VERCEL.md).
+
+Hoặc upload toàn bộ **nội dung** thư mục `dist/` lên web root của hosting tĩnh. Landing và showcase tự chạy với bản build này. Khu vực lớp học dùng thêm NestJS qua proxy `/api/`. Dùng `vite preview` để xem thử cục bộ. [Hướng dẫn deploy Vite](https://vite.dev/guide/static-deploy.html).
 
 Entry `index.html` → `src/main.tsx` → `src/App.tsx`. Build sao chép SPA shell cho các route tĩnh trong [bản đồ màn hình](docs/SCREEN_MAP.md). File `_redirects` cung cấp fallback cho route động trên hosting hỗ trợ cú pháp này. Trên Nginx có thể dùng `try_files $uri $uri/ /index.html;` cho route frontend.
 

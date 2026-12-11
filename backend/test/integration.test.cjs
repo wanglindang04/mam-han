@@ -113,11 +113,21 @@ test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, a
   const secondLesson = "hsk1-j01-v2";
   const { rows: rubric } = await db.query(`
     SELECT type, public_config->'options' AS options, private_rubric->>'answer' AS answer, private_rubric->>'feedback' AS feedback
-    FROM mam_han.exercises WHERE lesson_id = $1 AND lesson_version = 1 ORDER BY position
+    FROM mam_han.exercises WHERE lesson_id = $1 AND lesson_version = 2 ORDER BY position
   `, [firstLesson]);
+  const { rows: [{ reviewCards }] } = await db.query(`
+    SELECT count(DISTINCT (review_target_id, skill))::int AS "reviewCards"
+    FROM mam_han.exercises WHERE lesson_id = $1 AND lesson_version = 2
+  `, [firstLesson]);
+  /** Ghép sai: mỗi mục trái nhận mục phải của cặp kế tiếp. */
+  const wrongMatch = (answer) => {
+    const pairs = answer.split(",").map((pair) => pair.split("="));
+    return pairs.map(([left], index) => `${left}=${pairs[(index + 1) % pairs.length][1]}`).join(",");
+  };
   const validAnswers = rubric.map((exercise) => exercise.answer);
   const wrongAnswers = rubric.map((exercise) => (exercise.type === "singleChoice"
     ? exercise.options.find((option) => option.id !== exercise.answer).id
+    : exercise.type === "match" ? wrongMatch(exercise.answer)
     : exercise.type === "pinyin" ? "a1" : "错"));
   await t.test("AC09, AC13, AC15, AC45 — locking, resume, private fields and ownership", async () => {
     assert.equal((await session(`/lessons/${secondLesson}/attempts`, post())).status, 403);
@@ -130,10 +140,13 @@ test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, a
     assert.equal((await other(`${path}/submit`, post())).status, 404);
     assert.equal((await session(`${path}/submit`, post())).body.code, "LESSON_INCOMPLETE");
     const initial = await session(path);
-    assert.equal(initial.body.lessonVersion, 1);
+    assert.equal(initial.body.lessonVersion, 2, "Vocabulary lessons use the multi-stage version");
     assert.equal(initial.body.exercises.length, rubric.length);
     assert.equal(initial.body.kind, "vocab");
     assert.equal(initial.body.intro.length, 7);
+    assert.equal(initial.body.exercises[0].type, "match");
+    assert.equal(initial.body.exercises[0].stage, "Ghép nghĩa");
+    assert.equal(initial.body.exercises.at(-1).stage, "Gõ pinyin và chữ Hán");
     assert.doesNotMatch(JSON.stringify(initial.body), /expected|privateRubric|correctOption/);
     assert.ok(!JSON.stringify(initial.body.exercises).includes(rubric[0].feedback), "Feedback stays private before answering");
     const [first] = initial.body.exercises;
@@ -223,7 +236,7 @@ test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, a
     assert.equal((await replay(validAnswers)).xpAwarded, 0);
     const final = (await session("/learning/home")).body;
     assert.equal(final.xp, 40);
-    assert.equal(final.dueCount, 9, "One review card per word and skill of the first lesson");
+    assert.equal(final.dueCount, reviewCards, "One review card per word and skill of the first lesson");
     assert.equal(final.lessons[0].bestScore, 100);
     assert.equal(final.lessons[1].state, "inProgress");
   });

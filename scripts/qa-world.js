@@ -135,7 +135,13 @@ async (page) => {
   assert(await exercise.locator(".intro-card__glyph").textContent() === "好", "Next card shows the following word");
   for (let card = 2; card < 7; card += 1) await exercise.getByRole("button", { name: "Thẻ tiếp", exact: true }).click();
   await exercise.getByRole("button", { name: "Bắt đầu luyện tập", exact: true }).click();
-  await exercise.getByRole("radio", { name: "bạn, anh, chị (ngôi thứ hai)", exact: true }).check();
+  // Chặng đầu: ghép chữ Hán với nghĩa (nội dung content/hsk30-l1, hành trình 1, nhóm từ 1).
+  const meanings = { "你": "bạn, anh, chị (ngôi thứ hai)", "好": "tốt, khỏe, hay", "我": "tôi, tớ, mình", "您": "ngài, ông, bà (lịch sự)", "再见": "tạm biệt, hẹn gặp lại", "谢谢": "cảm ơn", "不客气": "đừng khách sáo, không có gì" };
+  const leftColumn = exercise.getByRole("list", { name: "Chữ Hán" });
+  for (const hanzi of await leftColumn.locator(".match-item span[lang]").allTextContents()) {
+    await leftColumn.getByRole("button", { name: hanzi, exact: true }).click();
+    await exercise.getByRole("list", { name: "Đáp án" }).getByRole("button", { name: meanings[hanzi], exact: true }).click();
+  }
   await exercise.getByRole("button", { name: "Kiểm tra", exact: true }).click();
   await exercise.getByRole("status").filter({ hasText: "Chính xác." }).waitFor();
   if (screenshotDirectory) await page.screenshot({ path: screenshotDirectory + "/lesson.png", fullPage: true });
@@ -143,12 +149,12 @@ async (page) => {
   await page.waitForURL("**/learn");
   await button("Xem trạm · Chào hỏi và cảm ơn · Đang học").click();
   await button("Học tiếp · Chào hỏi và cảm ơn").click();
-  await page.getByText("1/10 câu đã trả lời").waitFor();
+  await page.getByText("1/16 câu đã trả lời").waitFor();
   assert(page.url() === attemptUrl, "Returning to the map preserves the saved exercise");
   const direct = await page.context().newPage();
   try {
     await direct.goto(attemptUrl);
-    await direct.getByText("1/10 câu đã trả lời").waitFor();
+    await direct.getByText("1/16 câu đã trả lời").waitFor();
     assert(await direct.locator(".world-map__viewport").count() === 0, "A direct attempt link still opens a standalone lesson");
   } finally {
     await direct.close();

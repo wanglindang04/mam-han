@@ -23,10 +23,25 @@ const source = {
   license: text,
   mediaIds: z.array(z.uuid()).max(10).default([]),
 };
+/** Ghép nối: số mục trái = phải (2–5), đáp án ghép mỗi mục đúng một lần. */
+function validMatch(options: { id: string }[], expected: string, skill: string) {
+  const left = options.filter((option) => option.id.startsWith("L")).map((option) => option.id);
+  const right = options.filter((option) => option.id.startsWith("R")).map((option) => option.id);
+  const pairs = expected.split(",").map((pair) => pair.split("="));
+  return (skill === "recognition" || skill === "pinyin")
+    && left.length >= 2 && left.length <= 5 && left.length === right.length
+    && left.length + right.length === options.length
+    && new Set(options.map((option) => option.id)).size === options.length
+    && pairs.length === left.length
+    && new Set(pairs.map(([id]) => id)).size === left.length
+    && new Set(pairs.map(([, id]) => id)).size === left.length
+    && pairs.every((pair) => pair.length === 2 && left.includes(pair[0]) && right.includes(pair[1]));
+}
+
 const option = z.object({ id: z.string().min(1).max(50), text: text }).strict();
 export const exerciseSchema = z
   .object({
-    type: z.enum(["singleChoice", "pinyin", "hanzi"]),
+    type: z.enum(["singleChoice", "pinyin", "hanzi", "match"]),
     prompt: text,
     cue: text,
     options: z.array(option).max(10).default([]),
@@ -34,6 +49,7 @@ export const exerciseSchema = z
     feedback: text,
     reviewTargetId: z.string().min(1).max(150),
     skill: z.enum(["recognition", "pinyin", "hanziInput"]),
+    stage: z.string().trim().max(40).optional(),
   })
   .strict()
   .superRefine((value, context) => {
@@ -53,6 +69,12 @@ export const exerciseSchema = z
       context.addIssue({
         code: "custom",
         message: "Pinyin questions must target the pinyin skill.",
+      });
+    if (value.type === "match" && !validMatch(value.options, value.expected, value.skill))
+      context.addIssue({
+        code: "custom",
+        message:
+          "Match questions need 2–5 left (L…) and right (R…) options, every left paired once in expected (L1=R2,…), and the recognition or pinyin skill.",
       });
     if (value.type === "hanzi" && (value.skill !== "hanziInput" || value.options.length > 0))
       context.addIssue({

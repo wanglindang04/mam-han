@@ -62,6 +62,8 @@ export interface Exercise {
   prompt: string;
   cue: string;
   options: { id: string; text: string }[];
+  /** Tên chặng của bài nhiều chặng ("Ghép nghĩa"…); null với bài một chặng. */
+  stage?: string | null;
   answer: AnswerFeedback | null;
 }
 
