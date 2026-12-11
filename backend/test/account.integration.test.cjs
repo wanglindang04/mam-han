@@ -8,7 +8,7 @@ process.env.SMTP_URL = "smtp://127.0.0.1:2525";
 process.env.MAIL_FROM = "Mầm Hán <test@example.com>";
 process.env.AUTH_ENCRYPTION_KEY ||= randomBytes(32).toString("base64");
 process.env.CONSENT_REQUIRED = "true";
-const { createApp } = require("../dist/app.js");
+const { createApp } = require("../dist/create-app.js");
 const {
   AccountMailService,
 } = require("../dist/identity/account-mail.service.js");

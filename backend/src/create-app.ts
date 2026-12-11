@@ -7,13 +7,17 @@ import { AppModule } from "./app.module";
 import { configureHttp } from "./common/http";
 import { readConfig } from "./config";
 
-export async function createApp() {
-  const config = readConfig();
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+/** Tùy chọn khởi tạo Nest dùng chung cho main.ts (chạy thật, Vercel) và test. */
+export function appOptions(config: ReturnType<typeof readConfig>) {
+  return {
     bodyParser: false,
     abortOnError: false,
-    logger: config.NODE_ENV === "test" ? false : new ConsoleLogger({ json: true }),
-  });
+    logger: config.NODE_ENV === "test" ? (false as const) : new ConsoleLogger({ json: true }),
+  };
+}
+
+/** Middleware, prefix, validation và OpenAPI (ngoài production). */
+export function configureApp(app: NestExpressApplication, config: ReturnType<typeof readConfig>) {
   configureHttp(app, config);
   if (config.NODE_ENV !== "production") {
     const api = new DocumentBuilder().setTitle("Mầm Hán API").setVersion("1")
@@ -25,4 +29,11 @@ export async function createApp() {
     });
   }
   return app;
+}
+
+/** Dựng app đầy đủ, chưa listen (test tích hợp). */
+export async function createApp() {
+  const config = readConfig();
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, appOptions(config));
+  return configureApp(app, config);
 }

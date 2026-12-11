@@ -8,7 +8,7 @@ process.env.CONSENT_REQUIRED = "true";
 process.env.AUTH_REQUIRE_VERIFIED_EMAIL = "false";
 process.env.ADMIN_MFA_REQUIRED = "true";
 process.env.AUTH_ENCRYPTION_KEY ||= randomBytes(32).toString("base64");
-const { createApp } = require("../dist/app.js");
+const { createApp } = require("../dist/create-app.js");
 const { createPool } = require("../dist/database/pool.js");
 const { hashPassword } = require("../dist/identity/credentials.js");
 

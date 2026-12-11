@@ -7,6 +7,8 @@ Một project Vercel, một domain, hai service khai báo trong [`vercel.json`](
 | `frontend` | `./` | `/` (mọi đường dẫn còn lại) | File tĩnh từ `dist/` (Vite) |
 | `backend` | `backend/` | `/api/*`, `/health/*` | Một Vercel Function NestJS (Fluid compute) |
 
+Backend được build bằng `tsc` (`npm run build` → `backend/dist`). Vercel chạy `dist/main.js` vì service khai báo `outputDirectory: "dist"`, nên metadata decorator của Nest vẫn do `tsc` sinh ra. Bộ dò của Vercel chỉ nhận file vào có `import` từ `@nestjs/core` và gọi `app.listen()`, theo thứ tự `main`, `app`, `index`, `server`. Vì vậy app được tạo ngay trong `src/main.ts`, còn phần dựng dùng chung nằm ở `src/create-app.ts`. Không đặt file tên `app.ts`, `index.ts` hay `server.ts` ở gốc `src/`, để Vercel không chọn nhầm.
+
 Thứ tự rewrite: `/api/(.*)` và `/health/(.*)` tới `backend`, rồi `/(.*)` tới `frontend`. Backend nhận nguyên đường dẫn (`/api/v1/...`), khớp với global prefix `api/v1` sẵn có. Trong service `frontend`, rewrite `/(.*)` → `/index.html` chỉ áp dụng khi không có file tĩnh trùng tên. Nhờ vậy tải lại `/learn`, `/admin/content`… không bị 404, còn `/assets/*`, `/art/*` vẫn trả file thật. Frontend gọi API bằng URL tương đối `/api/v1` (`src/features/learning/api.ts`), không cần biến môi trường.
 
 Tài liệu gốc: [Vercel Services](https://vercel.com/kb/guide/vercel-services), [NestJS trên Vercel](https://vercel.com/docs/frameworks/backend/nestjs). Services đang ở bản Beta.
@@ -67,6 +69,11 @@ Origin được phép gọi API có cookie gồm `WEB_ORIGIN` và các domain Ve
 - **Tài nguyên Hobby:** tệp tĩnh lớn nhất là từ điển bộ gõ (362 KB gzip), chỉ tải khi mở bài gõ chữ. Ảnh trong `public/art` là WebP. Các file `dist/assets/*` có hash nên được cache 1 năm.
 - **Không dùng:** WebSocket, tiến trình nền lâu dài, ghi file cục bộ (ảnh admin lưu trong PostgreSQL). Backend chỉ đọc file JSON trong `backend/seed`.
 - **Services là bản Beta:** cú pháp có thể đổi. Bản này đã đối chiếu `vercel.json` với schema `https://openapi.vercel.sh/vercel.json` (mọi khóa hợp lệ), nhưng chưa thử deploy thật.
+
+## Sự cố đã gặp
+
+- **`Cannot find module 'reflect-metadata'`, require stack `/var/task/app.js`:** Vercel đã chọn `src/app.ts` làm file vào, vì `src/main.ts` khi đó không import trực tiếp `@nestjs/core`. File này không gọi `listen`, và Vercel tự biên dịch TypeScript nhưng không đóng gói đủ thư viện. Đã sửa: tạo app ngay trong `main.ts`, đổi tên `app.ts` thành `create-app.ts`, chạy bản `tsc` trong `dist/`. Sau khi deploy, log build cần ghi file vào là `main`.
+- **Nếu mọi `/api/...` trả 404 của Nest:** kiểm tra trong log runtime đường dẫn Nest nhận được. Tài liệu Services ghi backend nhận nguyên `/api/...`, nhưng mã nguồn builder có chế độ cắt prefix (`VERCEL_SERVICE_ROUTE_PREFIX_STRIP`). Nếu prefix bị cắt, API sẽ nhận `/v1/...` thay vì `/api/v1/...`.
 
 ## Chạy local không đổi
 

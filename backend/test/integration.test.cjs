@@ -3,7 +3,7 @@ const { randomUUID } = require("node:crypto");
 const { test } = require("node:test");
 
 process.env.NODE_ENV = "test";
-const { createApp } = require("../dist/app.js");
+const { createApp } = require("../dist/create-app.js");
 const { createPool } = require("../dist/database/pool.js");
 
 test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, async (t) => {

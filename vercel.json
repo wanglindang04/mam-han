@@ -18,9 +18,8 @@
     "backend": {
       "root": "backend/",
       "framework": "nestjs",
-      "entrypoint": "src/main.ts",
-      "installCommand": "npm ci",
-      "buildCommand": "npm run build"
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist"
     }
   },
   "rewrites": [
