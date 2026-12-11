@@ -19,7 +19,9 @@ Mục **Học thử 3 câu** trên landing dẫn tới `/trial`. Trình duyệt 
 
 Sau onboarding có thể chọn **Kiểm tra điểm bắt đầu** (`/placement`): 12 câu thích ứng, tự lưu và đưa gợi ý nội bộ; không phải đánh giá HSK hoặc tự mở khóa bài. Mục **Tài khoản** (`/account`) có MFA, mã dự phòng dùng một lần, email/xác minh, consent và đăng xuất các phiên khác.
 
-Để bật MFA, tạo một khóa ngẫu nhiên 32 byte base64 rồi đặt vào `AUTH_ENCRYPTION_KEY` trong `backend/.env.local`; giữ khóa ổn định và không commit. Để gửi email, cấu hình `SMTP_URL` và `MAIL_FROM`. Khi chưa cấu hình, trang quên mật khẩu và gửi xác minh báo chưa sẵn sàng. `AUTH_REQUIRE_VERIFIED_EMAIL` và `CONSENT_REQUIRED` mặc định true trong production nếu không cấu hình rõ false; `ADMIN_MFA_REQUIRED` mặc định true. Tài khoản quản trị phải thiết lập MFA và có session đã xác thực trước khi vào nghiệp vụ. Các giá trị false trong `.env.example` dành cho local demo, cần rà lại trước production.
+Để bật MFA, tạo một khóa ngẫu nhiên 32 byte base64 rồi đặt vào `AUTH_ENCRYPTION_KEY` trong `backend/.env.local`; giữ khóa ổn định và không commit. Để gửi email, cấu hình `SMTP_URL` và `MAIL_FROM`. Khi chưa cấu hình, trang quên mật khẩu và gửi xác minh báo chưa sẵn sàng. `AUTH_REQUIRE_VERIFIED_EMAIL` và `CONSENT_REQUIRED` mặc định true trong production nếu không cấu hình rõ false. Theo yêu cầu người dùng, `ADMIN_MFA_REQUIRED` mặc định false: quản trị không bị bắt thiết lập tài khoản/MFA trước khi vào trang. MFA đã được người dùng tự bật vẫn xác thực ở bước đăng nhập.
+
+Trang quản trị: **http://127.0.0.1:57100/admin**. Tài khoản có `Admin.Access` được đưa vào thẳng sau đăng nhập. Dashboard, người dùng/role, học liệu có review/version publish, media, map editor theo khúc tranh, hỗ trợ, audit và cấu hình: xem [hướng dẫn Admin](docs/ADMIN.md). Đăng ký công khai không tự cấp quyền quản trị.
 
 API vẫn dùng auth Nest hiện có. Chưa chuyển sang Neon Managed Auth; connection string PostgreSQL không thay thế cấu hình dịch vụ auth. Xem [trạng thái thực tế và phần còn mở](docs/PROGRESS.md).
 

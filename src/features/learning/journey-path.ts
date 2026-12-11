@@ -10,13 +10,26 @@ import type { LessonSummary } from "./types";
 
 // #region Danh mục khúc tranh
 export type ChunkName = keyof typeof chunkCatalog.chunks;
+export interface JourneyConfig {
+  loopChunks: ChunkName[];
+  stopIndexes: Partial<Record<ChunkName, number[]>>;
+}
 
 /** Một khúc tranh: bãi dừng, đường lối mòn (tọa độ ảnh gốc) và vị trí bãi dừng trên đường đó. */
-type ChunkData = { stops: { x: number; y: number }[]; trail: number[][]; stopIndexes: number[] };
+type ChunkData = {
+  stops: { x: number; y: number }[];
+  trail: number[][];
+  stopIndexes: number[];
+};
 
 /** Khúc mở đầu, các khúc lặp vòng ở giữa, khúc sương "còn tiếp" ở cuối. */
 const START_CHUNK: ChunkName = "chunk-start";
-const LOOP_CHUNKS: readonly ChunkName[] = ["chunk-bamboo", "chunk-stream", "chunk-teahouse", "chunk-pagoda"];
+const LOOP_CHUNKS: readonly ChunkName[] = [
+  "chunk-bamboo",
+  "chunk-stream",
+  "chunk-teahouse",
+  "chunk-pagoda",
+];
 const END_CHUNK: ChunkName = "chunk-mist";
 
 /** Bề ngang tối thiểu của một khúc: trên điện thoại cắt hai bên, giữ dải lối đi ở giữa. */
@@ -83,15 +96,20 @@ export function depthOf(y: number) {
 }
 
 // #region Chọn khúc
-function chunkSequence(lessonCount: number) {
+function chunkSequence(lessonCount: number, config?: JourneyConfig) {
+  const loopChunks = config?.loopChunks.length
+    ? config.loopChunks
+    : LOOP_CHUNKS;
   const stopsPerChunk = chunkCatalog.chunks[START_CHUNK].stops.length;
   const contentChunks = Math.max(1, Math.ceil(lessonCount / stopsPerChunk));
-  const sequence: { chunk: ChunkName; mirrored: boolean }[] = [{ chunk: START_CHUNK, mirrored: false }];
+  const sequence: { chunk: ChunkName; mirrored: boolean }[] = [
+    { chunk: START_CHUNK, mirrored: false },
+  ];
   for (let index = 1; index < contentChunks; index++) {
     const loopIndex = index - 1;
     sequence.push({
-      chunk: LOOP_CHUNKS[loopIndex % LOOP_CHUNKS.length],
-      mirrored: Math.floor(loopIndex / LOOP_CHUNKS.length) % 2 === 1,
+      chunk: loopChunks[loopIndex % loopChunks.length],
+      mirrored: Math.floor(loopIndex / loopChunks.length) % 2 === 1,
     });
   }
   sequence.push({ chunk: END_CHUNK, mirrored: false });
@@ -99,7 +117,11 @@ function chunkSequence(lessonCount: number) {
 }
 // #endregion
 
-export function layoutJourney(lessons: LessonSummary[], viewportWidth: number): JourneyLayout {
+export function layoutJourney(
+  lessons: LessonSummary[],
+  viewportWidth: number,
+  config?: JourneyConfig,
+): JourneyLayout {
   const { width: sourceWidth, height: sourceHeight } = chunkCatalog.size;
   const chunkWidth = Math.max(viewportWidth, MIN_CHUNK_WIDTH);
   const chunkHeight = Math.round((chunkWidth * sourceHeight) / sourceWidth);
@@ -111,22 +133,46 @@ export function layoutJourney(lessons: LessonSummary[], viewportWidth: number): 
   const emptySlots: JourneySlot[] = [];
   let lessonIndex = 0;
 
-  const sequence = chunkSequence(lessons.length);
+  const sequence = chunkSequence(lessons.length, config);
   const trail: TrailPoint[] = [];
 
   sequence.forEach(({ chunk, mirrored }, order) => {
     const top = order * (chunkHeight - overlap);
     const tileOverlap = order === 0 ? 0 : overlap;
-    tiles.push({ key: `${order}-${chunk}`, chunk, left, top, width: chunkWidth, height: chunkHeight, mirrored, overlap: tileOverlap });
+    tiles.push({
+      key: `${order}-${chunk}`,
+      chunk,
+      left,
+      top,
+      width: chunkWidth,
+      height: chunkHeight,
+      mirrored,
+      overlap: tileOverlap,
+    });
     const toScreen = (x: number, y: number) => ({
       x: left + ((mirrored ? sourceWidth - x : x) / sourceWidth) * chunkWidth,
       y: top + (y / sourceHeight) * chunkHeight,
     });
 
     // Lối mòn: bỏ nửa dải chồng ở mỗi mép để đoạn của khúc trước nối vào khúc sau.
-    const entry: ChunkData = chunkCatalog.chunks[chunk];
+    const original: ChunkData = chunkCatalog.chunks[chunk];
+    const custom = config?.stopIndexes[chunk];
+    const entry: ChunkData =
+      custom?.length === 3
+        ? {
+            ...original,
+            stopIndexes: custom,
+            stops: custom.map((index) => ({
+              x: original.trail[index][0],
+              y: original.trail[index][1],
+            })),
+          }
+        : original;
     const minY = order === 0 ? -1 : SEAM_OVERLAP / 2;
-    const maxY = order === sequence.length - 1 ? sourceHeight + 1 : sourceHeight - SEAM_OVERLAP / 2;
+    const maxY =
+      order === sequence.length - 1
+        ? sourceHeight + 1
+        : sourceHeight - SEAM_OVERLAP / 2;
     const trailIndexOf = new Map<number, number>();
     entry.trail.forEach(([x, y], index) => {
       const isStop = entry.stopIndexes.includes(index);

@@ -3,6 +3,7 @@ const { randomUUID, randomBytes } = require("node:crypto");
 const { test } = require("node:test");
 const OTPAuth = require("otpauth");
 process.env.NODE_ENV = "test";
+process.env.ADMIN_MFA_REQUIRED = "true";
 process.env.SMTP_URL = "smtp://127.0.0.1:2525";
 process.env.MAIL_FROM = "Mầm Hán <test@example.com>";
 process.env.AUTH_ENCRYPTION_KEY ||= randomBytes(32).toString("base64");
@@ -241,12 +242,10 @@ test(
         const { MfaService } = require("../dist/identity/mfa.service.js");
         await assert.rejects(
           () =>
-            app
-              .get(MfaService)
-              .verify(userId, code, {
-                confirm: true,
-                currentTokenHash: randomBytes(32),
-              }),
+            app.get(MfaService).verify(userId, code, {
+              confirm: true,
+              currentTokenHash: randomBytes(32),
+            }),
           (error) => error.getStatus() === 401,
         );
         const confirmed = await call(

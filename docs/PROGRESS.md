@@ -22,7 +22,7 @@
 - [x] ONB-01 — Sau đăng ký, chọn hoặc bỏ qua mục tiêu học, trình độ tự đánh giá và thời lượng. Lưu chính chủ, hiển thị ở hành trình, sửa lại được.
 - [ ] LANG-01, HAN-01/02 — Glyph và nét theo biến thể trong Hanzi Lab, tách chứng cứ viết giản/phồn (AC04).
 - [x] ONB-01, SEC-01/02 — API/UI xác minh email và khôi phục bằng liên kết băm, hết hạn, dùng một lần; reset thu hồi toàn bộ session, request khôi phục có phản hồi chung. Kiểm thử gửi vào bộ nhận thư nội bộ, không gửi thư bên ngoài.
-- [x] SEC-01, RBAC-01 — MFA TOTP, secret mã hóa AES-GCM, chống dùng lại mã, 8 mã dự phòng băm dùng một lần. Bật MFA thu hồi phiên khác, quản trị cần session đã xác thực MFA; không cho quản trị tắt MFA khi policy đang bật.
+- [x] SEC-01, RBAC-01 — MFA TOTP, secret mã hóa AES-GCM, chống dùng lại mã, 8 mã dự phòng băm dùng một lần. Bật MFA thu hồi phiên khác, quản trị cần session đã xác thực MFA khi policy bắt buộc được bật (mặc định tắt theo chỉ đạo mới); không cho quản trị tắt MFA khi policy đang bật.
 - [x] ONB-01, PRIV-01 (phạm vi consent) — Đăng ký có chấp nhận thông báo dữ liệu, lưu version/thời gian ở server; trang tài khoản hiển thị consent, email và session, có thao tác thu hồi phiên khác. Chính sách privacy đầy đủ/export/delete ở M5.
 - [ ] ONB-01 — Cấu hình SMTP và kiểm tra gửi/nhận email thật trước production. Người dùng xác nhận chưa có SMTP, giữ trạng thái chưa sẵn sàng. Chính sách xác minh và consent mặc định được ép trong production nếu không tắt rõ ràng.
 - [x] ONB-01 — Học thử 3 câu, lưu từng đáp án, chấm trên server và gộp phiên đã hoàn tất vào tài khoản. Retry hoặc claim đồng thời không nhân bản attempt hay XP (AC01–02).
@@ -40,9 +40,15 @@
 
 ## M1 — Content
 
+- [x] CMS-01/02/04, UI-05, RBAC-01 — Admin shell tham khảo Hydrogen/Isomorphic, dashboard dữ liệu thật, users/roles, 7 loại catalog, draft/revision/review độc lập/publish/schedule/retire, history/diff và nhận xét duyệt. Lesson publish nối vào engine và giữ version/title/rubric của attempt cũ.
+- [x] CMS-03 (phạm vi JSON/CSV) — Dry-run và commit tối đa 10 dòng, phát hiện trùng, idempotency, export trang hiện tại chống formula injection; không ghi đè published.
+- [x] CMS-02, MAP-01 — Media ảnh 2 MB kiểm tra/re-encode/private preview, bảo vệ tham chiếu; support/content-issue/moderation cases; cấu hình đăng ký/học thử có hiệu lực thật; audit chỉ đọc.
+- [x] MAP-01, UI-05 — Nối lại map editor theo khúc tranh cuộn mới: `/admin/map` chỉnh stopIndexes trên trail và loop order, config server được `layoutJourney` của học viên sử dụng. Không dùng editor tọa độ cố định cũ để giả vờ chỉnh bản đồ mới.
+- [x] UI-05 — Theo chỉ đạo mới, Admin đăng nhập vào thẳng console, không bắt đổi mật khẩu/MFA trong Tài khoản. `ADMIN_MFA_REQUIRED=false`, vẫn kiểm `Admin.Access` và permission từng API; bảo mật tài khoản là tùy chọn.
+
 - [ ] LANG-02/03, CUR-01–03, DATA-01, SEED-01 — Dữ liệu chuẩn hóa, source/license, curriculum và seed đủ số lượng.
-- [ ] CMS-01/02/04, UI-05, EVT-01 — CMS, media, review/publish/retire, validate locale/graph/schema, version pin (AC06–08, AC48).
-- [ ] CMS-03 — Dry-run, import draft theo lô và retry theo dòng (AC46).
+- [ ] CMS-01/02/04, EVT-01 — Các phần mở rộng còn lại: full normalized content model, audio/video/transcode/AV, course engine đầy đủ, search reindex/outbox và quality review production.
+- [ ] CMS-03 — XLSX, import job lớn, retry/partial recovery theo dòng và scan/TTL tệp private (AC46).
 
 ## M2 — Learning
 
@@ -82,6 +88,19 @@
 - [ ] M8 — HAN-05, PVP-01, SOC-01, CLASS-01, BIZ-01, E36, E41–42, E50; speech/tutor nâng cao (AC57–59).
 
 ## Kết quả kiểm chứng
+
+**11/12/2026 — hoàn thiện Admin.** Console ở `/admin`, cấu trúc giao diện tham khảo Hydrogen/Isomorphic. Giữ các thay đổi bản đồ cuộn/Design System V2 mới trong workspace; nối editor admin vào `journey-config` thực sự được bản đồ và Tiểu Hổ sử dụng. Theo chỉ đạo mới, Admin vào thẳng console, không bắt thiết lập Tài khoản; MFA do người dùng tự bật vẫn hoạt động.
+
+| Kiểm tra Admin | Kết quả |
+|---|---|
+| Frontend / backend build | Thành công, TypeScript đạt |
+| Backend unit | 7 tests đạt |
+| Integration trên Neon | Suite base 6, account 8 và admin 9 tests đạt, tổng 23 tính cả suite cha. Có kiểm tra xuất bản phiên bản mới, attempt cũ và scheduled job chồng nhau |
+| `scripts/qa-admin.js` | 28 checks đạt trên tài khoản QA riêng chưa bật MFA: dashboard, CRUD user/content/case, import, media, map editor theo khúc, dark mode, modal keyboard và 360px |
+| `scripts/qa-world.js` | 18 checks hồi quy đạt, gồm chunk map, Tiger 2.5D, trail walk, node/lesson và mobile |
+| Fixture cleanup | Dọn các tài khoản QA admin và dữ liệu nháp đúng namespace/ID; không thay tài khoản admin thật hoặc tiến độ người học |
+
+Hướng dẫn scope, role, quy trình, bootstrap và chạy lại QA: [ADMIN.md](ADMIN.md). Không coi các engine exam/PvP/billing, full normalization, media AV/transcode hay import XLSX là đã hoàn thành.
 
 **11/12/2026 — cổng local.** Frontend dev và preview dùng `57100` (khai báo chung trong `vite.config.ts`, strict port). API chuyển sang `57200`; `WEB_ORIGIN` mặc định, `.env.example`, cấu hình local, URL README và các script QA đã đổi đồng bộ để session/CSRF/CORS hoạt động trên origin mới.
 

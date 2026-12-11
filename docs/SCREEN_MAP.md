@@ -1,5 +1,7 @@
 # Màn hình
 
+Các route quản trị `/admin`, `/admin/users`, `/admin/roles`, `/admin/content`, `/admin/content/:id`, `/admin/map`, `/admin/media`, `/admin/cases`, `/admin/audit`, `/admin/system`: xem [ADMIN](ADMIN.md). Dùng role/permission thật, không chặn Admin qua màn thiết lập tài khoản.
+
 | Route đã nối | Hành vi |
 |---|---|
 | `/`, `/showcase` | Landing, ôn thẻ từ mẫu và thư viện component. **Học thử 3 câu** mở bài khách, **Vào lớp** mở Hành trình và đưa khách qua đăng nhập. Cách học, Lộ trình và Góc luyện tập cuộn đến mục tương ứng trong trang. Landing dùng diện mạo "Đảo phiêu lưu" (Design System V2): hero ban ngày trong khung blob, chữ Hán nổi (chạm/Tab + Enter để xem pinyin và nghĩa), vùng đất theo cấp, thẻ chuỗi ngày và ấn triện minh họa, CTA cuối có Tiểu Hổ cầm bản đồ |

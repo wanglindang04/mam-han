@@ -27,6 +27,7 @@ import { AdminDashboardService } from "./admin-dashboard.service";
 import { AdminOpsService } from "./admin-ops.service";
 import { AdminMediaService } from "./admin-media.service";
 import { AdminMapService } from "./admin-map.service";
+import { JourneyConfigService } from "./journey-config.service";
 import { pageSchema, parse } from "./admin-common";
 
 @ApiTags("Admin")
@@ -41,6 +42,7 @@ export class AdminController {
     private readonly ops: AdminOpsService,
     private readonly media: AdminMediaService,
     private readonly map: AdminMapService,
+    private readonly journey: JourneyConfigService,
     private readonly db: DatabaseService,
   ) {}
   @Get("dashboard") @RequirePermissions("Admin.Dashboard") overview() {
@@ -147,6 +149,17 @@ export class AdminController {
       )
     ).rows;
   }
+  @Get("journey-config")
+  @RequirePermissions("Curriculum.Manage")
+  journeyEditor() {
+    return this.journey.editor();
+  }
+  @Put("journey-config") @RequirePermissions("Curriculum.Manage") saveJourney(
+    @Req() request: SessionRequest,
+    @Body() body: unknown,
+  ) {
+    return this.journey.save(request.principal, body);
+  }
   @Get("map") @RequirePermissions("Curriculum.Manage") mapLayout() {
     return this.map.get();
   }
@@ -223,7 +236,13 @@ export class AdminController {
 @RequirePermissions("Learning.Use")
 @Controller("learning")
 export class WorldLayoutController {
-  constructor(private readonly map: AdminMapService) {}
+  constructor(
+    private readonly map: AdminMapService,
+    private readonly journey: JourneyConfigService,
+  ) {}
+  @Get("journey-config") journeyConfig() {
+    return this.journey.get();
+  }
   @Get("world-layout") get() {
     return this.map.get();
   }

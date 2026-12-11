@@ -32,6 +32,24 @@ export default function AuthPage({ register = false }: { register?: boolean }) {
         }),
       });
       const returnTo = learnerReturnPath(location.state?.returnTo);
+      if (!register) {
+        const account = await api<{
+          permissions: string[];
+          mustChangePassword: boolean;
+          mfaEnabled: boolean;
+          mfaAuthenticated: boolean;
+        }>("/me");
+        if (account.permissions.includes("Admin.Access")) {
+          navigate(returnTo.startsWith("/admin") ? returnTo : "/admin", {
+            replace: true,
+          });
+          return;
+        }
+        if (account.mustChangePassword) {
+          navigate("/account", { replace: true, state: { adminSetup: true } });
+          return;
+        }
+      }
       if (register)
         navigate("/onboarding", { replace: true, state: { returnTo } });
       else navigate(returnTo, { replace: true });

@@ -22,7 +22,7 @@ const envSchema = z.object({
     .optional(),
   AUTH_REQUIRE_VERIFIED_EMAIL: z.enum(["true", "false"]).optional(),
   CONSENT_REQUIRED: z.enum(["true", "false"]).optional(),
-  ADMIN_MFA_REQUIRED: z.enum(["true", "false"]).default("true"),
+  ADMIN_MFA_REQUIRED: z.enum(["true", "false"]).default("false"),
 });
 
 export function readConfig() {

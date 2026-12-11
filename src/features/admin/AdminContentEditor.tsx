@@ -17,6 +17,7 @@ import {
   type ContentKind,
 } from "./admin-model";
 import { useAdmin } from "./useAdmin";
+import { ContentComparison } from "./ContentComparison";
 
 export default function AdminContentEditor() {
   const { id } = useParams();
@@ -233,6 +234,19 @@ export default function AdminContentEditor() {
           )}
         </form>
         <aside className="admin-editor-aside">
+          {item && <ContentComparison item={item} />}
+          {!!item?.reviewNotes?.length && (
+            <section className="admin-card">
+              <h2>Nhận xét duyệt</h2>
+              {item.reviewNotes.map((note, index) => (
+                <div className="admin-review-note" key={index}>
+                  <strong>{note.reviewer ?? "Hệ thống"}</strong>
+                  <p>{note.reason}</p>
+                  <small>{dateText(note.createdAt)}</small>
+                </div>
+              ))}
+            </section>
+          )}
           <section className="admin-card">
             <h2>Quy trình biên tập</h2>
             {item ? (

@@ -13,6 +13,7 @@ import { AdminDashboardService } from "./admin-dashboard.service";
 import { AdminOpsService } from "./admin-ops.service";
 import { AdminMediaService } from "./admin-media.service";
 import { AdminMapService } from "./admin-map.service";
+import { JourneyConfigService } from "./journey-config.service";
 
 @Injectable()
 class ContentScheduler implements OnModuleInit, OnApplicationShutdown {
@@ -48,6 +49,7 @@ class ContentScheduler implements OnModuleInit, OnApplicationShutdown {
     AdminOpsService,
     AdminMediaService,
     AdminMapService,
+    JourneyConfigService,
     ContentScheduler,
   ],
 })

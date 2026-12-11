@@ -27,7 +27,7 @@ const AdminContentList = lazy(
 const AdminContentEditor = lazy(
   () => import("./features/admin/AdminContentEditor"),
 );
-const AdminMap = lazy(() => import("./features/admin/AdminMap"));
+const AdminMap = lazy(() => import("./features/admin/AdminJourneyMap"));
 const AdminMedia = lazy(() => import("./features/admin/AdminMedia"));
 const AdminCases = lazy(() => import("./features/admin/AdminCases"));
 const AdminAudit = lazy(() => import("./features/admin/AdminAudit"));

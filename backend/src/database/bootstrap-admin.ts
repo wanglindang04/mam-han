@@ -26,7 +26,7 @@ async function bootstrap() {
         console.log("The requested administrator is already configured.");
         return;
       }
-      if (admins.length)
+      if (admins.length && !process.argv.includes("--allow-existing"))
         throw new Error(
           "An administrator exists. Assign additional roles through the protected console.",
         );
@@ -38,7 +38,7 @@ async function bootstrap() {
       );
       if (!user) {
         const result = await client.query<{ id: string }>(
-          "INSERT INTO mam_han.users(email,display_name,password_hash,password_change_required,bootstrap_expires_at) VALUES($1,'Quản trị viên',$2,true,now()+interval '24 hours') RETURNING id",
+          "INSERT INTO mam_han.users(email,display_name,password_hash,password_change_required,bootstrap_expires_at) VALUES($1,'Quản trị viên',$2,false,NULL) RETURNING id",
           [email, await hashPassword(password)],
         );
         user = result.rows[0];
@@ -63,9 +63,7 @@ async function bootstrap() {
         user.id,
         "Khởi tạo quản trị viên đầu tiên bằng công cụ môi trường máy chủ.",
       );
-      console.log(
-        "Administrator configured. Change the temporary password and enable MFA before accessing /admin.",
-      );
+      console.log("Administrator configured. Sign in and open /admin.");
     });
   } finally {
     await db.onApplicationShutdown();

@@ -441,6 +441,42 @@ test(
       },
     );
     await t.test(
+      "Scheduled publication creates one immutable version even when jobs overlap",
+      async () => {
+        const id = await content(asAdmin, {
+          ...vocabulary,
+          slug: `${prefix}-scheduled`,
+        });
+        assert.equal((await action(asAdmin, id, "submit")).status, 200);
+        assert.equal((await action(asReviewer, id, "approve")).status, 200);
+        const record = await detail(id);
+        const scheduled = await asAdmin(
+          `/admin/content/${id}/actions`,
+          post({
+            action: "schedule",
+            revision: record.revision,
+            reason: "QA đặt lịch xuất bản đã duyệt.",
+            scheduledAt: new Date(Date.now() + 120_000).toISOString(),
+          }),
+        );
+        assert.equal(scheduled.status, 200);
+        await db.query(
+          "UPDATE mam_han.admin_content SET scheduled_at=now()-interval '1 second' WHERE id=$1",
+          [id],
+        );
+        const {
+          AdminContentService,
+        } = require("../dist/admin/admin-content.service.js");
+        await Promise.all([
+          app.get(AdminContentService).publishDue(),
+          app.get(AdminContentService).publishDue(),
+        ]);
+        const published = await detail(id);
+        assert.equal(published.status, "published");
+        assert.equal(published.versions.length, 1);
+      },
+    );
+    await t.test(
       "Import dry-run and retry are safe and audit data does not expose credentials",
       async () => {
         const key = randomUUID(),
@@ -681,6 +717,34 @@ test(
           ).status,
           409,
         );
+        const journey = (await asAdmin("/admin/journey-config")).body;
+        assert.ok(journey.catalog.chunks["chunk-start"]);
+        const journeySave = await asAdmin("/admin/journey-config", {
+          method: "PUT",
+          body: {
+            revision: journey.revision,
+            config: journey.config,
+            reason: "QA lưu cấu hình khúc tranh nguyên bản.",
+          },
+        });
+        assert.equal(journeySave.status, 200);
+        assert.deepEqual(
+          (await request(learner.cookie, "/learning/journey-config")).body
+            .config,
+          journey.config,
+        );
+        const invalidJourney = await asAdmin("/admin/journey-config", {
+          method: "PUT",
+          body: {
+            revision: journeySave.body.revision,
+            config: {
+              ...journey.config,
+              stopIndexes: { "chunk-start": [99999, 1, 2] },
+            },
+            reason: "QA từ chối bãi dừng không hợp lệ.",
+          },
+        });
+        assert.equal(invalidJourney.status, 400);
         const map = (await asAdmin("/admin/map")).body;
         const saved = await asAdmin("/admin/map", {
           method: "PUT",

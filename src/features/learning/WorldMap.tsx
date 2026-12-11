@@ -1,7 +1,20 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { Icon } from "@/components/ui/Icon";
 import { PaintedIcon } from "@/components/art/PaintedIcon";
-import { depthOf, layoutJourney, type JourneyLayout } from "./journey-path";
+import {
+  depthOf,
+  layoutJourney,
+  type JourneyLayout,
+  type JourneyConfig,
+} from "./journey-path";
+import { useApiResource } from "./useApiResource";
 import { useLearner } from "./learner-context";
 import { TigerGuide } from "./TigerGuide";
 import type { LessonSummary } from "./types";
@@ -33,7 +46,15 @@ function JourneyTiles({ layout }: { layout: JourneyLayout }) {
           draggable={false}
           loading={order < 2 ? "eager" : "lazy"}
           decoding="async"
-          style={{ left: tile.left, top: tile.top, width: tile.width, height: tile.height, "--seam": `${tile.overlap}px` } as CSSProperties}
+          style={
+            {
+              left: tile.left,
+              top: tile.top,
+              width: tile.width,
+              height: tile.height,
+              "--seam": `${tile.overlap}px`,
+            } as CSSProperties
+          }
         />
       ))}
       {layout.emptySlots.map((slot) => (
@@ -54,8 +75,16 @@ function JourneyTiles({ layout }: { layout: JourneyLayout }) {
 // #region Tiền cảnh: cành đào trôi chậm hơn bản đồ (parallax)
 function JourneyForeground({ scroll }: { scroll: number }) {
   return (
-    <div className="journey-foreground" aria-hidden="true" style={{ "--journey-scroll": scroll } as CSSProperties}>
-      <img className="journey-foreground__branch" src="/art/world/fg-branch.webp" alt="" />
+    <div
+      className="journey-foreground"
+      aria-hidden="true"
+      style={{ "--journey-scroll": scroll } as CSSProperties}
+    >
+      <img
+        className="journey-foreground__branch"
+        src="/art/world/fg-branch.webp"
+        alt=""
+      />
     </div>
   );
 }
@@ -71,23 +100,39 @@ export function WorldMap({
   onSelect: (id: string) => void;
 }) {
   const { copy } = useLearner();
+  const configured = useApiResource<{ config: JourneyConfig }>(
+    "/learning/journey-config",
+  );
   const viewport = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [scroll, setScroll] = useState(0);
-  const layout = useMemo(() => (width ? layoutJourney(lessons, width) : undefined), [lessons, width]);
-  const currentStop = layout?.stops.find(({ lesson }) => isCurrent(lesson)) ?? layout?.stops[0];
-  const selectedStop = layout?.stops.find(({ lesson }) => lesson.id === selectedId) ?? currentStop;
+  const layout = useMemo(
+    () =>
+      width
+        ? layoutJourney(lessons, width, configured.data?.config)
+        : undefined,
+    [lessons, width, configured.data],
+  );
+  const currentStop =
+    layout?.stops.find(({ lesson }) => isCurrent(lesson)) ?? layout?.stops[0];
+  const selectedStop =
+    layout?.stops.find(({ lesson }) => lesson.id === selectedId) ?? currentStop;
 
   // Bề ngang khung nhìn quyết định cỡ khúc tranh.
   useLayoutEffect(() => {
     const element = viewport.current;
     if (!element) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(Math.round(entry.contentRect.width)),
+    );
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
-  function scrollToStop(stop = selectedStop, behavior: ScrollBehavior = "smooth") {
+  function scrollToStop(
+    stop = selectedStop,
+    behavior: ScrollBehavior = "smooth",
+  ) {
     const element = viewport.current;
     if (!element || !stop) return;
     element.scrollTo({ top: stop.y - element.clientHeight / 2, behavior });
@@ -130,7 +175,12 @@ export function WorldMap({
         {layout && (
           <div
             className="journey-scene"
-            style={{ height: layout.height, "--node-size": `${Math.round(layout.chunkWidth * 0.085)}px` } as CSSProperties}
+            style={
+              {
+                height: layout.height,
+                "--node-size": `${Math.round(layout.chunkWidth * 0.085)}px`,
+              } as CSSProperties
+            }
           >
             <JourneyTiles layout={layout} />
             {currentStop && (
@@ -156,11 +206,24 @@ export function WorldMap({
                   aria-haspopup="dialog"
                   onClick={() => onSelect(lesson.id)}
                 >
-                  {current && <img className="world-pin__glow" src="/art/world/node-glow.webp" alt="" />}
-                  <img className="world-pin__platform" src={`/art/world/${platformByState[lesson.state]}.webp`} alt="" />
+                  {current && (
+                    <img
+                      className="world-pin__glow"
+                      src="/art/world/node-glow.webp"
+                      alt=""
+                    />
+                  )}
+                  <img
+                    className="world-pin__platform"
+                    src={`/art/world/${platformByState[lesson.state]}.webp`}
+                    alt=""
+                  />
                   {lesson.state !== "locked" && (
                     <span className="world-pin__icon">
-                      <PaintedIcon name={lesson.state === "completed" ? "done" : "lesson"} size={46} />
+                      <PaintedIcon
+                        name={lesson.state === "completed" ? "done" : "lesson"}
+                        size={46}
+                      />
                     </span>
                   )}
                   <span className="world-pin__title" lang="vi">

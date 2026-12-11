@@ -41,6 +41,12 @@ export const stateLabels: Record<string, string> = {
   rejected: "Đã từ chối",
 };
 export interface ContentItem {
+  reviewNotes?: {
+    action: string;
+    reason: string;
+    createdAt: string;
+    reviewer: string | null;
+  }[];
   id: string;
   kind: ContentKind;
   slug: string;

@@ -207,6 +207,10 @@ export class AdminUsersService {
         "INSERT INTO mam_han.user_roles(user_id,role_key) SELECT $1,unnest($2::text[])",
         [id, roles],
       );
+      await client.query(
+        "UPDATE mam_han.users u SET password_change_required=false,bootstrap_expires_at=NULL WHERE u.id=$1 AND EXISTS(SELECT 1 FROM mam_han.user_roles r JOIN mam_han.role_permissions p ON p.role_key=r.role_key WHERE r.user_id=u.id AND p.permission='Admin.Access')",
+        [id],
+      );
       await client.query("DELETE FROM mam_han.sessions WHERE user_id=$1", [id]);
       await audit(
         client,

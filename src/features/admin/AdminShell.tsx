@@ -64,13 +64,6 @@ export default function AdminShell() {
         <Link to="/learn">Về lớp học</Link>
       </main>
     );
-  if (
-    learner &&
-    (learner.mustChangePassword ||
-      !learner.mfaEnabled ||
-      !learner.mfaAuthenticated)
-  )
-    return <Navigate to="/account" replace state={{ adminSetup: true }} />;
   async function logout() {
     try {
       await api("/auth/logout", { method: "POST" });
@@ -93,7 +86,8 @@ export default function AdminShell() {
             const active =
               location.pathname === item.to.split("?")[0] &&
               (item.to.includes("?")
-                ? new URLSearchParams(location.search).get('kind')===new URLSearchParams(item.to.split('?')[1]).get('kind')
+                ? new URLSearchParams(location.search).get("kind") ===
+                  new URLSearchParams(item.to.split("?")[1]).get("kind")
                 : true);
             return (
               <div key={item.to}>
@@ -119,7 +113,11 @@ export default function AdminShell() {
           </span>
           <span>
             {learner?.displayName ?? "Đang tải…"}
-            <small>Phiên đã xác thực hai bước</small>
+            <small>
+              {learner?.mfaAuthenticated
+                ? "Phiên đã xác thực hai bước"
+                : "Tài khoản quản trị"}
+            </small>
           </span>
           <Link to="/account" aria-label="Bảo mật tài khoản">
             <AdminIcon name="settings" />

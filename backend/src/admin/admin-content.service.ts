@@ -85,7 +85,11 @@ export class AdminContentService {
       'SELECT version,title,summary,body,published_at AS "publishedAt" FROM mam_han.admin_content_versions WHERE content_id=$1 ORDER BY version DESC LIMIT 50',
       [id],
     );
-    return { ...record, versions };
+    const { rows: reviewNotes } = await this.db.query(
+      "SELECT a.action,a.reason,a.created_at AS \"createdAt\",u.display_name AS reviewer FROM mam_han.admin_audit a LEFT JOIN mam_han.users u ON u.id=a.actor_id WHERE a.entity_type='content' AND a.entity_id=$1 AND a.action IN('content.approve','content.request_changes','content.schedule_failed') ORDER BY a.id DESC LIMIT 20",
+      [id],
+    );
+    return { ...record, versions, reviewNotes };
   }
   async create(actor: Principal, input: unknown) {
     const checked = payload(input);
@@ -424,8 +428,14 @@ export class AdminContentService {
         "SELECT DISTINCT permission FROM mam_han.user_roles r JOIN mam_han.role_permissions p ON p.role_key=r.role_key JOIN mam_han.users u ON u.id=r.user_id WHERE r.user_id=$1 AND u.disabled_at IS NULL",
         [row.scheduled_by],
       );
-      if (!permissions.some((item) => item.permission === "Content.Publish"))
+      if (!permissions.some((item) => item.permission === "Content.Publish")) {
+        await this.failSchedule(
+          row.id,
+          row.revision,
+          "Người đặt lịch không còn quyền xuất bản. Cần kiểm tra và duyệt lại.",
+        );
         continue;
+      }
       const actor = {
         id: row.scheduled_by,
         permissions: permissions.map((item) => item.permission),
@@ -437,8 +447,29 @@ export class AdminContentService {
           reason: "Xuất bản theo lịch đã được quản trị viên đặt.",
         });
       } catch {
-        /* A failed schedule stays visible for manual review; no destructive retry. */
+        await this.failSchedule(
+          row.id,
+          row.revision,
+          "Lịch xuất bản chưa thực hiện được. Cần kiểm tra tham chiếu và duyệt lại.",
+        );
       }
     }
+  }
+  private async failSchedule(id: string, revision: number, reason: string) {
+    await this.db.transaction(async (client) => {
+      const result = await client.query(
+        "UPDATE mam_han.admin_content SET status='changes_requested',revision=revision+1,reviewed_by=NULL,scheduled_at=NULL,scheduled_by=NULL,updated_at=now() WHERE id=$1 AND revision=$2 AND status='scheduled' RETURNING id",
+        [id, revision],
+      );
+      if (result.rows.length)
+        await audit(
+          client,
+          null,
+          "content.schedule_failed",
+          "content",
+          id,
+          reason,
+        );
+    });
   }
 }
