@@ -7,6 +7,8 @@ const sessionDurationMs = 7 * 24 * 60 * 60 * 1000;
 export interface Principal {
   id: string;
   displayName: string;
+  /** Avatar hệ thống đã chọn; null thì hiện chữ cái đầu của tên. */
+  avatarId: string | null;
   permissions: string[];
   emailVerified: boolean;
   consentGranted: boolean;

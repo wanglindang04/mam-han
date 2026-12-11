@@ -3,6 +3,8 @@ import type { LearnerPreferences, LearningProfile } from "./learner-settings";
 export interface Learner {
   id: string;
   displayName: string;
+  /** Avatar hệ thống đã chọn (src/features/account/avatars.ts); null thì hiện chữ cái đầu. */
+  avatarId: string | null;
   permissions: string[];
   preferences: LearnerPreferences;
   learningProfile: LearningProfile | null;

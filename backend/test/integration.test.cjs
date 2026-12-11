@@ -207,6 +207,14 @@ test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, a
     const paired = (await session("/review/queue")).body.items.find((card) => card.glyph === "谢谢");
     assert.equal(paired.id, traditionalCard.id);
     assert.equal(paired.alternateGlyph, "謝謝");
+    const avatar = (avatarId) => session("/me/avatar", { method: "PUT", payload: { avatarId } });
+    assert.equal((await session("/me")).body.avatarId, null, "New accounts start without an avatar");
+    assert.deepEqual((await avatar("panda")).body, { avatarId: "panda" });
+    assert.equal((await session("/me")).body.avatarId, "panda", "Chosen avatar is part of the profile");
+    assert.equal((await avatar("unicorn")).status, 400, "Only system avatars can be chosen");
+    assert.equal((await session("/me/avatar", { method: "PUT", payload: {} })).status, 400);
+    assert.equal((await other("/me")).body.avatarId, null, "Avatar choice belongs to one account");
+    assert.deepEqual((await avatar(null)).body, { avatarId: null }, "Avatar can be cleared");
     const localizedMe = (await session("/me")).body;
     assert.equal(localizedMe.preferences.uiLocale, "en-US");
     assert.equal(localizedMe.preferences.pinyinMode, "onTap");

@@ -1,6 +1,6 @@
 import { Injectable, UnprocessableEntityException } from "@nestjs/common";
 import { DatabaseService } from "../database/database.service";
-import type { LearningProfileDto, PreferencesDto } from "./identity.dto";
+import type { AvatarDto, LearningProfileDto, PreferencesDto } from "./identity.dto";
 
 type Preferences = Required<PreferencesDto>;
 const preferenceColumns = `
@@ -12,6 +12,16 @@ const profileColumns = `goal, self_assessed_level AS level, daily_minutes AS "da
 @Injectable()
 export class LearnerProfileService {
   constructor(private readonly db: DatabaseService) {}
+
+  // #region Avatar
+  async updateAvatar(userId: string, input: AvatarDto) {
+    const { rows: [user] } = await this.db.query<{ avatarId: string | null }>(
+      `UPDATE mam_han.users SET avatar_id = $2 WHERE id = $1 RETURNING avatar_id AS "avatarId"`,
+      [userId, input.avatarId],
+    );
+    return user;
+  }
+  // #endregion
 
   async settings(userId: string) {
     const { rows: [settings] } = await this.db.query<{

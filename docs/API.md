@@ -9,7 +9,8 @@ API mặc định `http://127.0.0.1:57200`. Xem OpenAPI tại `/docs/openapi.jso
 | `GET /trial`, `POST /trial` | Đọc, bắt đầu hoặc tiếp tục bài thử 3 câu. Trả `{attempt}`, với `null` khi chưa có phiên hợp lệ. Phiên dùng cookie HttpOnly riêng có hạn 24 giờ |
 | `PUT /trial/answers/:exerciseId` | Nhận `{value}`, trả phản hồi chấm trên server. Giữ đáp án đầu. `GET /trial` trả kết quả khi đã làm đủ ba câu |
 | `POST /trial/claim` | Lưu bài thử đã hoàn tất vào tài khoản đang dùng. `register` và `login` tự gộp phiên hợp lệ từ cùng trình duyệt. Retry trên cùng tài khoản trả cùng kết quả trong thời hạn phiên |
-| `GET /me` | Danh tính tối thiểu, quyền, `preferences` và `learningProfile` của chính chủ. Hồ sơ mục tiêu là `null` trước khi lưu |
+| `GET /me` | Danh tính tối thiểu, quyền, `avatarId`, `preferences` và `learningProfile` của chính chủ. Hồ sơ mục tiêu là `null` trước khi lưu; `avatarId` là `null` khi chưa chọn avatar |
+| `PUT /me/avatar` | `{avatarId}`: một id trong danh mục avatar hệ thống (`tiger`, `panda`, `red-panda`, `rabbit`, `crane`, `fox`, `dragon`, `cat`) hoặc `null` để quay về chữ cái đầu. Trả `{avatarId}`; id khác danh mục hoặc thiếu trường trả `400` |
 | `GET/PATCH /me/preferences` | Đọc hoặc cập nhật từng trường `uiLocale`, `supportLocale`, `scriptPreference`, `pinyinMode`, `timezone` theo chuẩn IANA |
 | `PUT /me/learning-profile` | Lưu `{goal,level,dailyMinutes}` cho chính chủ. `goal` nhận `hsk`, `conversation`, `work`, `writing`, `curiosity`. `level` nhận `new`, `beginner`, `returning`. Thời lượng là 5, 10, 15 hoặc 25 phút |
 | `GET /learning/home` | `{xp,dueCount,lessons,journeys}`. Mỗi bài có `journeyId` (hoặc `null`) và `kind` (`vocab` học từ, `quiz` luyện tập, `test` kiểm tra). `journeys[]` = `{id,title,summary,completed,total}` theo thứ tự hành trình; tiêu đề theo ngôn ngữ hỗ trợ, `completed/total` tính trên các bài đang hiện. Có quyền `Learning.Use` |

@@ -77,6 +77,14 @@
   font-weight: 800;
   box-shadow: 0 3px 0 var(--color-primary-dark);
 }
+.learner-avatar[data-picture] {
+  overflow: hidden;
+  background: var(--color-primary-soft);
+  box-shadow: 0 3px 0 rgb(31 56 92 / 0.14);
+}
+.learner-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.learner-avatar-link { display: block; border-radius: 50%; }
+.learner-avatar-link:hover .learner-avatar { transform: translateY(-1px); }
 
 @media (max-width: 48rem) {
   .academy-header--learner {

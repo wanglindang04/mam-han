@@ -18,6 +18,7 @@ import {
   LearningProfileDto,
   LoginDto,
   PreferencesDto,
+  AvatarDto,
   RegisterDto,
 } from "./identity.dto";
 import { IdentityService } from "./identity.service";
@@ -90,6 +91,11 @@ export class ProfileController {
   async get(@Req() request: SessionRequest) {
     const settings = await this.profile.settings(request.principal.id);
     return { ...request.principal, ...settings };
+  }
+
+  @Put("avatar")
+  updateAvatar(@Req() request: SessionRequest, @Body() input: AvatarDto) {
+    return this.profile.updateAvatar(request.principal.id, input);
   }
 
   @Get("preferences")

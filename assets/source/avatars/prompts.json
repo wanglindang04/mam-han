@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-11",
+  "mode": "built-in image_gen",
+  "references": [
+    "public/art/stickers/tiger-wave.webp",
+    "public/art/painted/hero-tiger.webp",
+    "public/art/stickers/tiger-read.webp"
+  ],
+  "outputs": [
+    {
+      "folder": "avatars",
+      "filename": "avatar-tiger.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original artwork for the Mầm Hán Chinese-learning app. Match the inspected local Mầm Hán hero-tiger and tiger-read references for STYLE ONLY (and Tiểu Hổ identity for the tiger): polished stylized digital painting like a premium cozy mobile adventure game, bright saturated cheerful daylight colors, soft painterly texture, clean readable shapes, cute rounded proportions, kind expressive eyes. Not photorealistic, not plastic 3D, not flat vector. Square canvas, EXACTLY 1024x1024. Head-and-shoulders portrait of ONE character, facing the viewer (slight 3/4 is fine), centered, face fills roughly the middle 60% so it still reads when cropped to a CIRCLE and shown at 40 px. Nothing important near the corners; ears/horns fully inside the central circle. Keep the top of the head/ears at least 10% below the top edge. Background: a single soft flat pastel color filling the whole canvas edge to edge, specified below, with at most a very subtle lighter glow behind the head. No scenery, no patterns, no frames, no rings, no borders, no shadows cast on the background. No text, letters, Chinese characters, numbers, logos, watermarks or symbols anywhere. Each character must be clearly distinct in species, color and silhouette from the others. This is one standalone avatar, no sheet or collage. Tiểu Hổ, the app mascot: golden-orange tiger cub with dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle, small dark triangular nose, kind brown eyes, rust-red scarf; preserve the inspected reference mascot identity. Background soft sky blue #CFE6FB.",
+      "generated_source": "~/.codex/generated_images/01a2646c-b39b-79f1-a5be-fc6dd458762f/exec-018a3b5c-8bdd-45aa-9b6a-fc39d914657c.png",
+      "fidelity_note": "Tiểu Hổ retains golden-orange fur, three forehead stripes, round dark-backed ears, cream muzzle, kind brown eyes and rust-red scarf. Visually checked as a single centered portrait with circular-crop-safe face and ears/horns, no text, plain pastel background with only subtle tonal glow. Built-in output is 1254 x 1254; final PNG is resized to 1024 x 1024 without cropping or repainting; original retained.",
+      "pixel_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "folder": "avatars",
+      "filename": "avatar-panda.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original artwork for the Mầm Hán Chinese-learning app. Match the inspected local Mầm Hán hero-tiger and tiger-read references for STYLE ONLY (and Tiểu Hổ identity for the tiger): polished stylized digital painting like a premium cozy mobile adventure game, bright saturated cheerful daylight colors, soft painterly texture, clean readable shapes, cute rounded proportions, kind expressive eyes. Not photorealistic, not plastic 3D, not flat vector. Square canvas, EXACTLY 1024x1024. Head-and-shoulders portrait of ONE character, facing the viewer (slight 3/4 is fine), centered, face fills roughly the middle 60% so it still reads when cropped to a CIRCLE and shown at 40 px. Nothing important near the corners; ears/horns fully inside the central circle. Keep the top of the head/ears at least 10% below the top edge. Background: a single soft flat pastel color filling the whole canvas edge to edge, specified below, with at most a very subtle lighter glow behind the head. No scenery, no patterns, no frames, no rings, no borders, no shadows cast on the background. No text, letters, Chinese characters, numbers, logos, watermarks or symbols anywhere. Each character must be clearly distinct in species, color and silhouette from the others. This is one standalone avatar, no sheet or collage. A cheerful giant panda cub, black rounded ears and black eye patches, creamy white face, holding a small bamboo sprig near its cheek. Background soft mint #CFF1DE.",
+      "generated_source": "~/.codex/generated_images/01a2646c-b39b-79f1-a5be-fc6dd458762f/exec-3c95c401-cc5b-4c86-b31d-bd983c5fceab.png",
+      "fidelity_note": "Cheerful black-and-white giant panda cub holding a bamboo sprig beside its cheek. Visually checked as a single centered portrait with circular-crop-safe face and ears/horns, no text, plain pastel background with only subtle tonal glow. Built-in output is 1254 x 1254; final PNG is resized to 1024 x 1024 without cropping or repainting; original retained.",
+      "pixel_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "folder": "avatars",
+      "filename": "avatar-red-panda.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original artwork for the Mầm Hán Chinese-learning app. Match the inspected local Mầm Hán hero-tiger and tiger-read references for STYLE ONLY (and Tiểu Hổ identity for the tiger): polished stylized digital painting like a premium cozy mobile adventure game, bright saturated cheerful daylight colors, soft painterly texture, clean readable shapes, cute rounded proportions, kind expressive eyes. Not photorealistic, not plastic 3D, not flat vector. Square canvas, EXACTLY 1024x1024. Head-and-shoulders portrait of ONE character, facing the viewer (slight 3/4 is fine), centered, face fills roughly the middle 60% so it still reads when cropped to a CIRCLE and shown at 40 px. Nothing important near the corners; ears/horns fully inside the central circle. Keep the top of the head/ears at least 10% below the top edge. Background: a single soft flat pastel color filling the whole canvas edge to edge, specified below, with at most a very subtle lighter glow behind the head. No scenery, no patterns, no frames, no rings, no borders, no shadows cast on the background. No text, letters, Chinese characters, numbers, logos, watermarks or symbols anywhere. Each character must be clearly distinct in species, color and silhouette from the others. This is one standalone avatar, no sheet or collage. A red panda with rust-red fluffy fur, white facial markings, small rounded triangular ears and a fluffy striped tail curling beside its face, wearing a tiny jade-green bead necklace. Keep tail within circular crop. Background soft peach #FFE1CC.",
+      "generated_source": "~/.codex/generated_images/01a2646c-b39b-79f1-a5be-fc6dd458762f/exec-55f86ff0-e4c6-404e-81f9-7464a31ecc9a.png",
+      "fidelity_note": "Rust-red panda with cream facial markings, striped curled tail and jade-green bead necklace. Visually checked as a single centered portrait with circular-crop-safe face and ears/horns, no text, plain pastel background with only subtle tonal glow. Built-in output is 1254 x 1254; final PNG is resized to 1024 x 1024 without cropping or repainting; original retained.",
+      "pixel_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "folder": "avatars",
+      "filename": "avatar-rabbit.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original artwork for the Mầm Hán Chinese-learning app. Match the inspected local Mầm Hán hero-tiger and tiger-read references for STYLE ONLY (and Tiểu Hổ identity for the tiger): polished stylized digital painting like a premium cozy mobile adventure game, bright saturated cheerful daylight colors, soft painterly texture, clean readable shapes, cute rounded proportions, kind expressive eyes. Not photorealistic, not plastic 3D, not flat vector. Square canvas, EXACTLY 1024x1024. Head-and-shoulders portrait of ONE character, facing the viewer (slight 3/4 is fine), centered, face fills roughly the middle 60% so it still reads when cropped to a CIRCLE and shown at 40 px. Nothing important near the corners; ears/horns fully inside the central circle. Keep the top of the head/ears at least 10% below the top edge. Background: a single soft flat pastel color filling the whole canvas edge to edge, specified below, with at most a very subtle lighter glow behind the head. No scenery, no patterns, no frames, no rings, no borders, no shadows cast on the background. No text, letters, Chinese characters, numbers, logos, watermarks or symbols anywhere. Each character must be clearly distinct in species, color and silhouette from the others. This is one standalone avatar, no sheet or collage. A white jade-rabbit with long upright ears (keep ears inside the central circle, slightly folded if needed) and round thin glasses, studious and kind. Arrange the ears compactly so the face is still large. Background soft lavender #E4DCFB.\nSTRICT CORRECTION: no clothing motifs, no ornamental symbols, no jewelry, no hair ornaments. Simple plain pale sage collar only, white rabbit, thin round glasses. The ears should be compact, slightly folded at tips, and comfortably within the circle.",
+      "generated_source": "~/.codex/generated_images/01a2646c-b39b-79f1-a5be-fc6dd458762f/exec-abcd863c-66b7-4d12-ac55-7bf2aef5a9f0.png",
+      "fidelity_note": "White jade-rabbit with compact folded upright ears, thin round glasses and a plain sage collar; ornamental draft rejected. Visually checked as a single centered portrait with circular-crop-safe face and ears/horns, no text, plain pastel background with only subtle tonal glow. Built-in output is 1254 x 1254; final PNG is resized to 1024 x 1024 without cropping or repainting; original retained.",
+      "pixel_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "folder": "avatars",
+      "filename": "avatar-crane.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original artwork for the Mầm Hán Chinese-learning app. Match the inspected local Mầm Hán hero-tiger and tiger-read references for STYLE ONLY (and Tiểu Hổ identity for the tiger): polished stylized digital painting like a premium cozy mobile adventure game, bright saturated cheerful daylight colors, soft painterly texture, clean readable shapes, cute rounded proportions, kind expressive eyes. Not photorealistic, not plastic 3D, not flat vector. Square canvas, EXACTLY 1024x1024. Head-and-shoulders portrait of ONE character, facing the viewer (slight 3/4 is fine), centered, face fills roughly the middle 60% so it still reads when cropped to a CIRCLE and shown at 40 px. Nothing important near the corners; ears/horns fully inside the central circle. Keep the top of the head/ears at least 10% below the top edge. Background: a single soft flat pastel color filling the whole canvas edge to edge, specified below, with at most a very subtle lighter glow behind the head. No scenery, no patterns, no frames, no rings, no borders, no shadows cast on the background. No text, letters, Chinese characters, numbers, logos, watermarks or symbols anywhere. Each character must be clearly distinct in species, color and silhouette from the others. This is one standalone avatar, no sheet or collage. A red-crowned crane chick/young crane, white with black neck feathers and a small red crown patch, friendly smile and kind expressive eyes. Recognizable young crane beak, short enough for circular portrait. Background soft butter yellow #FFF0C2.\nSTRICT CORRECTION: an unmistakable young CRANE with a slender pointed medium-long grey crane beak (never a broad duck bill), small RED CROWN PATCH only on the crown, not a red crest or hair tuft. White head, black neck feathers, gentle friendly smile. Keep beak compactly within circle.",
+      "generated_source": "~/.codex/generated_images/01a2646c-b39b-79f1-a5be-fc6dd458762f/exec-23fde2ba-1a5c-477d-a848-3f19fadcf6a7.png",
+      "fidelity_note": "Young crane with white feathers, black neck feathers, narrow pointed grey beak and red crown patch; broad-beaked draft rejected. Visually checked as a single centered portrait with circular-crop-safe face and ears/horns, no text, plain pastel background with only subtle tonal glow. Built-in output is 1254 x 1254; final PNG is resized to 1024 x 1024 without cropping or repainting; original retained.",
+      "pixel_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "folder": "avatars",
+      "filename": "avatar-fox.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original artwork for the Mầm Hán Chinese-learning app. Match the inspected local Mầm Hán hero-tiger and tiger-read references for STYLE ONLY (and Tiểu Hổ identity for the tiger): polished stylized digital painting like a premium cozy mobile adventure game, bright saturated cheerful daylight colors, soft painterly texture, clean readable shapes, cute rounded proportions, kind expressive eyes. Not photorealistic, not plastic 3D, not flat vector. Square canvas, EXACTLY 1024x1024. Head-and-shoulders portrait of ONE character, facing the viewer (slight 3/4 is fine), centered, face fills roughly the middle 60% so it still reads when cropped to a CIRCLE and shown at 40 px. Nothing important near the corners; ears/horns fully inside the central circle. Keep the top of the head/ears at least 10% below the top edge. Background: a single soft flat pastel color filling the whole canvas edge to edge, specified below, with at most a very subtle lighter glow behind the head. No scenery, no patterns, no frames, no rings, no borders, no shadows cast on the background. No text, letters, Chinese characters, numbers, logos, watermarks or symbols anywhere. Each character must be clearly distinct in species, color and silhouette from the others. This is one standalone avatar, no sheet or collage. A small orange fox with pointed ears fully inside central circle, cream chest, expressive friendly eyes and a sky-blue knitted scarf. Clearly vulpine muzzle and silhouette distinct from the round tiger, red panda and kitten. Background soft rose #FBD9E4.\nSTRICT CORRECTION: the fox ears must be visibly SHORTER than the previous draft, with both ear tips below 17% of the canvas height, inset from sides so the whole ears fit comfortably within the centered circular crop. Plain scarf only.",
+      "generated_source": "~/.codex/generated_images/01a2646c-b39b-79f1-a5be-fc6dd458762f/exec-62a6f632-74aa-41dd-a18b-3bcf43173709.png",
+      "fidelity_note": "Orange fox with cream chest, compact pointed ears and sky-blue knitted scarf; tall-eared draft rejected. Visually checked as a single centered portrait with circular-crop-safe face and ears/horns, no text, plain pastel background with only subtle tonal glow. Built-in output is 1254 x 1254; final PNG is resized to 1024 x 1024 without cropping or repainting; original retained.",
+      "pixel_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "folder": "avatars",
+      "filename": "avatar-dragon.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original artwork for the Mầm Hán Chinese-learning app. Match the inspected local Mầm Hán hero-tiger and tiger-read references for STYLE ONLY (and Tiểu Hổ identity for the tiger): polished stylized digital painting like a premium cozy mobile adventure game, bright saturated cheerful daylight colors, soft painterly texture, clean readable shapes, cute rounded proportions, kind expressive eyes. Not photorealistic, not plastic 3D, not flat vector. Square canvas, EXACTLY 1024x1024. Head-and-shoulders portrait of ONE character, facing the viewer (slight 3/4 is fine), centered, face fills roughly the middle 60% so it still reads when cropped to a CIRCLE and shown at 40 px. Nothing important near the corners; ears/horns fully inside the central circle. Keep the top of the head/ears at least 10% below the top edge. Background: a single soft flat pastel color filling the whole canvas edge to edge, specified below, with at most a very subtle lighter glow behind the head. No scenery, no patterns, no frames, no rings, no borders, no shadows cast on the background. No text, letters, Chinese characters, numbers, logos, watermarks or symbols anywhere. Each character must be clearly distinct in species, color and silhouette from the others. This is one standalone avatar, no sheet or collage. A friendly baby Chinese dragon (loong) with teal-turquoise scales, small golden antler-like horns, soft whiskers, big curious eyes; cute, not scary. Rounded muzzle, small horns and whiskers fully inside central circle. Background soft aqua #D2F2EF.",
+      "generated_source": "~/.codex/generated_images/01a2646c-b39b-79f1-a5be-fc6dd458762f/exec-4d46e81c-a846-4466-b062-cf7463a8b770.png",
+      "fidelity_note": "Teal-turquoise baby loong with small golden branching horns, soft whiskers and curious eyes. Visually checked as a single centered portrait with circular-crop-safe face and ears/horns, no text, plain pastel background with only subtle tonal glow. Built-in output is 1254 x 1254; final PNG is resized to 1024 x 1024 without cropping or repainting; original retained.",
+      "pixel_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "folder": "avatars",
+      "filename": "avatar-cat.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original artwork for the Mầm Hán Chinese-learning app. Match the inspected local Mầm Hán hero-tiger and tiger-read references for STYLE ONLY (and Tiểu Hổ identity for the tiger): polished stylized digital painting like a premium cozy mobile adventure game, bright saturated cheerful daylight colors, soft painterly texture, clean readable shapes, cute rounded proportions, kind expressive eyes. Not photorealistic, not plastic 3D, not flat vector. Square canvas, EXACTLY 1024x1024. Head-and-shoulders portrait of ONE character, facing the viewer (slight 3/4 is fine), centered, face fills roughly the middle 60% so it still reads when cropped to a CIRCLE and shown at 40 px. Nothing important near the corners; ears/horns fully inside the central circle. Keep the top of the head/ears at least 10% below the top edge. Background: a single soft flat pastel color filling the whole canvas edge to edge, specified below, with at most a very subtle lighter glow behind the head. No scenery, no patterns, no frames, no rings, no borders, no shadows cast on the background. No text, letters, Chinese characters, numbers, logos, watermarks or symbols anywhere. Each character must be clearly distinct in species, color and silhouette from the others. This is one standalone avatar, no sheet or collage. A cream-and-ginger kitten holding a small calligraphy brush (blank, no ink characters). Soft cream face with ginger patches, small triangular ears, kind eyes and rounded little paws. Brush held compactly beside cheek within circle. Background soft pale blue-grey #DCE6F2.\nSTRICT CORRECTION: no clothing patterns, ornamental motifs, symbols or decorative embroidery anywhere. Plain rust-red collar if needed, cream-and-ginger kitten holding a small unmarked wooden calligraphy brush beside its cheek.",
+      "generated_source": "~/.codex/generated_images/01a2646c-b39b-79f1-a5be-fc6dd458762f/exec-b54115be-56fb-4966-99f8-c0664a02da34.png",
+      "fidelity_note": "Cream-and-ginger kitten holding an unmarked wooden calligraphy brush; patterned clothing draft rejected. Visually checked as a single centered portrait with circular-crop-safe face and ears/horns, no text, plain pastel background with only subtle tonal glow. Built-in output is 1254 x 1254; final PNG is resized to 1024 x 1024 without cropping or repainting; original retained.",
+      "pixel_size": [
+        1024,
+        1024
+      ]
+    }
+  ]
+}

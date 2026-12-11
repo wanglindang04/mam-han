@@ -31,6 +31,20 @@ async (page) => {
   await page.screenshot({path:'evidence/account-placement-mobile.png',fullPage:true});
   await page.goto(base+'/account');await heading('Tài khoản và bảo mật').waitFor();await page.getByText(email,{exact:true}).waitFor();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Trang bảo mật không tràn ở 360px');
+  // Ảnh đại diện: chọn avatar hệ thống, lưu ngay, hiện ở góc trên và giữ sau khi tải lại.
+  const avatars=page.getByRole('group',{name:'Ảnh đại diện'});
+  assert(await avatars.getByRole('radio',{name:'Chữ cái đầu'}).isChecked(),'Tài khoản mới dùng chữ cái đầu làm avatar');
+  assert(await avatars.getByRole('radio').count()===9,'Có 8 avatar hệ thống và lựa chọn chữ cái đầu');
+  await avatars.getByRole('radio',{name:'Gấu trúc',exact:true}).check({force:true});
+  await page.getByRole('status').filter({hasText:'Đã đổi ảnh đại diện.'}).waitFor();
+  assert((await page.locator('.learner-avatar img').getAttribute('src'))==='/art/avatars/panda.webp','Avatar mới hiện ngay ở góc trên');
+  await avatars.getByRole('radio',{name:'Gấu trúc',exact:true}).focus();await page.keyboard.press('ArrowRight');
+  await page.locator('.learner-avatar img[src="/art/avatars/red-panda.webp"]').waitFor();
+  assert(await avatars.getByRole('radio',{name:'Gấu trúc đỏ',exact:true}).isChecked(),'Đổi avatar bằng phím mũi tên');
+  assert(await page.evaluate(()=>[...document.querySelectorAll('.avatar-option img')].every((image)=>image.complete&&image.naturalWidth>0)),'Tranh avatar tải đủ');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Lưới avatar không tràn ở 360px');
+  await page.reload();await heading('Tài khoản và bảo mật').waitFor();
+  assert((await page.locator('.learner-avatar img').getAttribute('src'))==='/art/avatars/red-panda.webp','Avatar đã chọn giữ sau khi tải lại');
   const section=page.locator('section.academy-panel').filter({has:heading('Xác thực hai bước')});
   await section.getByLabel('Mật khẩu hiện tại').fill(password);await button('Thiết lập xác thực').click();
   const secret=await page.getByLabel('Khóa thiết lập').inputValue();

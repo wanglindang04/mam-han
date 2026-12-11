@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { AccountSection } from "@/features/account/AccountSection";
+import { AvatarPicker } from "@/features/account/AvatarPicker";
+import { UserAvatar } from "@/features/account/UserAvatar";
 import { MfaSetup } from "@/features/account/MfaSetup";
 import { PasswordChange } from "@/features/account/PasswordChange";
 import type { LearningHome } from "@/features/learning/types";
@@ -12,7 +14,8 @@ import { ResourceNotice } from "@/features/learning/ResourceNotice";
 import { useApiResource } from "@/features/learning/useApiResource";
 
 export default function AccountPage() {
-  const { locale, learner } = useLearner();
+  const { locale, learner, setAvatarId } = useLearner();
+  const initial = Array.from(learner.displayName.trim())[0]?.toUpperCase() ?? "?";
   const english = locale === "en-US";
   const resource = useApiResource<AccountSecurity>("/me/security", {
     keepData: true,
@@ -51,9 +54,7 @@ export default function AccountPage() {
   return (
     <section className="academy-settings account-page">
       <header className="account-hero">
-        <span className="account-avatar" aria-hidden="true">
-          {Array.from(learner.displayName.trim())[0]?.toUpperCase() ?? "?"}
-        </span>
+        <UserAvatar className="account-avatar" avatarId={learner.avatarId} displayName={learner.displayName} />
         <div className="account-hero__text">
           <h1>{english ? "Account and security" : "Tài khoản và bảo mật"}</h1>
           <p className="account-hero__name">
@@ -77,6 +78,7 @@ export default function AccountPage() {
             </p>
           )}
           <div className="account-list raised">
+          <AvatarPicker avatarId={learner.avatarId} initial={initial} locale={locale} onSaved={setAvatarId} />
           <PasswordChange
             required={account.mustChangePassword}
             english={english}

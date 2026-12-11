@@ -175,3 +175,10 @@ Chưa có báo cáo đo tải hoặc audit accessibility đầy đủ. M0 còn k
     - Câu hỏi soạn bằng tiếng Việt.
     - Nên cho giáo viên duyệt lại trước khi dùng chính thức.
     - Chưa chạy qa-admin.
+
+- [x] 2026-12-11 — Ảnh đại diện hệ thống: người học chọn 1 trong 8 avatar tranh (Tiểu Hổ, Gấu trúc, Gấu trúc đỏ, Thỏ ngọc, Sếu đầu đỏ, Cáo nhỏ, Rồng con, Mèo thư pháp) hoặc giữ chữ cái đầu, tại mục "Ảnh đại diện" đầu trang `/account`. Chọn là lưu ngay; avatar hiện ở góc trên (bấm vào mở trang tài khoản) và đầu trang tài khoản.
+  - Tranh: Codex image_gen, tranh gốc 1024 × 1024 cùng prompt và nguồn ở `assets/source/avatars/` (`prompts.json`, `README.md`). `node scripts/prepare-avatar-art.mjs` xuất `public/art/avatars/<id>.webp` 192 × 192, khoảng 3–7 KB mỗi ảnh. Đã xem cả 8 tranh khi cắt tròn.
+  - Backend: migration 012 thêm `users.avatar_id` (CHECK định dạng). `GET /me` trả `avatarId`, `PUT /me/avatar` nhận `{ avatarId }` thuộc danh sách hệ thống (`backend/src/identity/avatars.ts`) hoặc `null`; id lạ hoặc thiếu trường trả 400.
+  - Frontend: `AvatarPicker` là nhóm radio (dùng phím mũi tên), chọn lạc quan: đổi ngay, lỗi thì quay về avatar cũ, chỉ áp dụng phản hồi của lần chọn cuối. Dấu ✓ là huy hiệu `aria-hidden`, không lẫn vào tên đọc của radio.
+  - Kiểm thử: áp migration 012 trên Neon dev; `npm test --prefix backend` 8 đạt, `npm run test:integration --prefix backend` 23 đạt (thêm: tài khoản mới không có avatar, đổi/xoá avatar, id lạ bị từ chối, không ảnh hưởng tài khoản khác); `npm run build` đạt. Playwright Edge: qa-account 20 (thêm 7 kiểm tra avatar: mặc định chữ cái đầu, 9 lựa chọn, đổi hiện ngay ở góc trên, phím mũi tên, tranh tải đủ, không tràn 360px, giữ sau reload), qa-browser 43, qa-spa 8, qa-learning 50. Đã xem ảnh chụp lưới avatar ở 360px và 1280px.
+  - Triển khai: chạy `npm run db:migrate` (migration 012) trên DB production trước hoặc cùng lúc deploy.

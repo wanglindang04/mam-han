@@ -2,6 +2,7 @@ import { PaintedIcon } from "@/components/art/PaintedIcon";
 import { useEffect, useState } from "react";
 import {
   Navigate,
+  Link,
   NavLink,
   Outlet,
   useLocation,
@@ -16,12 +17,8 @@ import type { LearnerPreferences, LearningProfile } from "./learner-settings";
 import { ResourceNotice } from "./ResourceNotice";
 import type { Learner } from "./types";
 import { useApiResource } from "./useApiResource";
+import { UserAvatar } from "@/features/account/UserAvatar";
 import "@/styles/world-map.css";
-
-// Chữ cái đầu của tên hiển thị, dùng làm avatar tròn.
-function avatarInitial(displayName: string) {
-  return Array.from(displayName.trim())[0]?.toUpperCase() ?? "?";
-}
 
 export function LearnerShell() {
   const session = useApiResource<Learner>("/me");
@@ -31,8 +28,10 @@ export function LearnerShell() {
   const [logoutError, setLogoutError] = useState("");
   const [preferences, setPreferences] = useState<LearnerPreferences>();
   const [profile, setLearningProfile] = useState<LearningProfile>();
+  const [avatarId, setAvatarId] = useState<string | null>();
   const learner = session.data && {
     ...session.data,
+    avatarId: avatarId === undefined ? session.data.avatarId : avatarId,
     preferences: preferences ?? session.data.preferences,
     learningProfile: profile ?? session.data.learningProfile,
   };
@@ -100,9 +99,9 @@ export function LearnerShell() {
               )}
             </nav>
             <div className="learner-user">
-              <span className="learner-avatar" aria-hidden="true">
-                {avatarInitial(learner.displayName)}
-              </span>
+              <Link to="/account" className="learner-avatar-link" aria-label={locale === "en-US" ? "Account" : "Tài khoản"}>
+                <UserAvatar className="learner-avatar" avatarId={learner.avatarId} displayName={learner.displayName} />
+              </Link>
               <button
                 type="button"
                 className="learner-logout"
@@ -134,6 +133,7 @@ export function LearnerShell() {
                 learner,
                 setPreferences,
                 setLearningProfile,
+                setAvatarId,
               } satisfies LearnerContext
             }
           />

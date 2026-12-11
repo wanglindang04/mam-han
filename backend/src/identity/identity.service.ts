@@ -134,7 +134,7 @@ export class IdentityService {
       rows: [user],
     } = await this.db.query<Principal>(
       `
-      SELECT u.id, u.display_name AS "displayName",
+      SELECT u.id, u.display_name AS "displayName", u.avatar_id AS "avatarId",
         u.password_change_required AS "mustChangePassword",
         u.email_verified_at IS NOT NULL AS "emailVerified",
         EXISTS(SELECT 1 FROM mam_han.data_consents c WHERE c.user_id=u.id AND c.policy_version='learning-data-v1') AS "consentGranted",

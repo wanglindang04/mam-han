@@ -7,6 +7,7 @@ export interface LearnerContext {
   learner: Learner;
   setPreferences: (preferences: LearnerPreferences) => void;
   setLearningProfile: (profile: LearningProfile) => void;
+  setAvatarId: (avatarId: string | null) => void;
 }
 
 export function useLearner() {

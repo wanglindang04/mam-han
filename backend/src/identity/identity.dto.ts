@@ -11,6 +11,8 @@ import {
   ValidateIf,
 } from "class-validator";
 
+import { systemAvatarIds } from "./avatars";
+
 const trimmed = Transform(({ value }) =>
   typeof value === "string" ? value.trim() : value,
 );
@@ -50,6 +52,13 @@ export class RegisterDto extends LoginDto {
   @provided
   @Equals(true)
   acceptPolicy?: boolean;
+}
+
+export class AvatarDto {
+  @ApiProperty({ enum: systemAvatarIds, nullable: true, description: "null để bỏ avatar, hiện chữ cái đầu của tên" })
+  @ValidateIf((_object, value) => value !== null)
+  @IsIn(systemAvatarIds)
+  avatarId!: string | null;
 }
 
 export class PreferencesDto {
