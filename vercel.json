@@ -19,7 +19,7 @@
       "root": "backend/",
       "framework": "nestjs",
       "buildCommand": "npm run build",
-      "outputDirectory": "dist"
+      "outputDirectory": "."
     }
   },
   "rewrites": [
