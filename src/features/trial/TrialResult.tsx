@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Sticker } from "@/components/art/Sticker";
 import { Button } from "@/components/ui/Button";
 import { ApiError, api, messageFor } from "@/features/learning/api";
 import type { Exercise } from "@/features/learning/types";
@@ -31,9 +32,16 @@ export function TrialResult({ result, exercises, claimed }: {
   }
 
   return (
-    <section className="academy-panel academy-result">
+    <section className="academy-result trial-result raised">
+      <Sticker
+        pose={result.passed ? "cheer" : "think"}
+        tint={result.passed ? "leaf" : "coral"}
+        size="9rem"
+        bob
+      />
       <h1>Đã xong bài học thử</h1>
       <p className="academy-score">{result.correct}/{result.total}</p>
+      {result.passed && !claimed && <p className="academy-xp">Lưu kết quả để nhận thưởng XP</p>}
       <p>{result.passed ? "Đạt yêu cầu bài học thử." : "Bạn có thể xem lại lời giải để ôn."}</p>
       <details className="academy-trial-feedback">
         <summary>Xem lại lời giải</summary>

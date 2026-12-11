@@ -62,7 +62,7 @@ async (page) => {
   await page.goto(base+'/reset-password');await page.getByText('Liên kết không hợp lệ. Hãy yêu cầu một liên kết mới.',{exact:true}).waitFor();assert(true,'Liên kết khôi phục thiếu token bị chặn');
   await page.goto(base+'/login');await page.getByLabel('Email',{exact:true}).fill(email);await page.getByLabel('Mật khẩu',{exact:true}).fill(password);await button('Đăng nhập').click();
   await page.getByRole('region',{name:'Bản đồ Làng Khởi Nguyên'}).waitFor();await page.goto(base+'/account');await page.getByText(email,{exact:true}).waitFor();
-  await page.getByLabel('Mật khẩu hiện tại').fill('');await page.screenshot({path:'evidence/account-security-mobile.png',fullPage:true,mask:[page.getByText(email,{exact:true})]});
+  await page.getByLabel('Mật khẩu hiện tại').first().fill('');await page.screenshot({path:'evidence/account-security-mobile.png',fullPage:true,mask:[page.getByText(email,{exact:true})]});
   await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:'evidence/account-security-desktop.png',fullPage:true,mask:[page.getByText(email,{exact:true})]});
   assert(errors.length===0,'Không có lỗi JavaScript trong luồng tài khoản và đầu vào');
   return {passed:checks.length,checks,fixtureEmail:email};

@@ -5,7 +5,8 @@ INSERT INTO mam_han.review_targets (id, glyph, pinyin, meaning_vi, meaning_en, t
   ('shi', '是', 'shì', 'là', 'to be', NULL),
   ('xuexi', '学习', 'xuéxí', 'học tập', 'to study; to learn', '學習'),
   ('nihao', '你好', 'nǐ hǎo', 'xin chào', 'hello', NULL),
-  ('shui', '水', 'shuǐ', 'nước', 'water', NULL)
+  ('shui', '水', 'shuǐ', 'nước', 'water', NULL),
+  ('xiexie', '谢谢', 'xièxie', 'cảm ơn', 'thank you', '謝謝')
 ON CONFLICT DO NOTHING;
 
 INSERT INTO mam_han.lessons (id, title, summary, position, prerequisite_id, current_version) VALUES
@@ -38,5 +39,9 @@ INSERT INTO mam_han.exercises (
     '{"options":[{"id":"n5","text":"谢谢"},{"id":"j7","text":"你好"},{"id":"d2","text":"学生"}]}',
     '{"answer":"j7","feedback":"你好 (nǐ hǎo) là lời chào."}', 'nihao', 'recognition'),
   ('chao-hoi', 1, 2, 'pinyin', 'Nhập Pinyin có thanh cho chữ này.', '水',
-    '{}', '{"answer":"shuǐ","feedback":"水 đọc là shuǐ, thanh ba."}', 'shui', 'pinyin')
+    '{}', '{"answer":"shuǐ","feedback":"水 đọc là shuǐ, thanh ba."}', 'shui', 'pinyin'),
+  ('chao-hoi', 1, 3, 'hanzi', 'Gõ chữ Hán cho lời chào này.', 'nǐ hǎo · xin chào',
+    '{}', '{"answer":"你好","feedback":"你好 (nǐ hǎo) là lời chào thông dụng nhất."}', 'nihao', 'hanziInput'),
+  ('chao-hoi', 1, 4, 'hanzi', 'Gõ chữ Hán cho lời cảm ơn này.', 'xièxie · cảm ơn',
+    '{}', '{"answer":"谢谢","feedback":"谢谢 (xièxie) nghĩa là cảm ơn."}', 'xiexie', 'hanziInput')
 ON CONFLICT (lesson_id, lesson_version, position) DO NOTHING;

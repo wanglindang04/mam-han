@@ -2,6 +2,8 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     readonly code: string,
+    readonly fieldErrors?: Record<string, string[]>,
+    readonly detail?: string,
   ) {
     super(code);
   }
@@ -13,18 +15,30 @@ export async function api<T>(
 ): Promise<T> {
   const response = await fetch(`/api/v1${path}`, {
     ...options,
-    headers: options.body ? { "Content-Type": "application/json" } : undefined,
+    headers:
+      options.body && !(options.body instanceof FormData)
+        ? { ...options.headers, "Content-Type": "application/json" }
+        : options.headers,
     credentials: "same-origin",
   });
   if (!response.ok) {
     const problem = await response.json().catch(() => null);
-    throw new ApiError(response.status, problem?.code ?? "UNAVAILABLE");
+    throw new ApiError(
+      response.status,
+      problem?.code ?? "UNAVAILABLE",
+      problem?.fieldErrors,
+      problem?.detail,
+    );
   }
   if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
 
 const errorMessages: Record<string, string> = {
+  PASSWORD_CHANGE_REQUIRED:
+    "Hãy đổi mật khẩu tạm trong mục Tài khoản trước khi tiếp tục.",
+  PASSWORD_UNCHANGED: "Mật khẩu mới phải khác mật khẩu hiện tại.",
+  FEATURE_DISABLED: "Chức năng này đang tạm dừng. Vui lòng quay lại sau.",
   MFA_REQUIRED: "Nhập mã xác thực hai bước để tiếp tục.",
   MFA_INVALID: "Mã xác thực không hợp lệ hoặc đã dùng. Hãy nhập mã mới.",
   MFA_SETUP_REQUIRED:
@@ -57,6 +71,10 @@ const errorMessages: Record<string, string> = {
 };
 
 const englishErrors: Record<string, string> = {
+  PASSWORD_CHANGE_REQUIRED:
+    "Change your temporary password in Account before continuing.",
+  PASSWORD_UNCHANGED: "Choose a password different from your current password.",
+  FEATURE_DISABLED: "This feature is temporarily paused. Try again later.",
   MFA_REQUIRED: "Enter your two-step verification code.",
   MFA_INVALID: "The code is invalid or already used. Enter a new code.",
   MFA_SETUP_REQUIRED:

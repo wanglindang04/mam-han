@@ -1,3 +1,5 @@
+import { Spot } from "@/components/art/Spot";
+import { PaintedIcon } from "@/components/art/PaintedIcon";
 import { methods } from "@/data/curriculum";
 import { Icon } from "../ui/Icon";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -38,7 +40,7 @@ export function Method() {
                 {i === 0 ? (
                   <>
                     <span className="preview-caption">
-                      <Icon name="sound" size={18} />
+                      <PaintedIcon name="sound" size={22} />
                       LÀM QUEN THANH ĐIỆU
                     </span>
                     <div className="tone-example">
@@ -78,7 +80,7 @@ export function Method() {
                 ) : i === 1 ? (
                   <>
                     <span className="preview-caption">
-                      <Icon name="brush" size={18} />
+                      <Spot name="brush" size="1.4rem" />
                       GHÉP NHỮNG ĐIỀU ĐƠN GIẢN
                     </span>
                     <div className="hanzi-equation" lang="zh-CN">
@@ -98,14 +100,14 @@ export function Method() {
                 ) : (
                   <>
                     <span className="preview-caption">
-                      <Icon name="cards" size={18} />
+                      <PaintedIcon name="review" size={22} />
                       MỘT CHÚT ÔN TẬP MỖI NGÀY
                     </span>
                     <div className="mini-review">
                       <span lang="zh-CN">朋友</span>
                       <span>péng you · bạn bè</span>
                       <span>
-                        <Icon name="check" size={18} />
+                        <PaintedIcon name="done" size={20} />
                         Thêm một từ đã nhớ
                       </span>
                     </div>

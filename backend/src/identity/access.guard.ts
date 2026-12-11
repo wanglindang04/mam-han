@@ -37,10 +37,11 @@ export class AccessGuard implements CanActivate {
     const principal = token ? await this.identity.principal(token) : undefined;
     if (!principal) throw new UnauthorizedException();
     if (!this.reflector.getAllAndOverride<boolean>(setupKey, targets)) {
+      if(principal.mustChangePassword)throw new ForbiddenException({code:'PASSWORD_CHANGE_REQUIRED',message:'Change your temporary password in Account before continuing.'});
       const policy = identityPolicy();
       if (
         policy.requireAdminMfa &&
-        principal.permissions.includes("System.Configure") &&
+        (principal.permissions.includes("Admin.Access")||principal.permissions.includes("System.Configure")) &&
         (!principal.mfaEnabled || !principal.mfaAuthenticated)
       )
         throw new ForbiddenException({

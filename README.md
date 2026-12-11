@@ -13,7 +13,7 @@ npm run db:seed --prefix backend
 npm start --prefix backend
 ```
 
-Mở terminal khác chạy `npm run dev`. Vào `http://127.0.0.1:57100/learn` để tạo tài khoản, chọn mục tiêu mỗi ngày và học bài **Tự giới thiệu**. Mục **Cài đặt** cho phép đổi ngôn ngữ lớp học và cách hiển thị thẻ ôn. Các câu được chấm trên server, kết quả và XP lưu trong PostgreSQL. API chạy ở cổng 3001, tài liệu OpenAPI ở `http://127.0.0.1:3001/docs/openapi.json`.
+Mở terminal khác chạy `npm run dev`. Vào `http://127.0.0.1:57100/learn` để tạo tài khoản, chọn mục tiêu mỗi ngày và học bài **Tự giới thiệu**. Mục **Cài đặt** cho phép đổi ngôn ngữ lớp học và cách hiển thị thẻ ôn. Các câu được chấm trên server, kết quả và XP lưu trong PostgreSQL. API chạy ở cổng 57200, tài liệu OpenAPI ở `http://127.0.0.1:57200/docs/openapi.json`.
 
 Mục **Học thử 3 câu** trên landing dẫn tới `/trial`. Trình duyệt giữ phiên học thử trong 24 giờ. Đăng ký hoặc đăng nhập trên cùng trình duyệt sẽ lưu bài thử đã hoàn tất vào tài khoản.
 

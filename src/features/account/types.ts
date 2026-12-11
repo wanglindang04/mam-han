@@ -1,5 +1,6 @@
 export interface AccountSecurity {
   email: string;
+  mustChangePassword: boolean;
   emailVerifiedAt: string | null;
   mfaEnabledAt: string | null;
   consentVersion: string | null;

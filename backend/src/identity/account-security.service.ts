@@ -1,8 +1,8 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
+import { BadRequestException, Injectable,UnauthorizedException } from "@nestjs/common";
 import { DatabaseService } from "../database/database.service";
 import { readConfig } from "../config";
 import { AccountMailService } from "./account-mail.service";
-import { hashPassword } from "./credentials";
+import { hashPassword,verifyPassword } from "./credentials";
 import { newSession, sessionHash } from "./session";
 
 type Purpose = "verify-email" | "reset-password";
@@ -28,7 +28,7 @@ export class AccountSecurityService {
       rows: [profile],
     } = await this.db.query(
       `
-      SELECT u.email,u.email_verified_at AS "emailVerifiedAt",c.policy_version AS "consentVersion",c.accepted_at AS "consentAt",
+      SELECT u.email,u.password_change_required AS "mustChangePassword",u.email_verified_at AS "emailVerifiedAt",c.policy_version AS "consentVersion",c.accepted_at AS "consentAt",
         m.enabled_at AS "mfaEnabledAt",
         (SELECT count(*)::int FROM mam_han.mfa_recovery_codes r WHERE r.user_id=u.id AND r.used_at IS NULL) AS "recoveryCodesRemaining"
       FROM mam_han.users u LEFT JOIN mam_han.data_consents c ON c.user_id=u.id
@@ -63,6 +63,18 @@ export class AccountSecurityService {
       [userId, policyVersion],
     );
     return consent;
+  }
+  async changePassword(userId:string,currentToken:string,password:string,newPassword:string){
+    if(password===newPassword)throw new BadRequestException({code:'PASSWORD_UNCHANGED',message:'Choose a different new password.'});
+    const newHash=await hashPassword(newPassword);
+    await this.db.transaction(async client=>{
+      const {rows:[user]}=await client.query<{password_hash:string}>('SELECT password_hash FROM mam_han.users WHERE id=$1 FOR UPDATE',[userId]);
+      if(!user||!await verifyPassword(password,user.password_hash))throw new UnauthorizedException({code:'INVALID_CREDENTIALS',message:'Current password is incorrect.'});
+      const tokenHash=sessionHash(currentToken);
+      if(!(await client.query('SELECT 1 FROM mam_han.sessions WHERE user_id=$1 AND token_hash=$2 AND expires_at>now()',[userId,tokenHash])).rows.length)throw new UnauthorizedException();
+      await client.query('UPDATE mam_han.users SET password_hash=$2,password_change_required=false,bootstrap_expires_at=NULL WHERE id=$1',[userId,newHash]);
+      await client.query('DELETE FROM mam_han.sessions WHERE user_id=$1 AND token_hash<>$2',[userId,tokenHash]);
+    });return{completed:true};
   }
 
   async revokeOtherSessions(userId: string, currentToken: string) {
@@ -154,7 +166,7 @@ export class AccountSecurityService {
       if (purpose === "reset-password") {
         if (!passwordHash) throw this.invalidLink();
         await client.query(
-          "UPDATE mam_han.users SET password_hash=$2 WHERE id=$1",
+          "UPDATE mam_han.users SET password_hash=$2,password_change_required=false,bootstrap_expires_at=NULL WHERE id=$1",
           [userId, passwordHash],
         );
         await client.query("DELETE FROM mam_han.sessions WHERE user_id=$1", [

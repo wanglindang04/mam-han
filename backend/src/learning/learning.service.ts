@@ -17,7 +17,7 @@ interface ReviewCard {
   alternateGlyph: string | null;
   pinyin: string;
   meaning: string;
-  skill: "recognition" | "pinyin";
+  skill: "recognition" | "pinyin" | "hanziInput";
   dueAt: Date;
 }
 
@@ -40,7 +40,7 @@ export class LearningService {
       LEFT JOIN mam_han.lesson_progress mine ON mine.lesson_id = l.id AND mine.user_id = $1
       LEFT JOIN mam_han.lesson_progress prereq ON prereq.lesson_id = l.prerequisite_id AND prereq.user_id = $1
       LEFT JOIN mam_han.attempts a ON a.lesson_id = l.id AND a.user_id = $1 AND a.submitted_at IS NULL
-      WHERE NOT l.guest_trial
+      WHERE NOT l.guest_trial AND (l.retired_at IS NULL OR a.id IS NOT NULL)
     `, [userId]);
     return home;
   }
@@ -62,5 +62,18 @@ export class LearningService {
       ORDER BY c.due_at, c.id LIMIT $2 OFFSET $3
     `, [userId, pageSize + 1, (page - 1) * pageSize]);
     return { items: rows.slice(0, pageSize), page, pageSize, hasMore: rows.length > pageSize };
+  }
+
+  /** Course lexicon for the client-side pinyin-to-hanzi input method. */
+  async inputLexicon() {
+    const { rows } = await this.db.query<{ hanzi: string; pinyin: string }>(`
+      SELECT glyph AS hanzi, pinyin
+      FROM mam_han.review_targets
+      WHERE glyph <> '' AND pinyin <> ''
+      GROUP BY glyph, pinyin
+      ORDER BY char_length(glyph), glyph, pinyin
+      LIMIT 5000
+    `);
+    return { items: rows };
   }
 }

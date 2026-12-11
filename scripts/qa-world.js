@@ -17,37 +17,53 @@ async (page) => {
   await button("Tạo tài khoản").click();
   await page.getByRole("link", { name: "Để sau" }).click();
   await map.waitFor();
-  const art = await map.locator(".world-scenery").evaluateAll(async (elements) => {
-    await Promise.all(elements.map((element) => element.decode()));
-    return new Set(elements.map((element) => element.currentSrc)).size;
+  const pinInView = (name) => page.getByRole("button", { name }).evaluate((pin) => {
+    const view = pin.closest(".world-map__viewport").getBoundingClientRect();
+    const box = pin.getBoundingClientRect();
+    return box.top >= view.top && box.bottom <= view.bottom;
   });
-  assert(art === 5, "Land, landmarks, bridge and shoreline assets load as separate pieces");
-  assert(await map.locator(".world-map__scene").evaluate((element) => getComputedStyle(element).backgroundImage.includes("/art/world/water.webp")),
-    "Water is an independent background layer");
-  const route = map.locator("canvas");
-  assert(await route.evaluate((element) => {
-    const pixels = element.getContext("2d").getImageData(0, 0, element.width, element.height).data;
-    return pixels.some((value, index) => index % 4 === 3 && value > 0);
-  }), "Map draws a connecting route between the lesson stops");
+  const tiles = map.locator(".journey-tile");
+  assert(await tiles.evaluateAll(async (images) => {
+    await Promise.all(images.map((image) => { image.loading = "eager"; return image.decode(); }));
+    const stacked = images.every((image, index) => index === 0 || (image.offsetTop > images[index - 1].offsetTop && image.offsetTop < images[index - 1].offsetTop + images[index - 1].offsetHeight));
+    return images.length >= 2 && images.every((image) => image.naturalWidth === 1536) && stacked;
+  }), "Map is stacked from painted chunks that blend into each other at the seams");
+  // Mỗi trạm phải nằm trên bãi đất cát vẽ sẵn trong khúc tranh của nó.
+  assert(await map.evaluate((element) => {
+    const images = [...element.querySelectorAll(".journey-tile")];
+    return [...element.querySelectorAll(".world-pin")].every((pin) => {
+      const x = parseFloat(pin.style.left);
+      const y = parseFloat(pin.style.top);
+      const image = images.find((tile) => y >= tile.offsetTop && y < tile.offsetTop + tile.offsetHeight);
+      if (!image) return false;
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0);
+      const scale = image.naturalWidth / image.offsetWidth;
+      let px = (x - image.offsetLeft) * scale;
+      if (image.dataset.mirrored !== undefined) px = image.naturalWidth - px;
+      const [r, g, b] = context.getImageData(Math.round(px), Math.round((y - image.offsetTop) * scale), 1, 1).data;
+      return r > 180 && g > 140 && b < 200 && r > b + 30;
+    });
+  }), "Every lesson node sits on a painted clearing of its chunk");
   const desktop = await map.boundingBox();
   assert(desktop.width === 1440 && desktop.height === 1000, "Desktop map fills the viewport behind the navigation");
   assert(!(await page.getByRole("dialog").isVisible()), "Map opens with the dashboard closed");
+  assert(await pinInView("Xem trạm · Tự giới thiệu · Sẵn sàng"), "Map opens at the current stop");
+  assert(await map.evaluate((element) => element.scrollWidth <= element.clientWidth), "Map scrolls only along the trail, never sideways");
   const screenshotDirectory = await page.evaluate(() => sessionStorage.getItem("mam-han-qa-screenshots"));
   if (screenshotDirectory) await page.screenshot({ path: screenshotDirectory + "/desktop.png", fullPage: true });
-
-  const size = () => map.evaluate((element) => ({ width: element.scrollWidth, x: element.scrollLeft }));
-  const beforeZoom = await size();
-  await button("Phóng to").click();
-  const zoomed = await size();
-  assert(zoomed.width > beforeZoom.width, "Zoom expands the map");
-  const box = await map.boundingBox();
-  await page.mouse.move(box.x + 250, box.y + 120);
-  await page.mouse.down();
-  await page.mouse.move(box.x + 145, box.y + 120, { steps: 6 });
-  await page.mouse.up();
-  assert((await size()).x > zoomed.x, "Mouse drag pans the zoomed map");
+  await map.evaluate((element) => element.scrollTo({ top: element.scrollHeight }));
   await button("Về trạm đang chọn").click();
-  assert((await size()).width === beforeZoom.width, "Center control restores the base zoom");
+  await page.waitForFunction(() => {
+    const pin = document.querySelector(".world-pin[data-current]");
+    const view = pin.closest(".world-map__viewport").getBoundingClientRect();
+    const box = pin.getBoundingClientRect();
+    return box.top >= view.top && box.bottom <= view.bottom;
+  });
+  assert(true, "Recenter control scrolls back to the current stop");
 
   const locked = button("Xem trạm · Chào hỏi · Chưa mở");
   await locked.focus();
@@ -66,10 +82,9 @@ async (page) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.reload();
   await map.waitFor();
-  await map.locator(".world-scenery").evaluateAll((elements) => Promise.all(elements.map((element) => element.decode())));
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Mobile layout fits at 360px");
-  const viewportBox = await map.boundingBox();
-  assert((await size()).width > viewportBox.width, "Mobile map stays pannable inside its viewport");
+  assert(await map.evaluate((element) => element.scrollHeight > element.clientHeight && element.scrollWidth <= element.clientWidth),
+    "Mobile map scrolls vertically along the trail");
   if (screenshotDirectory) await page.screenshot({ path: screenshotDirectory + "/mobile.png", fullPage: true });
   await button("Xem trạm · Tự giới thiệu · Sẵn sàng").click();
   await page.getByRole("dialog", { name: "Tự giới thiệu" }).waitFor();

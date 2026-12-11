@@ -1,113 +1,211 @@
+/*
+ * Khung chung cho các màn học viên, đăng nhập, onboarding (Design System V2).
+ * Style riêng của từng màn nằm trong src/styles/screens/*.css.
+ */
+
+/* #region Khung trang */
 .academy {
   min-height: 100vh;
-  background: var(--color-paper);
+  background:
+    radial-gradient(ellipse 60rem 30rem at 100% 0%, var(--color-primary-soft), transparent 70%),
+    radial-gradient(ellipse 40rem 24rem at 0% 100%, var(--color-sea-soft), transparent 70%),
+    var(--color-paper);
   color: var(--color-ink);
 }
-
 .academy-header {
-  align-items: center;
-  border-bottom: 1px solid var(--color-line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  align-items: center;
   justify-content: space-between;
-  padding: 0.75rem max(1rem, calc((100vw - var(--container)) / 2));
+  gap: 0.5rem 1.5rem;
+  padding: 0.7rem max(1rem, calc((100vw - var(--container)) / 2));
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 4px 20px rgb(31 56 92 / 0.06);
+  backdrop-filter: blur(10px);
 }
-
 .academy-header nav,
 .academy-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
-
 .academy-header nav a {
-  border-radius: var(--radius-control);
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.6rem;
+  color: var(--color-muted);
   font-weight: 800;
-  padding: 0.65rem 0.8rem;
 }
-
-.academy-header nav a.active,
-.academy-xp {
-  background: var(--color-mint);
-  color: var(--color-jade-dark);
+.academy-header nav a:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
 }
-
+.academy-header nav a.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
 .academy-main,
 .academy-auth-main {
   width: min(100% - 2rem, 68rem);
   margin: 0 auto;
   padding-block: clamp(1.5rem, 5vw, 4rem);
 }
+/* #endregion */
 
-.academy h1 { font-size: clamp(1.85rem, 5vw, 3.35rem); line-height: 1.1; overflow-wrap: anywhere; }
-.academy h2 { font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.2; }
-.academy h3 { font-size: 1.2rem; line-height: 1.25; }
-.academy a:not(.button, .brand) { color: var(--color-jade-dark); font-weight: 800; }
-.academy a:not(.button, .brand):hover { text-decoration: underline; }
-.academy-muted { color: var(--color-muted); font-size: 0.9375rem; }
-.academy-error { color: #963722; font-weight: 800; }
-.academy-notice { display: grid; gap: var(--space-3); justify-items: start; }
+/* #region Chữ */
+.academy :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.academy h1 { font-size: clamp(1.85rem, 4.5vw, 2.9rem); line-height: 1.18; overflow-wrap: anywhere; }
+.academy h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.25; }
+.academy h3 { font-size: 1.2rem; line-height: 1.3; }
+.academy a:not(.button, .brand) { color: var(--color-primary); font-weight: 800; }
+.academy a:not(.button, .brand):hover { text-decoration: underline; text-underline-offset: 3px; }
+.academy-muted { color: var(--color-muted); font-size: 0.95rem; }
+.academy-error { color: #d9473a; font-weight: 800; }
+.academy :is([lang="zh-CN"], [lang="zh-Hans"], [lang="zh-Hant"]):not(.brand-chinese) { font-family: var(--font-hanzi); }
+/* #endregion */
 
+/* #region Panel và danh sách */
 .academy-panel {
-  background: white;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  padding: clamp(1rem, 3vw, 2rem);
-  box-shadow: var(--shadow-card);
+  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-panel);
+  padding: clamp(1.1rem, 3vw, 2rem);
+  box-shadow: var(--shadow-raised);
 }
-
-.academy-auth-main,
-.academy-onboarding {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 4vw, 3rem);
+.academy-xp {
+  display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--color-sun-soft);
+  color: #b77400;
+  font-weight: 900;
 }
-
-.academy-auth-main { max-width: 58rem; }
-.academy-onboarding { max-width: 58rem; margin-inline: auto; }
-.academy-onboarding .academy-settings { width: 100%; }
-.academy-auth-panel h1 { font-size: clamp(1.85rem, 4vw, 2.65rem); }
-.academy-side-art { border-radius: var(--radius-panel); width: 100%; }
-.academy-side-art { aspect-ratio: 1; background: var(--color-mint) center / cover no-repeat; }
-.academy-auth-switch { margin-top: var(--space-4); }
-.academy-settings { max-width: 38rem; margin-inline: auto; }
-.academy-settings > p { margin-top: var(--space-2); }
-.academy-xp { border: 1px solid var(--color-line); border-radius: 999px; display: inline-block; padding: 0.35rem 0.85rem; font-weight: 900; }
 .academy-list { display: grid; gap: var(--space-3); padding: 0; margin-top: var(--space-4); list-style: none; }
 .academy-lesson { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
 .academy-lesson p { margin-top: var(--space-1); }
 .academy-form { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
-
-.academy-player, .academy-result { max-width: 42rem; margin-inline: auto; }
-.academy-player h1 { margin-block: var(--space-2) var(--space-4); }
-.academy-player progress { accent-color: var(--color-jade-dark); width: 100%; }
-.academy-cue { font-size: clamp(1.35rem, 6vw, 3.35rem); line-height: 1.2; overflow-wrap: anywhere; }
-.academy :is([lang="zh-CN"], [lang="zh-Hans"], [lang="zh-Hant"]):not(.brand-chinese) { font-family: var(--font-hanzi); }
-.academy-options { display: grid; gap: var(--space-2); min-width: 0; }
-.academy-option { display: flex; align-items: center; gap: var(--space-3); min-height: 2.75rem; border: 1px solid var(--color-line); border-radius: var(--radius-control); padding: var(--space-2) var(--space-3); cursor: pointer; }
-.academy-option:has(input:checked), .academy-feedback { background: var(--color-mint); border-color: var(--color-jade); }
-.academy-option input { accent-color: var(--color-jade-dark); }
-.academy-feedback { border-radius: var(--radius-control); padding: var(--space-3); }
-.academy-score { margin-block: var(--space-3); color: var(--color-jade-dark); font-size: clamp(2.5rem, 10vw, 5rem); font-weight: 900; }
-.academy-trial-feedback { margin-top: var(--space-4); }
-.academy-actions { margin-top: var(--space-4); }
 .academy-card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.academy-actions { margin-top: var(--space-4); }
+/* #endregion */
+
+/* #region Đăng nhập / onboarding — hai cột: form + tranh */
+.academy-auth-main,
+.academy-onboarding {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.academy-auth-main { max-width: 62rem; }
+.academy-onboarding { max-width: 62rem; margin-inline: auto; }
+.academy-onboarding .academy-settings { width: 100%; }
+.academy-auth-panel h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); }
+.academy-side-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--blob-shape);
+  background: var(--color-primary-soft) center / cover no-repeat;
+  box-shadow: var(--shadow-float), -14px 12px 0 color-mix(in srgb, var(--color-primary-2) 28%, transparent);
+}
+.academy-auth-switch { margin-top: var(--space-4); }
+.academy-settings { max-width: 38rem; margin-inline: auto; }
+.academy-settings > p { margin-top: var(--space-2); }
+/* #endregion */
+
+/* #region Bài làm */
+.academy-player,
+.academy-result { max-width: 44rem; margin-inline: auto; }
+.academy-player h1 { margin-block: var(--space-2) var(--space-4); }
+.academy-player progress { accent-color: var(--color-primary); width: 100%; }
+.academy-cue { font-size: clamp(1.5rem, 6vw, 3.4rem); line-height: 1.25; overflow-wrap: anywhere; }
+.academy-options { display: grid; gap: var(--space-2); min-width: 0; }
+.academy-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.2rem;
+  padding: 0.6rem 0.95rem;
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: 0 3px 0 #d5dde7, 0 1px 2px rgb(31 56 92 / 0.06);
+  background: var(--color-surface);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--motion-fast), transform var(--motion-fast), background-color var(--motion-fast);
+}
+.academy-option:hover { background: #f3f7fc; }
+.academy-option:active { transform: translateY(2px); }
+.academy-option:has(input:checked) { background: var(--color-primary-soft); color: var(--color-primary-dark); font-weight: 800; }
+.academy-option input { accent-color: var(--color-primary); }
+.academy-feedback {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-card);
+  background: var(--color-leaf-soft);
+  border: 0;
+}
+.academy-score {
+  margin-block: var(--space-3);
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 10vw, 5rem);
+  font-weight: 800;
+}
+.academy-trial-feedback { margin-top: var(--space-4); }
 .academy-review-card summary { min-height: 2.75rem; cursor: pointer; }
-.academy-review-card summary span:first-child { font-size: 1.8rem; margin-inline-end: var(--space-2); }
+.academy-review-card summary span:first-child { font-size: 1.9rem; margin-inline-end: var(--space-2); }
 .academy-alternate-glyph { font-size: 1.4rem; margin-inline-end: var(--space-2); color: var(--color-muted); }
-.academy-review-pinyin { display: block; color: var(--color-muted); margin-inline-start: 1rem; }
+.academy-review-pinyin { display: block; color: var(--color-primary); font-weight: 700; margin-inline-start: 1rem; }
+/* #endregion */
+
+/* #region Trạng thái tải / lỗi / trống có sticker */
+.state-notice {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 28rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-weight: 700;
+}
+.state-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-ink);
+}
+.academy-notice { justify-items: center; }
+/* #endregion */
 
 @media (max-width: 40rem) {
-  .academy-auth-main, .academy-onboarding { grid-template-columns: minmax(0, 1fr); }
+  .academy-auth-main,
+  .academy-onboarding { grid-template-columns: minmax(0, 1fr); }
   .academy-side-art { display: none; }
   .academy-header nav { order: 1; width: 100%; }
 }
-
 @media (width > 40rem) {
   .academy-login-art { background-image: url("/art/painted/login-study.webp"); }
   .academy-register-art { background-image: url("/art/painted/register-welcome.webp"); }
   .academy-goals-art { background-image: url("/art/painted/onboarding-goals.webp"); aspect-ratio: 4 / 3; }
 }
+
+/* #region Onboarding: tranh dính phía trên khi form dài */
+.academy-onboarding {
+  align-items: start;
+}
+.academy-onboarding .academy-side-art {
+  position: sticky;
+  top: 7rem;
+  margin-top: 6rem;
+}
+/* #endregion */

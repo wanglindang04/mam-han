@@ -1,6 +1,6 @@
 # API NestJS
 
-API mặc định `http://127.0.0.1:3001`. Xem OpenAPI tại `/docs/openapi.json` trong development. Hai health endpoint `GET /health/live` và `GET /health/ready` hoạt động ngoài prefix. Readiness kiểm tra schema migration và kết nối DB.
+API mặc định `http://127.0.0.1:57200`. Xem OpenAPI tại `/docs/openapi.json` trong development. Hai health endpoint `GET /health/live` và `GET /health/ready` hoạt động ngoài prefix. Readiness kiểm tra schema migration và kết nối DB.
 
 | API dưới `/api/v1` | Hợp đồng tóm tắt |
 |---|---|
@@ -13,9 +13,10 @@ API mặc định `http://127.0.0.1:3001`. Xem OpenAPI tại `/docs/openapi.json
 | `GET/PATCH /me/preferences` | Đọc hoặc cập nhật từng trường `uiLocale`, `supportLocale`, `scriptPreference`, `pinyinMode`, `timezone` theo chuẩn IANA |
 | `PUT /me/learning-profile` | Lưu `{goal,level,dailyMinutes}` cho chính chủ. `goal` nhận `hsk`, `conversation`, `work`, `writing`, `curiosity`. `level` nhận `new`, `beginner`, `returning`. Thời lượng là 5, 10, 15 hoặc 25 phút |
 | `GET /learning/home` | `{xp,dueCount,lessons}`. Có quyền `Learning.Use` |
+| `GET /learning/input-lexicon` | `{items:[{hanzi,pinyin}]}`. Từ vựng đã xuất bản (`review_targets`) cho bộ gõ pinyin→Hán phía client; sắp theo độ dài chữ Hán rồi chữ, tối đa 5000 mục, `pinyin` giữ dấu thanh như đã lưu. Có quyền `Learning.Use`; header `Cache-Control: private, max-age=3600` |
 | `POST /lessons/:lessonId/attempts` | Trả `{attemptId}`. Cùng bài trả phiên đang mở, bài khóa trả `403` |
 | `GET /attempts/:attemptId` | Snapshot phiên của mình, thứ tự lựa chọn ổn định, feedback chỉ ở câu đã lưu |
-| `PUT /attempts/:attemptId/answers/:exerciseId` | `{value}` với ID lựa chọn hoặc Pinyin. Retry cùng value trả feedback đã lưu, đổi đáp án trả `409` |
+| `PUT /attempts/:attemptId/answers/:exerciseId` | `{value}` với ID lựa chọn, Pinyin hoặc chuỗi chữ Hán (dạng `hanzi`). Retry cùng value trả feedback đã lưu, đổi đáp án trả `409` |
 | `POST /attempts/:attemptId/submit` | Đòi trả lời đủ. Trả cùng kết quả sau khi đã nộp, gồm `score`, `passed`, `xpAwarded` |
 | `GET /attempts/:attemptId/result` | Kết quả đã finalize. Truy cập phiên người khác trả `404` |
 | `GET /review/queue?page=1&pageSize=20` | `{items,page,pageSize,hasMore}`. Tối đa 100 thẻ đến hạn của chính chủ mỗi trang. Mỗi thẻ có `glyph`, `glyphScript`, `alternateGlyph` theo dữ liệu biến thể, và `meaning` theo ngôn ngữ hỗ trợ |
@@ -35,3 +36,9 @@ API mặc định `http://127.0.0.1:3001`. Xem OpenAPI tại `/docs/openapi.json
 | `PUT /placement/attempts/:id/answer` | `{questionId,value}`; câu kế tiếp theo kết quả riêng từng kỹ năng. Retry cùng value giữ đáp án, đổi đáp án/stale trả 409, phiên khác user trả 404 |
 
 Browser gửi cookie session và `Origin` khớp `WEB_ORIGIN` cho mutation. Dùng JSON. Lỗi có `status`, `code`, `detail`, `traceId` và `fieldErrors` khi cần. Dùng `X-Request-Id` để đối chiếu log.
+
+## Dạng bài `hanzi` (schemaVersion 1)
+
+- Learner gõ chữ Hán; snapshot bài làm trả `type: "hanzi"`, `schemaVersion: 1`, `prompt`, `cue` và `options: null` (không có lựa chọn). Kỹ năng ôn tập là `hanziInput`.
+- Chấm trên server: chuẩn hóa NFC, bỏ mọi khoảng trắng, bỏ dấu câu ASCII/toàn chiều ở hai đầu (ví dụ `。`, `!`, `！`), phần còn lại so khớp chính xác từng chữ. Cả đáp án và đáp án đúng đều được chuẩn hóa.
+- Admin soạn bài: `type: "hanzi"`, `skill: "hanziInput"`, `expected` là chuỗi chữ Hán, `options` rỗng.

@@ -6,6 +6,7 @@ scripts/qa-learning.js
 scripts/qa-trial.js
 scripts/qa-world.js
 scripts/qa-account.js
+scripts/qa-admin.js
 evidence/
 public/art/
 package-lock.json

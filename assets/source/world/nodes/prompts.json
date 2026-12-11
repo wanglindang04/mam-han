@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-11",
+  "tool": "built-in image_gen",
+  "background_mode": "transparent (real alpha)",
+  "references": [
+    "public/art/world/village-map.webp",
+    "public/art/world/deco-lantern.webp",
+    "public/art/icons/icon-lesson.webp"
+  ],
+  "reference_role": "User-attached art direction; open platform is edit target for node variants and halo.",
+  "assets": [
+    {
+      "file": "node-open.png",
+      "prompt": "Create node-open.png, a single transparent-background game sprite, 1024x1024. Use the three attached Mầm Hán references for the exact lush hand-painted storybook game-art rendering, softly textured paint, soft top-left sunlight, warm friendly stone. No text, letters, digits, logos, icons or watermark. Subject: low round carved golden-sandstone waypoint platform, a circular disc viewed from ~35 degrees above the ground as a wide horizontal ellipse (NOT a front-facing circle), slight raised thickness, jade-green inlay ring on its top, empty clean recessed medallion centre for a future UI icon. Center platform at canvas (512,550), actual solid stone width 614px (60% canvas), ellipse top about 350px high, low front rim about 50px thick. Entire stone silhouette should fit x205..819 y350..750; generous transparent padding. Soft painted contact shadow beneath base. A delicate soft golden glow rises above and around it, transparent luminous edges; retain clear stone detail. No grass, ground patch, background, surrounding objects, symbols or engravings resembling writing. Genuine alpha transparency. This will be the master geometry for two material variants, so use simple clean contour.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2635b-0afb-7490-bf12-6cd98795c9a4\\exec-fb9ffad1-0f10-409d-9b66-485517884149.png"
+    },
+    {
+      "file": "node-done.png",
+      "prompt": "Edit the attached master platform into node-done. This is a precise material replacement, NOT a redesign. Preserve EXACTLY the stone platform's outer contour, elliptical geometry, recessed centre, dimensions, camera, position on the existing square canvas and top-left lighting. Recolour/retexture the warm golden stone to jade-green stone; change the jade inlay to a warm gold rim. Add ONE small red silk ribbon tied neatly at the right-hand side, resting within the platform silhouette, not extending it. Calm completed state. Remove all golden glow, keep soft painted contact shadow. Keep centre empty, no icon, checkmark, letters, digits, text, logo or watermark. Same Mầm Hán painterly storybook rendering. Genuine transparent alpha background, preserve all padding and canvas dimensions.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2635b-0afb-7490-bf12-6cd98795c9a4\\exec-0b35f140-8fca-4725-8b08-c1c0dbe794e1.png"
+    },
+    {
+      "file": "node-locked.png",
+      "prompt": "Edit the attached golden master platform into node-locked. Precise material replacement only: preserve EXACT same platform solid silhouette, ellipse proportions, thickness, carved rim/recess geometry, exact pixel position, scale and square canvas padding. Replace golden stone and jade ring with cool grey weathered stone, restrained tiny patches of moss within its contour. Lay one thin dark iron chain across the top, draping on the stone only, not beyond the silhouette. No padlock needed. Remove all golden glow; soft painted contact shadow remains. Empty recessed medallion area otherwise, no text, letters, digits, icons, logos or watermark. Same softly textured Mầm Hán painted game world, soft top-left light, 35 degree overhead three-quarter view. Genuine alpha transparency, no background, no grass patch. Geometry must exactly match edit target.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2635b-0afb-7490-bf12-6cd98795c9a4\\exec-43bd22d9-c850-485f-95b6-379bfaa3682c.png"
+    },
+    {
+      "file": "node-glow.png",
+      "prompt": "Edit target is the golden waypoint sprite. Produce node-glow.png: ONLY its soft golden light halo/ring as a separate animation overlay on exactly the same square canvas and in exactly the same position. Completely remove all solid stone, medallion, jade, carving and contact shadow; leave the scene otherwise totally transparent. Light follows a wide horizontal elliptical ring at the platform's perimeter, viewed ~35 degrees from above, with very delicate golden light rising above the back rim. Mostly transparent, low-opacity warm gold airy painted bloom with feathered alpha edges. Empty transparent centre, no white/grey/black filled disc, no ground or shadow, no objects, no sparkles shaped like symbols, no text, digits, logo. Preserve canvas registration to edit target. Intended platform width 60% of final 1024 square after mechanical export.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2635b-0afb-7490-bf12-6cd98795c9a4\\exec-2b8b7a10-0bf4-463d-862f-c977151c8762.png"
+    },
+    {
+      "file": "sign-plank.png",
+      "prompt": "Create sign-plank.png, 1536x512 wide transparent PNG. Single horizontal wooden title sign plank for Mầm Hán painted Chinese-learning adventure map. Same softly textured hand-painted storybook game art as initial attached village map, stone lantern and lesson book references; warm soft top-left sunlight. Nearly front-on, mild three-quarter bevel only. Warm light honey wood, softly rounded ends, subtle carved edge, two small natural rope ties near the ends. Empty clean face with NO text, letters, digits, symbols, logos or watermark. Centre the whole object with generous transparent padding, plank about 78% canvas width and 45% canvas height, horizontal and straight. Central 60% of plank must have even uniform horizontal wood grain, uniform thickness and straight parallel edges with no knots, seams, cracks, ornaments or tonal landmarks, so the middle stretches horizontally cleanly. All knots/rope ties confined to outer 15% at each end. No posts, supports, background scenery or ground. Real alpha transparent background.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2635b-0afb-7490-bf12-6cd98795c9a4\\exec-99a185fc-4191-49ec-881c-4c0d8406695b.png"
+    },
+    {
+      "file": "fg-branch.png",
+      "prompt": "Create fg-branch.png, square 1024x1024 transparent game-art foreground layer for Mầm Hán. A single graceful cherry-blossom branch enters from the TOP-LEFT corner, cropped naturally at top and left, extending diagonally toward the upper-middle/right with a delicate lower twig ending near the centre. Dark warm brown bark, clusters of soft pale pink cherry blossoms with a few deeper pink centres, very few green leaves. Same polished hand-painted storybook Chinese village map art as supplied references. Soft top-left daylight. The whole branch is slightly out of focus, gentle soft lens blur appropriate for near-camera parallax, still painterly and recognisable. Composition concentrated in top-left triangular half; lower-right half largely completely transparent, no trunk, no full tree, no detached decoration. Real alpha transparent background including soft translucent edges, no meadow/background, no text, symbols, digits, logo or watermark.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2635b-0afb-7490-bf12-6cd98795c9a4\\exec-89aaebfe-1037-44d4-bd20-1700e9e31193.png",
+      "repair": {
+        "prompt": "Precise background-extraction edit of this cherry branch sprite. Remove all the pale white/ivory haze and white backdrop BETWEEN twigs and blossoms. Those gaps must be entirely alpha transparent, not white fog. Retain only the brown branch, pink blossoms and tiny leaves with their own gently soft-focus edges. Preserve the existing branch placement entering top-left, exact composition, size, square canvas and softly painted Mầm Hán art. Keep mildly out of focus but no broad white halo around silhouette. Bottom-right stays fully transparent. No text, letters, symbols or extra objects. Output real transparent alpha PNG.",
+        "source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2635b-0afb-7490-bf12-6cd98795c9a4\\exec-43974663-24cf-4ad9-bb9e-9b7551e0e0fb.png"
+      }
+    },
+    {
+      "file": "fg-cloud.png",
+      "prompt": "Create fg-cloud.png, 1536x768 wide transparent PNG game foreground layer. One soft white puffy cloud, gentle rounded billows and wide low silhouette, fluffy luminous white top with the faintest warm ivory highlight from top-left light and very subtle cool pale blue-grey underside. Hand-painted storybook cozy Chinese village adventure game art matching the supplied Mầm Hán village reference; softly brushed and simplified, not photoreal or vector. Entire cloud centred and fully in frame, about 80% canvas width and 60% height with generous transparent padding. Extremely soft feathered transparent outer edges for drifting foreground parallax. Genuine alpha background, no sky or rectangular haze backdrop, no ground/shadow, no other objects, no faces, letters, digits, text, logo or watermark.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2635b-0afb-7490-bf12-6cd98795c9a4\\exec-d5e9feb7-5dc6-4ab4-9fc7-9265a49ad370.png"
+    }
+  ],
+  "export": {
+    "method": "Mechanical raster export using sharp: resize/padding, shared generated alpha mask for platform registration, image compositing only. No code-drawn artwork.",
+    "originals": "originals/ contains untouched built-in image_gen output PNGs.",
+    "platform_registration": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "solid_width_px": 615,
+      "centre": [
+        512,
+        550
+      ],
+      "common_alpha_source": "originals/node-locked.png",
+      "transform": "1254 square resized to 954, top 22px empty padding cropped, placed at x44,y0, padded to 1024.",
+      "silhouette": "All three solid stone platforms use identical generated locked-state alpha mask. Open additionally composites the separately generated low-opacity glow behind it; this effect is outside the shared stone silhouette."
+    },
+    "halo": "Generated halo alpha multiplied by 0.28 to keep animation overlay mostly transparent.",
+    "contact_sheet": {
+      "file": "nodes-contact-sheet.png",
+      "size": [
+        1200,
+        700
+      ],
+      "background": "public/art/world/ground-meadow.webp",
+      "columns": [
+        "open",
+        "done",
+        "locked"
+      ],
+      "rows": [
+        {
+          "row": "top",
+          "platform_width_px": 72
+        },
+        {
+          "row": "bottom",
+          "platform_width_px": 160
+        }
+      ],
+      "plank": "Blank plank under each node. No rendered labels."
+    },
+    "usage": "Keep node sprites on their full 1024 square canvas with shared centre; overlay node-glow on the same canvas. Plank central 60% is the stretch region. Foreground branch anchors top-left. Cloud drifts as independent alpha layer."
+  },
+  "validation": [
+    {
+      "file": "node-open.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "real_alpha": true,
+      "transparent_pixels": 745040,
+      "partial_alpha_pixels": 303288
+    },
+    {
+      "file": "node-done.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "real_alpha": true,
+      "transparent_pixels": 828329,
+      "partial_alpha_pixels": 219999
+    },
+    {
+      "file": "node-locked.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "real_alpha": true,
+      "transparent_pixels": 828329,
+      "partial_alpha_pixels": 219999
+    },
+    {
+      "file": "node-glow.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "real_alpha": true,
+      "transparent_pixels": 860563,
+      "partial_alpha_pixels": 188013
+    },
+    {
+      "file": "sign-plank.png",
+      "size": [
+        1536,
+        512
+      ],
+      "real_alpha": true,
+      "transparent_pixels": 473934,
+      "partial_alpha_pixels": 312211
+    },
+    {
+      "file": "fg-cloud.png",
+      "size": [
+        1536,
+        768
+      ],
+      "real_alpha": true,
+      "transparent_pixels": 639997,
+      "partial_alpha_pixels": 539651
+    },
+    {
+      "file": "fg-branch.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "real_alpha": true,
+      "transparent_pixels": 881038,
+      "partial_alpha_pixels": 167361
+    }
+  ],
+  "validation_notes": [
+    "All seven assets decoded, exact requested pixel sizes and real alpha verified.",
+    "Done and locked exported alpha channels are byte-identical; open uses the same pre-composite platform alpha with golden halo beneath.",
+    "Contact sheet visually reviewed on meadow at 72px and 160px solid platform widths, each with plank below.",
+    "No application source edits; browser QA is not applicable to these unintegrated raster assets."
+  ]
+}

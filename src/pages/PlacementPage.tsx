@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { Sticker } from "@/components/art/Sticker";
+import { Spot } from "@/components/art/Spot";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { api, messageFor } from "@/features/learning/api";
@@ -64,12 +66,17 @@ export default function PlacementPage() {
   }
   return (
     <section className="academy-settings placement-page">
-      <h1>{english ? "Find a starting point" : "Tìm điểm bắt đầu"}</h1>
-      <p>
-        {english
-          ? "12 short adaptive questions about Pinyin, recognition, meaning and grammar. Questions are currently in Vietnamese. Listening, speaking and independent writing are not assessed."
-          : "12 câu ngắn điều chỉnh theo đáp án về Pinyin, nhận diện, nghĩa từ và cấu trúc câu. Bài này chưa đánh giá nghe, nói hoặc viết độc lập."}
-      </p>
+      <header className="placement-intro">
+        <Sticker pose={data?.result ? "cheer" : "think"} size="6rem" tint="sea" bob />
+        <div>
+          <h1>{english ? "Find a starting point" : "Tìm điểm bắt đầu"}</h1>
+          <p>
+            {english
+              ? "12 short adaptive questions about Pinyin, recognition, meaning and grammar. Questions are currently in Vietnamese. Listening, speaking and independent writing are not assessed."
+              : "12 câu ngắn điều chỉnh theo đáp án về Pinyin, nhận diện, nghĩa từ và cấu trúc câu. Bài này chưa đánh giá nghe, nói hoặc viết độc lập."}
+          </p>
+        </div>
+      </header>
       {error && (
         <p role="alert" className="academy-error">
           {error}
@@ -78,7 +85,8 @@ export default function PlacementPage() {
       {data === undefined ? (
         <ResourceNotice error={resource.error} retry={resource.reload} />
       ) : !data ? (
-        <div className="academy-panel academy-form">
+        <div className="academy-form placement-start raised">
+          <Spot name="compass" size="5rem" />
           <p>
             {english
               ? "This is a learning suggestion, not an official HSK placement. You may always start from the beginning."
@@ -92,7 +100,7 @@ export default function PlacementPage() {
           </Link>
         </div>
       ) : data.result ? (
-        <section className="academy-panel academy-form">
+        <section className="academy-form placement-result raised">
           <h2>{english ? "Suggested starting point" : "Gợi ý điểm bắt đầu"}</h2>
           <p>
             {data.result.correct}/{data.result.total}{" "}
@@ -121,9 +129,10 @@ export default function PlacementPage() {
             ))}
           </ul>
           <h3>{english ? "First three steps" : "Ba việc đầu tiên"}</h3>
-          <ol>
-            {data.result.nextSteps.map((step) => (
-              <li key={step} lang="vi">
+          <ol className="placement-steps">
+            {data.result.nextSteps.map((step, index) => (
+              <li key={step} lang="vi" className="placement-step">
+                <span className="placement-step__number" aria-hidden="true">{index + 1}</span>
                 {step}
               </li>
             ))}
@@ -137,7 +146,7 @@ export default function PlacementPage() {
         </section>
       ) : (
         <>
-          <p aria-live="polite">
+          <p aria-live="polite" className="placement-counter">
             {data.answered}/{data.total}{" "}
             {english
               ? "answered — saved automatically"

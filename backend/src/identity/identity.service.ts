@@ -11,6 +11,7 @@ import type { LoginDto, RegisterDto } from "./identity.dto";
 import { newSession, sessionHash, type Principal } from "./session";
 import { identityPolicy } from "../config";
 import { MfaService } from "./mfa.service";
+import { RuntimeSettingsService } from '../settings/runtime-settings.module';
 
 @Injectable()
 export class IdentityService {
@@ -18,9 +19,11 @@ export class IdentityService {
     private readonly db: DatabaseService,
     private readonly trial: TrialClaimService,
     private readonly mfa: MfaService,
+    private readonly settings:RuntimeSettingsService,
   ) {}
 
   async register(input: RegisterDto, trialToken?: string) {
+    await this.settings.assertEnabled('registrationEnabled');
     if (identityPolicy().requireConsent && !input.acceptPolicy)
       throw new BadRequestException({
         code: "CONSENT_REQUIRED",
@@ -73,12 +76,15 @@ export class IdentityService {
       id: string;
       password_hash: string;
       is_admin: boolean;
+      disabled_at:Date|null;
+      password_change_required:boolean;
+      bootstrap_expires_at:Date|null;
     }>(
-      "SELECT id, password_hash,EXISTS(SELECT 1 FROM mam_han.user_roles r WHERE r.user_id=u.id AND r.role_key='SystemAdmin') AS is_admin FROM mam_han.users u WHERE email = $1",
+      "SELECT id,password_hash,disabled_at,password_change_required,bootstrap_expires_at,EXISTS(SELECT 1 FROM mam_han.user_roles r JOIN mam_han.role_permissions p ON p.role_key=r.role_key WHERE r.user_id=u.id AND p.permission='Admin.Access') AS is_admin FROM mam_han.users u WHERE email=$1",
       [input.email.toLowerCase()],
     );
     const valid = await verifyPassword(input.password, user?.password_hash);
-    if (!user || !valid) {
+    if (!user || !valid || user.disabled_at || (user.password_change_required&&user.bootstrap_expires_at&&user.bootstrap_expires_at.getTime()<=Date.now())) {
       throw new UnauthorizedException({
         code: "INVALID_CREDENTIALS",
         message: "Invalid email or password.",
@@ -103,7 +109,7 @@ export class IdentityService {
       const {
         rows: [current],
       } = await client.query<{ password_hash: string; mfa_enabled: boolean }>(
-        "SELECT password_hash,EXISTS(SELECT 1 FROM mam_han.user_mfa m WHERE m.user_id=u.id AND m.enabled_at IS NOT NULL) AS mfa_enabled FROM mam_han.users u WHERE id=$1 FOR UPDATE",
+        "SELECT password_hash,EXISTS(SELECT 1 FROM mam_han.user_mfa m WHERE m.user_id=u.id AND m.enabled_at IS NOT NULL) AS mfa_enabled FROM mam_han.users u WHERE id=$1 AND disabled_at IS NULL AND (NOT password_change_required OR bootstrap_expires_at IS NULL OR bootstrap_expires_at>now()) FOR UPDATE",
         [user.id],
       );
       if (!current || current.password_hash !== user.password_hash)
@@ -129,6 +135,7 @@ export class IdentityService {
     } = await this.db.query<Principal>(
       `
       SELECT u.id, u.display_name AS "displayName",
+        u.password_change_required AS "mustChangePassword",
         u.email_verified_at IS NOT NULL AS "emailVerified",
         EXISTS(SELECT 1 FROM mam_han.data_consents c WHERE c.user_id=u.id AND c.policy_version='learning-data-v1') AS "consentGranted",
         EXISTS(SELECT 1 FROM mam_han.user_mfa m WHERE m.user_id=u.id AND m.enabled_at IS NOT NULL) AS "mfaEnabled",
@@ -138,7 +145,7 @@ export class IdentityService {
       JOIN mam_han.users u ON u.id = s.user_id
       LEFT JOIN mam_han.user_roles ur ON ur.user_id = u.id
       LEFT JOIN mam_han.role_permissions rp ON rp.role_key = ur.role_key
-      WHERE s.token_hash = $1 AND s.expires_at > now()
+      WHERE s.token_hash = $1 AND s.expires_at > now() AND u.disabled_at IS NULL
       GROUP BY u.id
     `,
       [sessionHash(token)],

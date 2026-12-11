@@ -13,6 +13,8 @@ export interface LessonSummary {
   title: string;
   summary: string;
   bestScore: number | null;
+  /** Chương chứa bài (tùy chọn); các bài liên tiếp cùng chương được nhóm trên bản đồ. */
+  chapterId?: string;
   state: "available" | "inProgress" | "completed" | "locked";
 }
 

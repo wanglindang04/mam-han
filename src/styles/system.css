@@ -1,0 +1,333 @@
+/*
+ * Design System V2 — component nền tảng dùng chung cho mọi màn.
+ * Nạp SAU globals/adventure/academy/account để ghi đè kiểu cũ.
+ * Xem docs/DESIGN_SYSTEM_V2.md.
+ */
+
+/* #region Nền tảng */
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+:where(h1, h2, h3, h4),
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+[lang|="zh"] {
+  font-family: var(--font-hanzi);
+}
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.eyebrow {
+  color: var(--color-primary);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.text-faint {
+  color: var(--color-faint);
+}
+.section-heading h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.section-description {
+  color: var(--color-faint);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+/* #endregion */
+
+/* #region Nút */
+.button {
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-control);
+  font-weight: 800;
+  font-size: 0.98rem;
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-normal),
+    background-color var(--motion-fast),
+    opacity var(--motion-fast);
+}
+.button-primary {
+  background: var(--color-primary);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 3px 0 var(--color-primary-dark);
+}
+.button-primary:hover:not(:disabled) {
+  background: #3a8af2;
+  box-shadow: 0 4px 0 var(--color-primary-dark);
+}
+.button-primary:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--color-primary-dark);
+}
+.button-secondary {
+  background: var(--color-surface);
+  border: 0;
+  color: var(--color-primary);
+  box-shadow: 0 3px 0 #d5dde7, 0 1px 2px rgb(31 56 92 / 0.06);
+}
+.button-secondary:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+.button-ghost {
+  color: var(--color-primary);
+}
+.button-danger {
+  background: var(--color-coral);
+  color: white;
+  box-shadow: 0 3px 0 #d9473a;
+}
+.button-sm {
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 0.6rem;
+}
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.icon-button:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+/* #endregion */
+
+/* #region Badge / tag */
+.badge {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.badge-jade {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+.badge-peach {
+  background: var(--color-sun-soft);
+  color: #a36a00;
+}
+.badge-neutral {
+  background: #eef2f7;
+  color: var(--color-muted);
+}
+.tag-solid {
+  display: inline-flex;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  background: var(--tag-color, var(--color-coral));
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* #endregion */
+
+/* #region Form */
+.form-field__label {
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.form-input {
+  min-height: 3rem;
+  border: 1.5px solid var(--color-line);
+  background: var(--color-surface);
+  border-radius: var(--radius-control);
+  transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+.form-input:hover:not(:disabled) {
+  border-color: #cbd5e1;
+}
+.form-input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
+}
+.form-input[aria-invalid="true"] {
+  border-color: var(--color-coral);
+  box-shadow: 0 0 0 4px var(--color-coral-soft);
+}
+.form-field__message--error {
+  color: #d9473a;
+  font-weight: 700;
+}
+/* #endregion */
+
+/* #region Bề mặt — xem "Thẻ và bề mặt V2.1" trong docs/DESIGN_SYSTEM_V2.md.
+   Không viền màu, không dải màu, không gradient. */
+:root {
+  --shadow-raised: 0 1px 2px rgb(31 56 92 / 0.06), 0 8px 20px rgb(31 56 92 / 0.07);
+  --shadow-raised-hover: 0 2px 4px rgb(31 56 92 / 0.08), 0 14px 28px rgb(31 56 92 / 0.12);
+}
+.raised,
+.surface-card {
+  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
+}
+.raised-interactive {
+  transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-normal);
+}
+.raised-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-raised-hover);
+}
+.tile {
+  --tile-bg: var(--color-primary-soft);
+  --tile-ink: var(--color-primary-dark);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--tile-bg);
+}
+.tile[data-tone="sun"] { --tile-bg: var(--color-sun-soft); --tile-ink: #a36a00; }
+.tile[data-tone="leaf"] { --tile-bg: var(--color-leaf-soft); --tile-ink: #1f8a55; }
+.tile[data-tone="sea"] { --tile-bg: var(--color-sea-soft); --tile-ink: #11807c; }
+.tile[data-tone="plum"] { --tile-bg: var(--color-plum-soft); --tile-ink: #6a4fd6; }
+.tile[data-tone="coral"] { --tile-bg: var(--color-coral-soft); --tile-ink: #d9473a; }
+.tile[data-tone="rose"] { --tile-bg: var(--color-rose-soft); --tile-ink: #c63d6e; }
+.tile-label {
+  color: var(--tile-ink);
+  font-weight: 800;
+}
+/* Tranh spot: đồ vật minh họa thay icon, được phép tràn mép thẻ. */
+.spot {
+  display: inline-block;
+  width: var(--spot-size, 4rem);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+.spot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgb(31 56 92 / 0.16));
+}
+/* #endregion */
+
+/* #region Tiến độ */
+.progress {
+  height: 0.65rem;
+  background: var(--color-line);
+}
+.progress > span {
+  background: var(--progress-color, var(--color-leaf));
+}
+/* #endregion */
+
+/* #region Khung giọt nước (blob) */
+.blob-frame {
+  --blob-color: var(--color-primary);
+  position: relative;
+  isolation: isolate;
+}
+.blob-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--blob-shape-alt);
+  background: color-mix(in srgb, var(--blob-color) 28%, transparent);
+  transform: translate(-12px, -10px) rotate(-4deg);
+}
+.blob-frame > img,
+.blob-frame > .painted-scene {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--blob-shape);
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+}
+.blob-frame > .painted-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* #endregion */
+
+/* #region Sticker linh vật */
+.sticker {
+  --sticker-tint: var(--color-primary-soft);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--sticker-size, 8rem);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.sticker::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  z-index: -1;
+  border-radius: 18%;
+  background: var(--sticker-tint);
+  transform: rotate(45deg);
+}
+.sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgb(31 56 92 / 0.18));
+}
+.sticker-bob img {
+  animation: sticker-bob 4s ease-in-out infinite;
+}
+@keyframes sticker-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+/* #endregion */
+
+/* #region Header chung */
+.nav-shell {
+  border: 0;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 8px 28px rgb(31 56 92 / 0.1);
+  backdrop-filter: blur(10px);
+}
+.brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.brand-symbol {
+  background: var(--color-sun-soft);
+}
+.brand-chinese {
+  color: var(--color-faint);
+}
+.nav-desktop a {
+  color: var(--color-muted);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+.nav-desktop a:hover,
+.nav-desktop a[aria-current] {
+  color: var(--color-primary);
+}
+/* #endregion */
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-bob img {
+    animation: none;
+  }
+}

@@ -24,6 +24,7 @@ import {
   RecoveryRequestDto,
   ResetPasswordDto,
 } from "./security.dto";
+import { ChangePasswordDto } from './security.dto';
 import {
   clearSessionCookie,
   getSessionToken,
@@ -82,6 +83,8 @@ export class AccountSecurityController {
       getSessionToken(request)!,
     );
   }
+  @Post('password') @HttpCode(200)
+  changePassword(@Req()request:SessionRequest,@Body()input:ChangePasswordDto){return this.security.changePassword(request.principal.id,getSessionToken(request)!,input.password,input.newPassword);}
   @Post("consent")
   @HttpCode(200)
   consent(@Req() request: SessionRequest, @Body() input: ConsentDto) {
@@ -122,7 +125,7 @@ export class AccountSecurityController {
   ) {
     if (
       identityPolicy().requireAdminMfa &&
-      request.principal.permissions.includes("System.Configure")
+      (request.principal.permissions.includes("Admin.Access")||request.principal.permissions.includes("System.Configure"))
     )
       throw new ForbiddenException({
         code: "MFA_REQUIRED_FOR_ADMIN",

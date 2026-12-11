@@ -87,6 +87,18 @@ test("AC16 — Pinyin respects tone and accepts marks, numbers and Unicode varia
   assert.equal(normalizePinyin("ma5"), "ma");
 });
 
+test("Hanzi grading ignores whitespace and edge punctuation but not wrong characters", () => {
+  const exercise = { type: "hanzi", schemaVersion: 1, expected: "你好" };
+  for (const value of ["你好", " 你 好 ", "你好。", "你好!", "你好！", "「你好」", "你好".normalize("NFD")]) {
+    assert.equal(grade(exercise, value), true, value);
+  }
+  for (const value of ["您好", "你", "你好吗", "ni hao", ""]) {
+    assert.equal(grade(exercise, value), false, value);
+  }
+  assert.equal(grade({ ...exercise, expected: "谢谢。" }, "谢谢"), true);
+  assert.throws(() => grade({ type: "hanzi", schemaVersion: 2, expected: "你好" }, "你好"), /UNSUPPORTED|unavailable/i);
+});
+
 test("AC10–11 — passing threshold and perfect-score bonus use server policy", () => {
   assert.deepEqual(scoreAttempt(80, 100, 80), {
     score: 80,

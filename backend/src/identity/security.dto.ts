@@ -38,3 +38,6 @@ export class DisableMfaDto extends PasswordProofDto {
 export class ConsentDto {
   @ApiProperty() @IsBoolean() accepted!: boolean;
 }
+export class ChangePasswordDto extends PasswordProofDto {
+  @ApiProperty({minLength:12,maxLength:128}) @IsString() @Length(12,128) newPassword!:string;
+}

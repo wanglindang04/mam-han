@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 export interface Option { id: string; text: string }
 export interface ExerciseRow {
   id: string;
-  type: "singleChoice" | "pinyin";
+  type: "singleChoice" | "pinyin" | "hanzi";
   schemaVersion: number;
   prompt: string;
   cue: string;
@@ -31,9 +31,19 @@ export function normalizePinyin(value: string) {
     .replace(/[\s'’]+/g, "").normalize("NFC");
 }
 
+// Hanzi answers ignore whitespace and ASCII/full-width punctuation at either end; everything else must match exactly.
+const edgePunctuation = /^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu;
+
+export function normalizeHanzi(value: string) {
+  return value.normalize("NFC").replace(/\s+/g, "").replace(edgePunctuation, "");
+}
+
 export function grade(exercise: GradableExercise, value: string) {
   if (exercise.schemaVersion === 1 && exercise.type === "pinyin") {
     return normalizePinyin(value) === normalizePinyin(exercise.expected);
+  }
+  if (exercise.schemaVersion === 1 && exercise.type === "hanzi") {
+    return normalizeHanzi(value) === normalizeHanzi(exercise.expected);
   }
   if (exercise.schemaVersion === 1 && exercise.type === "singleChoice") {
     if (!exercise.options?.some((option) => option.id === value)) {

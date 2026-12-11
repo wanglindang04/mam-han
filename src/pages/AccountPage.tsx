@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
+import { AccountSection } from "@/features/account/AccountSection";
 import { MfaSetup } from "@/features/account/MfaSetup";
+import { PasswordChange } from "@/features/account/PasswordChange";
+import type { LearningHome } from "@/features/learning/types";
 import type { AccountSecurity } from "@/features/account/types";
 import { api, messageFor } from "@/features/learning/api";
 import { useLearner } from "@/features/learning/learner-context";
@@ -9,11 +12,12 @@ import { ResourceNotice } from "@/features/learning/ResourceNotice";
 import { useApiResource } from "@/features/learning/useApiResource";
 
 export default function AccountPage() {
-  const { locale } = useLearner();
+  const { locale, learner } = useLearner();
   const english = locale === "en-US";
   const resource = useApiResource<AccountSecurity>("/me/security", {
     keepData: true,
   });
+  const home = useApiResource<LearningHome>("/learning/home", { keepData: true });
   const [busy, setBusy] = useState(""),
     [error, setError] = useState(""),
     [status, setStatus] = useState("");
@@ -46,7 +50,18 @@ export default function AccountPage() {
   const account = resource.data;
   return (
     <section className="academy-settings account-page">
-      <h1>{english ? "Account and security" : "Tài khoản và bảo mật"}</h1>
+      <header className="account-hero">
+        <span className="account-avatar" aria-hidden="true">
+          {Array.from(learner.displayName.trim())[0]?.toUpperCase() ?? "?"}
+        </span>
+        <div className="account-hero__text">
+          <h1>{english ? "Account and security" : "Tài khoản và bảo mật"}</h1>
+          <p className="account-hero__name">
+            {learner.displayName}
+            {home.data && <span className="academy-xp">{home.data.xp} XP</span>}
+          </p>
+        </div>
+      </header>
       {!account ? (
         <ResourceNotice error={resource.error} retry={resource.reload} />
       ) : (
@@ -61,17 +76,24 @@ export default function AccountPage() {
               {error}
             </p>
           )}
-          <section className="academy-panel academy-form">
-            <h2>Email</h2>
+          <div className="account-list raised">
+          <PasswordChange
+            required={account.mustChangePassword}
+            english={english}
+            reload={resource.reload}
+          />
+          <AccountSection spot="envelope" title="Email">
             <p>{account.email}</p>
             <p>
-              {account.emailVerifiedAt
-                ? english
-                  ? "Email verified."
-                  : "Email đã xác minh."
-                : english
-                  ? "Email is not verified yet."
-                  : "Email chưa được xác minh."}
+              <span className={`status-chip ${account.emailVerifiedAt ? "status-chip--on" : "status-chip--off"}`}>
+                {account.emailVerifiedAt
+                  ? english
+                    ? "Email verified."
+                    : "Email đã xác minh."
+                  : english
+                    ? "Email is not verified yet."
+                    : "Email chưa được xác minh."}
+              </span>
             </p>
             {!account.emailVerifiedAt && (
               <Button
@@ -92,14 +114,13 @@ export default function AccountPage() {
             <Link to="/forgot-password">
               {english ? "Reset my password" : "Đặt lại mật khẩu"}
             </Link>
-          </section>
+          </AccountSection>
           <MfaSetup
             account={account}
             reload={resource.reload}
             english={english}
           />
-          <section className="academy-panel academy-form">
-            <h2>{english ? "Learning data" : "Dữ liệu học tập"}</h2>
+          <AccountSection spot="book" title={english ? "Learning data" : "Dữ liệu học tập"}>
             <Link to="/data-notice">
               {english
                 ? "Read the learning data notice"
@@ -124,13 +145,13 @@ export default function AccountPage() {
                   : "Tôi đồng ý lưu dữ liệu học tập"}
               </Button>
             )}
-          </section>
-          <section className="academy-panel academy-form">
-            <h2>{english ? "Active sessions" : "Phiên đăng nhập"}</h2>
+          </AccountSection>
+          <AccountSection spot="devices" title={english ? "Active sessions" : "Phiên đăng nhập"}>
             <ul className="security-sessions">
               {account.sessions.map((session) => (
                 <li key={session.id}>
                   <strong>
+                    {session.current && <span className="status-chip status-chip--on" aria-hidden="true">●</span>}{" "}
                     {session.current
                       ? english
                         ? "This session"
@@ -156,7 +177,8 @@ export default function AccountPage() {
             >
               {english ? "Sign out other sessions" : "Đăng xuất các phiên khác"}
             </Button>
-          </section>
+          </AccountSection>
+          </div>
         </>
       )}
     </section>

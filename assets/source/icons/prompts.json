@@ -1,0 +1,585 @@
+{
+  "date": "2026-12-11",
+  "mode": "built-in image_gen",
+  "references": [
+    "public/art/spots/spot-map.webp",
+    "public/art/spots/spot-cards.webp"
+  ],
+  "export_notes": "Original generated paintings preserved at generated_source paths. Mechanical export only: exact magenta chroma normalization, silhouette centered at 80% maximum extent on 1024x1024. Contact sheet displays background-keyed artwork on white at 48px and 128px. No application source code changes.",
+  "outputs": [
+    {
+      "filename": "icon-journey.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A rolled-open cream parchment treasure map with a bold simple red dotted path and one small red flag. Thick rolled left edge, broad paper face; only a few large path dots, no detailed landscape.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-3c697037-19c8-49f9-9433-6ebf37e2b0c7.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-journey.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 1053563,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        102,
+        167,
+        820,
+        691
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-review.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A short stack of exactly three blank cream flashcards, top card slightly tilted, with a large chunky jade-green clip. Broad rounded cards with clearly separated edges, no decorations or writing.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-9668f20a-ff5e-4163-bef0-37921bbf03a4.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-review.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 919780,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        120,
+        102,
+        784,
+        820
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-settings.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A chunky bronze cog wheel with a large jade-green centre gem. Eight broad thick teeth, simple uncluttered form, bold bronze outer ring contrasting the green centre.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-8e021b40-caea-4d22-aa2c-55785b7d24a7.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-settings.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 1203987,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        102,
+        102,
+        820,
+        820
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-account.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A round jade-green name token medallion with a red tassel and a simple gold rim. Blank broad green face, no portrait or engraving, chunky short red tassel, strong circular silhouette.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-8331db06-2cb9-4592-823f-db513a7de959.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-account.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 1087005,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        109,
+        102,
+        806,
+        820
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-village.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A small rounded green hill with one tiny red-roofed cream house on top. One bold vermilion roof, simple doorway, chunky hill. No extra trees, landscape, clouds or clutter.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-86e9b6a5-25b2-4644-9fea-a7c7531c19d0.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-village.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 1032273,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        102,
+        109,
+        820,
+        807
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-xp.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A shiny gold five-point star coin. The entire coin has a bold five-point star silhouette, thick beveled gold edge, warm golden centre and bright cream highlights. No circular backing, no sparkles.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-cc2fa3cc-6560-44aa-b7fa-45728e0ca6f5.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-xp.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 951174,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        102,
+        120,
+        820,
+        784
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-lesson.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: An open book with thick cream pages and a red cover, one red ribbon bookmark. Simple broad blank page faces, chunky binding, no writing or fine page lines.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-f0c8c789-02de-4521-af5e-539faed49d10.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-lesson.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 873221,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        102,
+        207,
+        820,
+        611
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-lock.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A chunky bronze padlock, closed. Broad rounded bronze body, thick curved closed shackle, one simple dark keyhole, no engraving.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-c0d808b9-7978-44af-b795-7f36311ca91b.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-lock.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 1002082,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        183,
+        102,
+        659,
+        820
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-done.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A round jade-green badge with a bold white tick checkmark shape on it. The tick is explicitly allowed; thick broad white strokes form one instantly recognizable checkmark. Simple jade rim, no other marks.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-576f565b-228a-4cab-ae5f-c90e362a6806.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-done.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 1263125,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        111,
+        102,
+        803,
+        820
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-sound.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A small chunky bronze bell with exactly two curved sound waves to its right, the wave strokes in cream. Bold simple bell silhouette, thick separated cream wave arcs, no stand, no intricate details.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-378b4cba-ab19-44e1-b4eb-e01c0dbe156e.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-sound.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 916954,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        102,
+        122,
+        820,
+        781
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-progress.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A small wooden notice board with exactly three blank cream note strips pinned on it. Broad warm wood board with chunky outer frame; three large horizontal cream strips stacked with clear gaps, simple pins, no writing, no stand.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-80c0b55f-cf6b-4b74-a585-527f40673554.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-progress.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 1233602,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        111,
+        102,
+        802,
+        820
+      ],
+      "readability_48px": "passed visual review"
+    },
+    {
+      "filename": "icon-time.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Asset: Mầm Hán painted navigation/button icon, readable at 24–40 px. Input images: spot-map.webp and spot-cards.webp are STYLE REFERENCES ONLY. Match their bright saturated polished stylized digital painting, premium cozy mobile adventure game, warm cream parchment, jade green, bronze/gold and vermilion red. Simplify much more than the spot illustrations: one bold chunky instantly-readable silhouette, simple broad forms, strong value contrast, thick clean form, minimal fine detail, slight three-quarter view, soft top-left light, subtle painterly texture. Not vector, not code art, not photorealistic. Exactly square 1024x1024. One object centered filling about 80% maximum frame extent, full silhouette visible with 10% margin. Perfectly flat solid MAGENTA #FF00FF RGB(255,0,255) background edge to edge. No shadow, floor, glow, gradient, texture, vignette or light spill on background. Internal object shading allowed. NO magenta/pink/purple-pink inside the object, edges or reflections. NO text, letters, numbers, logos, watermark or writing-like marks. Subject: A small wooden hourglass with golden sand. Chunky warm wood top and bottom joined by two stout side posts, clear simple pinched glass shape, broad golden sand in bottom and upper bulb, no sparkles or marks. STRICT COLOR CORRECTION: glass must be stylized OPAQUE warm IVORY / pale yellow, NOT transparent and NOT pink, rose, mauve or magenta-tinted. Use ivory cream inner bulbs behind the golden sand. Only warm orange-brown wood, ivory-yellow glass and golden sand inside the hourglass silhouette. Background stays pure #FF00FF with clean separation. Keep the hourglass simple and chunky.",
+      "references": [
+        "public/art/spots/spot-map.webp",
+        "public/art/spots/spot-cards.webp"
+      ],
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26341-12d5-7ac1-8e09-0f740ca5ff82\\exec-50b27978-ed3d-4eb4-a7e3-47ce7de74cec.png",
+      "path": "D:\\hsk\\assets\\source\\icons\\icon-time.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "bytes": 890317,
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        229,
+        102,
+        566,
+        820
+      ],
+      "readability_48px": "passed visual review"
+    }
+  ],
+  "verification": {
+    "date": "2026-12-11",
+    "file_count": 12,
+    "all_files_exist": true,
+    "pixel_size": [
+      1024,
+      1024
+    ],
+    "all_four_corners_rgb": [
+      255,
+      0,
+      255
+    ],
+    "contact_sheet": {
+      "path": "D:/hsk/assets/source/icons/contact-sheet.png",
+      "pixel_size": [
+        1000,
+        570
+      ],
+      "preview_sizes": [
+        48,
+        128
+      ],
+      "background": "white"
+    },
+    "readability_review": "Visually reviewed contact sheet at native resolution: all twelve silhouettes and primary symbols read clearly at 48 px. Journey path/flag, review clip/cards, cog, medallion/tassel, hill/house, star, open book, closed lock, checkmark, bell/waves, three note strips and hourglass remain identifiable.",
+    "regenerations": [
+      {
+        "filename": "icon-time.png",
+        "reason": "Removed pink tint from glass; final uses warm ivory glass and golden sand."
+      }
+    ],
+    "scope": "Source artwork only; no application source changes or UI integration. Browser QA not applicable."
+  }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { Sticker, type StickerPose, type StickerTint } from "@/components/art/Sticker";
 import { Link, useNavigate } from "react-router-dom";
 import { AcademyBrand } from "@/features/learning/AcademyBrand";
 import { api, messageFor } from "@/features/learning/api";
@@ -24,6 +25,16 @@ export default function RecoveryPage({
       : mode === "reset"
         ? "Đặt lại mật khẩu"
         : "Xác minh email";
+  const idle = { pose: mode === "forgot" ? "think" : "shield", tint: mode === "forgot" ? "sun" : "primary" } as {
+    pose: StickerPose;
+    tint: StickerTint;
+  };
+  const invalidLink = mode !== "forgot" && !token && !done;
+  const mood = done
+    ? { pose: "cheer" as StickerPose, tint: "leaf" as StickerTint }
+    : invalidLink
+      ? { pose: "sleep" as StickerPose, tint: "coral" as StickerTint }
+      : idle;
   useEffect(() => {
     if (window.location.hash)
       navigate(window.location.pathname, { replace: true });
@@ -67,7 +78,8 @@ export default function RecoveryPage({
         <AcademyBrand />
       </header>
       <main id="main" className="account-recovery">
-        <section className="academy-panel academy-form">
+        <section className="academy-panel academy-form recovery-panel">
+          <Sticker pose={mood.pose} tint={mood.tint} size="7rem" bob className="recovery-sticker" />
           <h1>{title}</h1>
           {done ? (
             <>

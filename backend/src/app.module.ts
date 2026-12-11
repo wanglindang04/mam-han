@@ -8,6 +8,7 @@ import { AccessGuard } from "./identity/access.guard";
 import { IdentityModule } from "./identity/identity.module";
 import { LearningModule } from "./learning/learning.module";
 import { PlacementModule } from "./placement/placement.module";
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { PlacementModule } from "./placement/placement.module";
     IdentityModule,
     LearningModule,
     PlacementModule,
+    AdminModule,
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 180 }]),
   ],
   controllers: [HealthController],

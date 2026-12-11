@@ -1,41 +1,26 @@
+/*
+ * Bản đồ hành trình /learn — Design System V2 (docs/DESIGN_SYSTEM_V2.md).
+ * Nút trạm kiểu game, HUD, bảng tiến độ dạng dashboard, hộp thoại bài học.
+ * Style bài làm / kết quả / ôn tập nằm ở screens/learner.css.
+ */
+
+/* #region Khung trang bản đồ */
 .academy--journey {
-  --world-paper: #f7f1e5;
-  --world-line: #d9cdb6;
-  --world-ink: #37473a;
-  --world-pine: #3c5949;
-  --world-sage: #e3e8db;
-  --world-water: #83a5a0;
-  --world-clay: #8a5e4a;
-  --world-shadow: 0 3px 10px #2b35282b;
-  --color-jade: var(--world-pine);
-  --color-jade-dark: var(--world-ink);
-  --color-mint: var(--world-sage);
-  --color-terracotta: var(--world-clay);
+  --tabbar-height: 0rem;
   position: relative;
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
-  background: var(--world-water);
+  background: #8fcf5a;
 }
 
 .academy--journey .academy-header {
   position: absolute;
-  z-index: 2;
-  top: max(0.8rem, env(safe-area-inset-top));
+  top: max(0.75rem, env(safe-area-inset-top));
   left: 50%;
-  width: min(calc(100% - 2rem), 55rem);
+  width: min(calc(100% - 2rem), 62rem);
+  margin: 0;
   transform: translateX(-50%);
-  padding: 0.45rem 0.75rem;
-  border: 1px solid var(--world-line);
-  border-radius: 1rem;
-  color: var(--world-ink);
-  background: var(--world-paper);
-  box-shadow: var(--world-shadow);
-}
-
-.academy--journey .academy-header nav a.active {
-  background: var(--world-sage);
-  color: var(--world-ink);
 }
 
 .academy--journey .academy-main {
@@ -54,9 +39,10 @@
 
 .world-loading > *,
 .world-shell-error {
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-card);
   padding: 0.75rem 1rem;
-  background: var(--color-paper);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .world-shell-error {
@@ -73,13 +59,364 @@
   position: relative;
   height: 100%;
 }
+/* #endregion */
 
-.world-stats {
+/* #region Bản đồ cuộn dọc vô hạn: các khúc tranh vẽ liền xếp nối tiếp */
+.world-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.world-map__viewport {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  outline-offset: -4px;
+  /* màu cỏ của tranh, phòng khi khúc tranh chưa tải xong */
+  background: #8fcf5a;
+}
+.world-map__viewport::-webkit-scrollbar { display: none; }
+
+.journey-scene {
+  position: relative;
+  /* z-index bên trong không tràn lên header/HUD */
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Khúc sau chồng lên dải mép của khúc trước và tan dần vào (mặt nạ trong suốt → đặc). */
+.journey-tile {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--seam, 0px));
+  mask-image: linear-gradient(transparent, #000 var(--seam, 0px));
+}
+.journey-tile[data-mirrored] { transform: scaleX(-1); }
+
+/* Bãi dừng còn trống ở khúc cuối: bệ đá mờ, chưa tương tác. */
+.journey-slot {
+  position: absolute;
+  width: var(--node-size);
+  transform: translate(-50%, -50%);
+  opacity: 0.55;
+  filter: saturate(0.5);
+  pointer-events: none;
+}
+
+/* Tiền cảnh mờ trôi chậm hơn bản đồ: tạo cảm giác nhìn xuyên qua cành cây. */
+.journey-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.journey-foreground__branch {
+  position: absolute;
+  left: -4rem;
+  bottom: -3rem;
+  width: min(30vw, 22rem);
+  transform: translateY(calc(var(--journey-scroll, 0) * -0.08px)) scaleY(-1);
+  filter: blur(1.5px);
+  opacity: 0.9;
+}
+/* #endregion */
+
+/* #region Nhãn vùng, nút về trạm hiện tại */
+/* Nhãn vùng đất: màu vùng (Làng Khởi Nguyên = vàng nắng). */
+.world-map__place {
+  position: absolute;
+  z-index: 2;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 0.5rem;
+  top: max(6rem, calc(env(safe-area-inset-top) + 5.3rem));
+  left: var(--space-6);
+  padding: 0.55rem 1.1rem 0.55rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-sun);
+  color: #4d3300;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--color-sun) 60%, #8a5a00), var(--shadow-card);
+  font-family: var(--font-display);
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.world-map__recenter {
+  position: absolute;
+  z-index: 2;
+  right: var(--space-6);
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primary);
+  box-shadow: 0 4px 0 #d5dde7, var(--shadow-card);
+  cursor: pointer;
+}
+.world-map__recenter:hover { background: var(--color-primary-soft); }
+.world-map__recenter:active { transform: translateY(2px); box-shadow: 0 2px 0 #d5dde7; }
+/* #endregion */
+
+/* #region HUD: XP (sun) và thẻ đến hạn (plum) */
+.world-hud {
+  position: absolute;
+  z-index: 2;
+  top: max(6rem, calc(env(safe-area-inset-top) + 5.3rem));
+  right: var(--space-6);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.world-hud__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.95rem 0.35rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--chip-edge), var(--shadow-card);
+}
+
+.world-hud__chip b { font-size: 1.1rem; }
+.world-hud__chip small { font-size: 0.75rem; letter-spacing: 0.04em; }
+.world-hud__chip--xp {
+  --chip-edge: color-mix(in srgb, var(--color-sun) 60%, #8a5a00);
+  background: var(--color-sun);
+  color: #4d3300;
+}
+.world-hud__chip--due {
+  --chip-edge: color-mix(in srgb, var(--color-plum) 65%, #2c1b6b);
+  background: var(--color-plum);
+}
+.academy a.world-hud__chip { color: #fff; }
+.academy a.world-hud__chip--xp { color: #4d3300; }
+.academy a.world-hud__chip:hover { filter: brightness(1.06); text-decoration: none; }
+/* #endregion */
+
+/* #region Nút trạm: bệ đá vẽ tay đặt trên bãi đất của tranh */
+.world-pin {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  width: var(--node-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  /* ảnh bệ đá tỉ lệ 320×228, mặt đá ở khoảng 62% chiều cao: đặt mặt đá đúng tâm bãi đất */
+  transform: translate(-50%, calc(var(--node-size) * -0.44));
+  cursor: pointer;
+}
+
+.world-pin__platform {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+.world-pin:hover .world-pin__platform { transform: translateY(-3px); filter: brightness(1.06); }
+.world-pin:active .world-pin__platform { transform: translateY(2px); filter: brightness(0.97); }
+.world-pin[data-state="locked"] { cursor: pointer; }
+
+/* Icon nằm trong mặt lõm của bệ đá */
+.world-pin__icon {
+  position: absolute;
+  z-index: 2;
+  /* đứng trên mặt bệ đá (mặt đá ở ~62% chiều cao ảnh bệ) */
+  top: calc(var(--node-size) * 0.71 * 0.62);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -78%);
+  filter: drop-shadow(0 4px 3px rgb(60 40 10 / 0.3));
+  pointer-events: none;
+  transition: transform 160ms ease;
+}
+.world-pin:hover .world-pin__icon { transform: translate(-50%, calc(-78% - 3px)); }
+
+/* Vầng sáng vàng dưới trạm hiện tại, thở chậm */
+.world-pin__glow {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 170%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  animation: world-pin-breathe 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes world-pin-breathe {
+  50% { opacity: 0.55; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* Tiểu Hổ đứng cạnh trạm đang học */
+.world-pin__guide {
+  position: absolute;
+  z-index: 3;
+  right: -78%;
+  bottom: 18%;
+  width: 92%;
+  max-width: none;
+  filter: drop-shadow(0 6px 4px rgb(40 60 20 / 0.3));
+  animation: world-guide-bob 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes world-guide-bob {
+  50% { transform: translateY(-6px); }
+}
+
+/* Tên bài trên biển gỗ vẽ tay; phần giữa biển giãn theo độ dài chữ */
+.world-pin__title {
+  position: relative;
+  z-index: 2;
+  margin-top: -0.35rem;
+  padding: 0.35rem 0.4rem 0.45rem;
+  border-style: solid;
+  border-width: 0 1.4rem;
+  border-image: url("/art/world/sign-plank.webp") 0 22% fill / 0 1.4rem stretch;
+  color: #5a3414;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgb(255 240 210 / 0.7);
+  filter: drop-shadow(0 4px 3px rgb(60 40 10 / 0.25));
+}
+.world-pin[data-state="locked"] .world-pin__title { filter: saturate(0.4) drop-shadow(0 4px 3px rgb(60 40 10 / 0.2)); color: #6b5a48; }
+
+.world-pin:focus-visible { outline: none; }
+.world-pin:focus-visible .world-pin__title {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+/* #endregion */
+
+/* #region Nút mở bảng tiến độ */
+.world-dashboard-trigger {
+  position: absolute;
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  gap: var(--space-2);
+  min-height: 3.2rem;
+  padding-inline: 1.5rem;
+  font-size: 1.02rem;
+  white-space: nowrap;
+}
+/* #endregion */
+
+/* #region Bảng (sheet): chi tiết trạm và dashboard */
+.world-sheet {
+  position: fixed;
+  inset: auto 1.5rem 1.5rem auto;
+  width: min(34rem, calc(100% - 3rem));
+  max-height: min(48rem, calc(100dvh - 3rem));
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-float);
+}
+
+.world-sheet[data-panel="stop"] { width: min(24rem, calc(100% - 3rem)); }
+.world-sheet::backdrop { background: rgb(31 56 92 / 0.32); backdrop-filter: blur(2px); }
+
+.world-sheet[open] { animation: world-sheet-in var(--motion-normal) ease-out; }
+@keyframes world-sheet-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.world-sheet__body,
+.world-dashboard,
+.world-stop-detail {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.world-sheet__body { padding: clamp(1rem, 3vw, 1.5rem); }
+
+.world-sheet__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
   gap: var(--space-2);
 }
+
+.world-sheet__header h2 {
+  color: var(--color-ink);
+  padding-top: var(--space-1);
+}
+
+.world-sheet__close {
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.world-sheet__close:hover { color: var(--color-coral); }
+
+/* Chi tiết một trạm: spot đồ vật lớn bên trái, trạng thái là chữ đậm; không mũ màu. */
+.world-stop-detail { justify-items: stretch; }
+
+.world-stop-detail__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.world-stop-detail__status {
+  color: #a36a00;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.world-stop-detail__status[data-state="completed"] { color: #1f8a55; }
+.world-stop-detail__status[data-state="locked"] { color: var(--color-muted); }
+
+.world-stop-detail p { line-height: 1.55; }
+.world-stop-detail__score { color: #1f8a55; font-weight: 800; }
+.world-stop-detail .button { justify-self: stretch; min-height: 3rem; }
+/* #endregion */
+
+/* #region Dashboard: ở đâu / làm gì tiếp / ôn gì / mở gì */
+.world-dashboard { gap: var(--space-4); }
+
+.dash-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 1rem 1.2rem;
+  color: var(--color-ink);
+}
+.dash-hero__text { display: grid; justify-items: start; gap: var(--space-1); }
+.dash-hero__text h3 { color: var(--color-ink); }
 
 .world-goal,
 .world-stat {
@@ -87,232 +424,151 @@
   align-items: center;
   gap: var(--space-2);
 }
-
-.world-goal {
-  margin-top: var(--space-2);
-  min-height: 2rem;
-}
+.world-goal { min-height: 2rem; color: var(--color-primary-dark); font-weight: 700; }
 
 .world-stat {
-  border: 1px solid var(--world-line);
+  min-height: 2.25rem;
+  padding: 0.2rem 0.85rem;
   border-radius: 999px;
-  background: var(--world-paper);
-  min-height: 2.75rem;
-  padding: 0.4rem var(--space-3);
-  color: var(--world-ink);
-  font-size: 0.9375rem;
-  font-weight: 850;
+  background: #fff;
+  color: var(--color-ink);
+  font-weight: 800;
 }
+.world-stat--xp { background: var(--color-sun); color: #4d3300; box-shadow: 0 3px 0 color-mix(in srgb, var(--color-sun) 60%, #8a5a00); }
 
-.world-stat--xp {
-  background: #efe3d2;
-  color: #644936;
-}
-
-.world-map {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: var(--world-water);
-}
-
-.world-map__viewport {
-  height: 100%;
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  cursor: grab;
-  outline-offset: -4px;
-}
-
-.world-map__viewport[data-dragging="true"] {
-  cursor: grabbing;
-  user-select: none;
-}
-
-.world-map__scene {
+/* Thẻ chính "Bạn đang ở đây": một khối nổi lớn, spot bản đồ nhô ra góc phải. */
+.dash-here {
   position: relative;
-  width: calc(max(100%, 150dvh) * var(--world-zoom, 1));
-  aspect-ratio: 3 / 2;
-  user-select: none;
-  background: var(--world-water) url("/art/world/water.webp") repeat;
-  background-size: calc(24rem * var(--world-zoom, 1));
+  display: grid;
+  gap: var(--space-2);
+  padding: 1.2rem 1.3rem 1.3rem;
+  color: var(--color-ink);
+}
+.dash-here__spot { position: absolute; top: -1.4rem; right: 0.6rem; transform: rotate(6deg); }
+.dash-here > :not(.dash-here__spot) { max-width: calc(100% - 4.6rem); }
+.dash-here > .dash-continue { max-width: none; }
+.dash-here p { color: var(--color-muted); line-height: 1.5; }
+.dash-here__title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
+
+.dash-label {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.world-scenery,
-.world-route-layer {
-  position: absolute;
-  pointer-events: none;
-}
-
-.world-scenery {
-  display: block;
-  height: auto;
-  transform: translate(-50%, -50%) rotate(var(--scenery-rotation)) scaleX(var(--scenery-flip));
-}
-
-.world-scenery[data-layer="ground"] { z-index: 1; }
-.world-scenery[data-layer="landmark"] { z-index: 3; }
-.world-route-layer { z-index: 2; inset: 0; width: 100%; height: 100%; }
-
-.world-map__place,
-.world-map__gesture,
-.world-map__controls {
-  position: absolute;
-  background: var(--world-paper);
-  border: 1px solid var(--world-line);
-  color: var(--world-ink);
-  box-shadow: var(--world-shadow);
-}
-
-.world-map__gesture { display: none; }
-
-.world-map__place {
+/* Ôn tập / mở khóa: dòng gọn, ngăn bằng đường trung tính. */
+.dash-rows { display: grid; }
+.dash-row {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  top: max(1.3rem, env(safe-area-inset-top));
-  left: var(--space-6);
-  padding: 0.35rem var(--space-3);
+  gap: var(--space-3);
+  padding: 0.7rem 0.2rem;
+  color: var(--color-ink);
+}
+.dash-row + .dash-row { border-top: 1px solid var(--color-line); }
+.dash-row__text { display: grid; gap: 0.1rem; }
+.dash-row__text strong { font-family: var(--font-display); font-weight: 800; }
+.dash-row__text small { color: var(--color-muted); font-weight: 700; line-height: 1.4; }
+.academy a.dash-row--review { color: var(--color-ink); font-weight: 400; }
+.academy a.dash-row--review:hover { text-decoration: none; }
+.academy a.dash-row--review:hover strong { color: var(--color-primary-dark); }
+
+.dash-continue {
+  width: 100%;
+  min-height: 3.4rem;
+  margin-top: var(--space-2);
+  font-size: 1.12rem;
+}
+
+
+.world-progress { color: var(--color-muted); font-size: 0.9rem; font-weight: 800; }
+.world-progress progress { display: block; margin-top: 0.45rem; }
+/* #endregion */
+
+/* #region Thanh tiến độ (progress gốc) dùng chung cho sheet và bài làm */
+.world-progress progress,
+.academy-player progress {
+  appearance: none;
+  width: 100%;
+  height: 0.9rem;
+  overflow: hidden;
+  border: 0;
   border-radius: 999px;
-  font-weight: 900;
-  pointer-events: none;
+  background: var(--color-line);
+  accent-color: var(--color-leaf);
 }
 
-.world-map__controls {
-  display: grid;
-  right: var(--space-6);
-  bottom: max(1.4rem, env(safe-area-inset-bottom));
-  border-radius: var(--radius-control);
-}
-
-.world-map__controls button {
-  display: grid;
-  place-items: center;
-  width: 2.7rem;
-  min-height: 2.7rem;
-  font-size: 1.45rem;
-  line-height: 1;
-  font-weight: 900;
-  border-radius: var(--radius-control);
-}
-
-.world-map__controls button + button { border-top: 1px solid var(--world-line); }
-.world-map__controls button:hover:enabled { background: var(--world-sage); }
-.world-map__controls button:disabled { opacity: 0.45; }
-.world-map__controls button:focus-visible { outline-offset: -3px; }
-
-.world-pin {
-  position: absolute;
-  z-index: 4;
-  display: grid;
-  justify-items: center;
-  gap: 0.35rem;
-  width: max-content;
-  max-width: 10.5rem;
-  transform: translate(-50%, -1.45rem);
-}
-
-.world-pin__icon {
-  display: grid;
-  place-items: center;
-  color: var(--world-pine);
-  background: var(--world-sage);
-  width: 2.85rem;
-  height: 2.85rem;
-  border: 2px solid var(--world-paper);
-  border-radius: 50%;
-  box-shadow: var(--world-shadow);
-}
-
-.world-pin[data-state="available"] .world-pin__icon,
-.world-pin[data-state="inProgress"] .world-pin__icon {
-  background: var(--world-pine);
-  color: var(--world-paper);
-}
-
-.world-pin[data-state="locked"] .world-pin__icon {
-  background: #e6ddcb;
-  color: #5b584e;
-}
-
-.world-pin[aria-pressed="true"] .world-pin__icon {
-  outline: 2px solid var(--world-clay);
-  outline-offset: 1px;
-}
-
-.world-pin__title {
-  border: 1px solid var(--world-line);
+.world-progress progress::-webkit-progress-bar,
+.academy-player progress::-webkit-progress-bar { background: var(--color-line); }
+.world-progress progress::-webkit-progress-value,
+.academy-player progress::-webkit-progress-value {
   border-radius: 999px;
-  background: var(--world-paper);
-  color: var(--world-ink);
-  padding: 0.08rem 0.65rem;
-  font-size: 0.88rem;
-  font-weight: 900;
-  text-align: center;
+  background: var(--color-leaf);
+  transition: width var(--motion-normal) ease-out;
 }
-
-.world-pin:focus-visible {
-  outline: 3px solid var(--world-pine);
-  border-radius: var(--radius-control);
-}
-
-.world-dashboard-trigger {
-  position: absolute;
-  bottom: max(1.4rem, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 3rem;
-  padding: 0.6rem var(--space-4);
-  border: 1px solid var(--world-paper);
+.world-progress progress::-moz-progress-bar,
+.academy-player progress::-moz-progress-bar {
   border-radius: 999px;
-  background: var(--world-pine);
-  color: var(--world-paper);
-  font-weight: 900;
-  box-shadow: var(--world-shadow);
-  white-space: nowrap;
+  background: var(--color-leaf);
 }
+/* #endregion */
 
-.world-dashboard-trigger:hover { background: var(--world-ink); }
+/* #region Danh sách trạm */
+.world-list h2 { font-size: 1.25rem; }
 
-.world-sheet {
-  position: fixed;
-  inset: auto 1.5rem 1.5rem auto;
-  width: min(32rem, calc(100% - 3rem));
-  max-height: min(45rem, calc(100dvh - 7rem));
-  margin: 0;
+.world-lessons {
+  margin-top: var(--space-2);
   padding: 0;
-  border: 1px solid var(--world-line);
-  border-radius: var(--radius-panel);
-  background: var(--world-paper);
-  color: var(--world-ink);
-  box-shadow: 0 14px 36px #2831283d;
+  list-style: none;
 }
 
-.world-sheet[data-panel="stop"] { width: min(24rem, calc(100% - 3rem)); }
-.world-sheet::backdrop { background: #323d324d; }
+/* Danh sách trạm là các dòng, ngăn bằng đường trung tính; không bọc từng dòng vào thẻ. */
+.world-lesson {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.8rem 0.2rem;
+}
+.world-lesson + .world-lesson { border-top: 1px solid var(--color-line); }
+.world-lesson[data-state="locked"] h3 { color: var(--color-muted); }
+.world-lesson[data-state="locked"] .world-lesson__spot { opacity: 0.6; filter: grayscale(0.6); }
 
+.world-lesson__eyebrow {
+  color: var(--color-faint);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.world-lesson h3 { font-size: 1.05rem; }
+.world-lesson p { margin-top: 0.15rem; color: var(--color-muted); font-size: 0.88rem; line-height: 1.4; }
+.world-lesson .world-lesson__score { color: #1f8a55; font-weight: 800; }
+/* #endregion */
+
+/* #region Hộp thoại bài học (nổi trên bản đồ) */
 .world-lesson-dialog {
   position: fixed;
   inset: 0;
   margin: auto;
   padding: 0;
-  width: min(46rem, calc(100% - 2rem));
-  max-height: calc(100dvh - 2rem);
-  border: 1px solid var(--world-line);
+  width: min(46rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  border: 0;
   border-radius: var(--radius-panel);
-  color: var(--world-ink);
-  background: var(--world-paper);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-float);
 }
 
-.world-lesson-dialog::backdrop { background: #25383276; }
+.world-lesson-dialog::backdrop { background: rgb(31 56 92 / 0.45); backdrop-filter: blur(3px); }
+.world-lesson-dialog[open] { animation: world-sheet-in var(--motion-normal) ease-out; }
 
 .world-lesson-dialog__content {
   position: relative;
-  padding: clamp(1rem, 3vw, 1.8rem);
+  padding: clamp(1rem, 3vw, 1.6rem);
 }
 
 .world-lesson-dialog__close {
@@ -323,101 +579,54 @@
   width: 2.75rem;
 }
 
-.world-lesson-dialog :is(.academy-player, .academy-result) h1 { padding-inline-end: 2.75rem; }
+.world-lesson-dialog .academy-player,
+.world-lesson-dialog .academy-result { max-width: none; }
 .world-lesson-dialog .academy-result { border: 0; box-shadow: none; background: transparent; }
+/* #endregion */
 
-.world-sheet__body,
-.world-dashboard,
-.world-stop-detail {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.world-sheet__body { padding: clamp(1rem, 3vw, 1.7rem); }
-
-.world-sheet__header {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.world-sheet__header h2 {
-  color: var(--world-ink);
-  padding-top: var(--space-1);
-}
-
-.world-sheet__close {
-  flex: 0 0 2.75rem;
-  height: 2.75rem;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-control);
-  color: var(--world-pine);
-  background: var(--world-sage);
-}
-
-.world-progress { color: #506657; font-size: 0.9rem; }
-.world-progress progress,
-.world-lesson-dialog .academy-player progress {
-  display: block;
-  width: 100%;
-  height: 0.5rem;
-  margin-top: 0.45rem;
-  overflow: hidden;
-  border: 0;
-  border-radius: 999px;
-  background: #e6eee4;
-  accent-color: var(--color-jade-dark);
-}
-
-:is(.world-progress, .world-lesson-dialog) progress::-webkit-progress-bar { background: #e6eee4; }
-:is(.world-progress, .world-lesson-dialog) progress::-webkit-progress-value { background: var(--color-jade-dark); }
-:is(.world-progress, .world-lesson-dialog) progress::-moz-progress-bar { background: var(--color-jade-dark); }
-
-.world-stop-detail__status {
-  justify-self: start;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: var(--color-mint);
-  color: var(--color-jade-dark);
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
-.world-stop-detail__status[data-state="locked"] { background: #ececdf; color: #526252; }
-.world-stop-detail p { line-height: 1.55; }
-.world-stop-detail .button { justify-self: stretch; }
-.world-list h2 { font-size: 1.25rem; }
-.world-list .academy-list { margin-top: var(--space-2); }
-.world-list .academy-lesson { padding: 0.85rem; }
-.world-list .academy-lesson p { font-size: 0.9rem; }
-
-@media (max-width: 82rem) {
-  .world-map__place { top: max(5.4rem, calc(env(safe-area-inset-top) + 4.6rem)); }
-}
-
+/* #region Responsive */
 @media (max-width: 48rem) {
-  .academy--journey .academy-header { width: calc(100% - 1.25rem); }
-  .world-map__place { top: max(8rem, calc(env(safe-area-inset-top) + 7.3rem)); left: 0.75rem; }
-  .world-map__controls { right: 0.75rem; }
+  .academy--journey { --tabbar-height: 4.6rem; }
+  /* Không dùng transform ở đây: nó sẽ giữ thanh tab fixed bên trong header. */
+  .academy--journey .academy-header {
+    left: 0.625rem;
+    right: 0.625rem;
+    width: auto;
+    transform: none;
+  }
+  .world-map__place { left: 0.75rem; padding: 0.4rem 0.8rem 0.4rem 0.6rem; font-size: 0.9rem; }
+  .world-hud { right: 0.75rem; gap: 0.35rem; }
+  .world-hud__chip { min-height: 2.5rem; padding-inline: 0.6rem 0.75rem; }
+  .world-map__recenter { right: 0.75rem; bottom: calc(var(--tabbar-height) + 1rem); }
+  .world-map__place { top: 4.6rem; }
+  .world-hud { top: 4.6rem; }
+  .world-dashboard-trigger { bottom: calc(var(--tabbar-height) + 1rem); }
+  .world-pin__title { font-size: 0.82rem; }
   .world-sheet,
   .world-sheet[data-panel="stop"] {
     inset: auto 0 0;
     width: 100%;
     max-width: 100%;
-    max-height: calc(100dvh - 5rem);
+    max-height: calc(100dvh - 3rem);
     border-radius: var(--radius-panel) var(--radius-panel) 0 0;
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .world-map__gesture {
-    display: block;
-    left: var(--space-3);
-    bottom: max(5.2rem, calc(env(safe-area-inset-bottom) + 3.8rem));
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 800;
-    pointer-events: none;
+  .world-lesson { grid-template-columns: auto minmax(0, 1fr); }
+  .world-lesson .button { grid-column: 1 / -1; }
+  .world-lesson-dialog {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 1rem);
+    margin: 0;
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .world-pin__glow,
+  .world-pin__guide,
+  .world-sheet[open],
+  .world-lesson-dialog[open] { animation: none; }
+}
+/* #endregion */

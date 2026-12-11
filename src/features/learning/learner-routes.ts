@@ -11,6 +11,11 @@ export function protectedPage(pathname: string) {
 }
 
 export function learnerReturnPath(path: unknown) {
+  if (
+    typeof path === "string" &&
+    /^\/admin(?:\/[a-zA-Z0-9-]+)*(?:\?[^#\\]*)?$/.test(path)
+  )
+    return path;
   return typeof path === "string" && protectedPage(path) ? path : "/learn";
 }
 

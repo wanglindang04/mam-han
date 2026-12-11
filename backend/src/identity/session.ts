@@ -12,6 +12,7 @@ export interface Principal {
   consentGranted: boolean;
   mfaEnabled: boolean;
   mfaAuthenticated: boolean;
+  mustChangePassword: boolean;
 }
 
 export interface SessionRequest extends Request {

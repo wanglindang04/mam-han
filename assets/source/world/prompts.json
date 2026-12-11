@@ -1,0 +1,1032 @@
+{
+  "date": "2026-12-11",
+  "title": "Làng Khởi Nguyên",
+  "mode": "built-in image_gen",
+  "output": "assets/source/world/village-map.png",
+  "pixel_size": [
+    1536,
+    1024
+  ],
+  "prompt": "Use case: stylized-concept. Asset: complete illustrated journey game map for Mầm Hán, titled conceptually Làng Khởi Nguyên, but NO drawn title or text.\nCreate ONE coherent original landscape painting EXACTLY 1536x1024 pixels, 3:2. Art direction only from the user-attached hero-day.webp and tiger-map.webp: bright saturated polished stylized digital painting of a premium cozy mobile adventure game, soft top-left daylight, gentle painterly texture, lush yellow-green foliage, coral-red Chinese architecture. Do not reproduce the reference composition or mascot.\nCamera: top-down three-quarter gentle isometric about 35 degrees, consistent perspective throughout. One large lush village island floating in a calm turquoise SEA (not sky). Island occupies central approximately 80% of canvas; entire island and buildings stay between y=125 and y=895. TOP 12% and BOTTOM 12% are open sea, full width. Sea touches all four canvas edges, flat even turquoise approximately #5cc8ec at borders, only gentle subtle wave strokes, no vignette.\nCRITICAL GAMEPLAY GEOMETRY: ONE single unbranched clearly visible warm sandy dirt trail winds from LOWER LEFT toward UPPER RIGHT in a gentle S curve. Exactly SIX empty light sand circular plazas, approximately 80 pixels across each, evenly spaced in trail order. Their centres are completely EMPTY flat blank sand: no objects, rocks, stones, icons, plants, patterns, characters or markers on the circles. Trail smoothly flows into and out of each plaza. Make all six circles visually distinct and unobscured. Suggested layout centres in 1536x1024: stop 1 near (320,765), stop 2 near (565,670), stop 3 near (790,585), stop 4 near (725,420), stop 5 near (1010,350), stop 6 near (1240,245). These are composition guides, not labels. Keep ample space around all plazas.\nPlace one SMALL landmark BESIDE each corresponding plaza, never on top of the empty plaza: 1 a red-pillared village paifang gate beside starting path; 2 little bamboo grove and stone lantern; 3 red arched wooden bridge crossing a narrow stream, with sandy trail visibly joining BOTH bridge ends continuously and cleanly, plaza beside bridge approach; 4 small schoolhouse with tiled roof; 5 tea house with small garden pond; 6 tall elegant pagoda on low hill beside endpoint. All landmarks readable and consistently scaled. Bridge is part of the SAME continuous route, aligned with both trail approaches, no gaps, no dead ends, no second route. Water stream runs under bridge across route.\nSmall life details away from trail and plazas: a few small fishing boats offshore, lily pads, tiny ducks, cherry blossom trees, little rice paddies and rocks. Cheerful clean legible coherent painting, no pasted pieces or misaligned edges. NO text, letters, numbers, writing, logos, watermarks, interface elements, people, tiger, or animals larger than a duck. Exactly six empty circular stops, no extra circular plazas.\nSTRICT LAYOUT REVISION: Each circular clearing is ONLY 80 pixels wide, not 140. Keep the entire pagoda below y=135 and all land above y=880, so the sea bands remain empty. Most important: The stream crosses the path BETWEEN stop 2 and stop 3. The bridge MUST sit directly ON the single trail segment joining stop 2 to stop 3, with one end connected to stop 2's approach and the other end connected toward stop 3. No bypass path, no bridge on a branch, no fork anywhere. Design the stream and bridge first, then wind the trail through it. Stop 3 is on the far bank just beyond the bridge. The only route from stop 2 to stop 3 crosses the red wooden bridge. The trail then curves onward to stop 4. Do not draw any plaques or signboards on the gate or buildings. No writing even decorative. Reduce incidental houses; emphasize six landmarks and simple single route.",
+  "references": [
+    {
+      "path": "public/art/scenes/hero-day.webp",
+      "role": "User-attached art-direction reference only"
+    },
+    {
+      "path": "public/art/stickers/tiger-map.webp",
+      "role": "User-attached art-direction reference only; no tiger included"
+    }
+  ],
+  "attempts": 2,
+  "selected_attempt": 2,
+  "coordinates": {
+    "origin": "top-left",
+    "units": "pixels",
+    "order": "lower-left to upper-right along the trail",
+    "measurement": "Inspected full-resolution generated image and six 150x150 pixel crops using sharp; coordinates are approximate centres of the blank sand interiors."
+  },
+  "stops": [
+    {
+      "order": 1,
+      "landmark": "Village gate",
+      "center": {
+        "x": 384,
+        "y": 778
+      },
+      "approximate_outer_bounds": {
+        "left": 325,
+        "top": 735,
+        "right": 444,
+        "bottom": 820
+      }
+    },
+    {
+      "order": 2,
+      "landmark": "Bamboo grove and stone lantern",
+      "center": {
+        "x": 575,
+        "y": 673
+      },
+      "approximate_outer_bounds": {
+        "left": 518,
+        "top": 631,
+        "right": 634,
+        "bottom": 716
+      }
+    },
+    {
+      "order": 3,
+      "landmark": "Red wooden bridge, far-bank approach",
+      "center": {
+        "x": 879,
+        "y": 566
+      },
+      "approximate_outer_bounds": {
+        "left": 821,
+        "top": 525,
+        "right": 937,
+        "bottom": 606
+      }
+    },
+    {
+      "order": 4,
+      "landmark": "Schoolhouse",
+      "center": {
+        "x": 796,
+        "y": 419
+      },
+      "approximate_outer_bounds": {
+        "left": 737,
+        "top": 378,
+        "right": 856,
+        "bottom": 460
+      }
+    },
+    {
+      "order": 5,
+      "landmark": "Tea house and garden pond",
+      "center": {
+        "x": 1097,
+        "y": 365
+      },
+      "approximate_outer_bounds": {
+        "left": 1039,
+        "top": 324,
+        "right": 1154,
+        "bottom": 406
+      }
+    },
+    {
+      "order": 6,
+      "landmark": "Pagoda",
+      "center": {
+        "x": 1279,
+        "y": 317
+      },
+      "approximate_outer_bounds": {
+        "left": 1222,
+        "top": 276,
+        "right": 1337,
+        "bottom": 358
+      }
+    }
+  ],
+  "validation": {
+    "exact_pixel_dimensions": true,
+    "six_empty_clearings": true,
+    "bridge_connected_to_both_trail_approaches": true,
+    "no_tiger": true,
+    "notes": "Second attempt selected because the only main route between stops 2 and 3 crosses the bridge. All six sand interiors are clear. Plazas are slightly larger than the requested 70–90 px, roughly 115 px across including edging. The pagoda tip reaches y≈100, slightly into the nominal top 12% sea band. Border sea remains turquoise. No source code changed."
+  },
+  "endless_kit": {
+    "date": "2026-12-11",
+    "mode": "built-in image_gen",
+    "use_case": "stylized-concept",
+    "scope": "Source raster art only; no application source changes or UI integration.",
+    "style_reference": "public/art/world/village-map.webp",
+    "camera": "gentle top-down three-quarter approximately 35 degrees",
+    "light": "soft top-left daylight",
+    "assets": [
+      {
+        "file": "ground-meadow.png",
+        "date": "2026-12-11",
+        "prompt": "Use case: stylized-concept. Create ground-meadow.png, a 1024x1024 seamless game terrain texture for Mầm Hán. Reference image public/art/world/village-map.webp is ART DIRECTION ONLY. Match its polished painterly cozy adventure illustration, lush vegetation texture and soft top-left daylight. Flat gentle top-down meadow grass, uniformly soft mid green approximately #8fcf5a. LOW contrast fine painterly grass strokes, extremely sparse tiny white/yellow wildflowers and few small pale green patches. Entire canvas continuous homogeneous grass. Perfect seamless repeat in both X and Y, no edge darkening, no vignette, no grid, no centre focal point or repeating landmark. NO paths, rocks, trees, water, shadows, people, text, tiger. Terrain texture, not an island.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "opaque",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 1383157,
+        "sha256": "75d403c0689180f550fa2f7495a425e58c0d13c05be3da03dfb6d468734fd4cb",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/ground-meadow.png",
+        "raw_generated_pixel_size": [
+          1254,
+          1254
+        ],
+        "tiling_validation": {
+          "axes": [
+            "x",
+            "y"
+          ],
+          "half_wrap_offset_pixels": [
+            512,
+            512
+          ],
+          "edge_x_mean_absolute_RGB_difference": 1.767,
+          "ordinary_adjacent_x_mean_absolute_RGB_difference": 1.979,
+          "visual_offset_check_passed": true,
+          "edge_y_mean_absolute_RGB_difference": 1.724,
+          "ordinary_adjacent_y_mean_absolute_RGB_difference": 2.262
+        },
+        "processing": "Lanczos resize to 1024x1024; mean grass RGB matched near [143,207,90]; smoothstep cyclic overlap over 96 px at both X and Y wrap edges, sampling half-period shifted generated art; rechecked half-wrap centre cross and 2x2 repeat with Pillow."
+      },
+      {
+        "file": "river-band.png",
+        "date": "2026-12-11",
+        "prompt": "Use case: stylized-concept. Mầm Hán modular terrain RIVER BAND. Final intended dimensions 1536x400, very wide short strip. Reference 1 village-map.webp: exact polished lush saturated painterly cozy adventure-map style, gentle top-down three-quarter camera ~35 degrees, soft top-left daylight. Reference 2 ground texture: MATCH its meadow grass hue and fine low-contrast grass texture on banks. A calm turquoise #40cdee-ish stream flows LEFT TO RIGHT across the MIDDLE THIRD of the strip, touches both left and right edges at matching heights. Stream is mostly straight and uninterrupted, a few small grey bank rocks and sparse lily pads well away from left/right edges, no large landmarks. TOP 25% and BOTTOM 25% entirely plain homogeneous soft meadow grass matching reference 2, no rocks, trees or shadows there. Seamless horizontal repetition: water surface and both grassy banks continue perfectly at left and right boundaries with identical height and colour. No vignette or side borders. No bridges, paths, people, text, animals, houses, trees. Do not draw an island. Fill canvas with terrain strip. The final crop is very wide: keep all water within central third and uninterrupted grass outer quarters.",
+        "references": [
+          "public/art/world/village-map.webp",
+          "assets/source/world/endless-kit-originals/ground-meadow.png"
+        ],
+        "background_mode": "opaque",
+        "pixel_size": [
+          1536,
+          400
+        ],
+        "bytes": 746665,
+        "sha256": "7a3d191aeed3712ea1d3d21cb29e6d37741897e7ec33ca4af5e2447ff4da4a38",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/river-band.png",
+        "raw_generated_pixel_size": [
+          2172,
+          724
+        ],
+        "tiling_validation": {
+          "axes": [
+            "x"
+          ],
+          "half_wrap_offset_pixels": [
+            768,
+            0
+          ],
+          "edge_x_mean_absolute_RGB_difference": 2.635,
+          "ordinary_adjacent_x_mean_absolute_RGB_difference": 2.364,
+          "visual_offset_check_passed": true
+        },
+        "processing": "Lanczos resample wide generated strip to 1536x400; match green grass only to finished meadow, preserve turquoise water; replace outer 100 px top/bottom with meadow, feather inward over 32 px; horizontal smoothstep cyclic overlap over 112 px; recheck half-width wrap and 2x1 repeat with Pillow."
+      },
+      {
+        "file": "deco-gate.png",
+        "date": "2026-12-11",
+        "prompt": "Use case: stylized-concept. Original Mầm Hán modular journey-map decoration sprite, 1024x1024 PNG with REAL TRANSPARENT background. Reference public/art/world/village-map.webp is style reference only: match its exact lush saturated polished painterly cozy mobile adventure painting, fine brush texture, soft top-left sunlight, gentle top-down three-quarter camera approximately 35 degrees, visible roof tops and upper surfaces. One isolated object centred filling about 80% of canvas, entire silhouette uncut, consistent map-object detail scale. At most tiny tight grass tufts immediately at feet; no ground plane or island, no cast shadow outside object. NO text, letters, logos, people, tiger, scenery or frame. Keep transparent surroundings, not white/checkerboard painted background. Subject: red-pillared Chinese village paifang gate facing the viewer, dark charcoal tiled upturned roof with gold trim, stone pillar feet, open passage, NO signboard or writing.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 724318,
+        "sha256": "10176d4ba416c7513ae39a95e22f8ddcf67d7ff98943cc41fe7ddeb2e9da743a",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-gate.png",
+        "raw_generated_pixel_size": [
+          1254,
+          1254
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 70.15,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn."
+      },
+      {
+        "file": "deco-bamboo.png",
+        "date": "2026-12-11",
+        "prompt": "Use case: stylized-concept. Original Mầm Hán modular journey-map decoration sprite, 1024x1024 PNG with REAL TRANSPARENT background. Reference public/art/world/village-map.webp is style reference only: match its exact lush saturated polished painterly cozy mobile adventure painting, fine brush texture, soft top-left sunlight, gentle top-down three-quarter camera approximately 35 degrees, visible roof tops and upper surfaces. One isolated object centred filling about 80% of canvas, entire silhouette uncut, consistent map-object detail scale. At most tiny tight grass tufts immediately at feet; no ground plane or island, no cast shadow outside object. NO text, letters, logos, people, tiger, scenery or frame. Keep transparent surroundings, not white/checkerboard painted background. Subject: a compact clump of graceful lush green bamboo, yellow-green sunlit leaf clusters, segmented stems, tiny tight grass base only.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 935749,
+        "sha256": "2cff4442a1ac59aa23cb58e410dab7f93aff6ce7e1ed182f16e44735e3bdfee9",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-bamboo.png",
+        "raw_generated_pixel_size": [
+          1254,
+          1254
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 57.19,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn."
+      },
+      {
+        "file": "deco-lantern.png",
+        "date": "2026-12-11",
+        "prompt": "Use case: stylized-concept. Original Mầm Hán modular journey-map decoration sprite, 1024x1024 PNG with REAL TRANSPARENT background. Reference public/art/world/village-map.webp is style reference only: match its exact lush saturated polished painterly cozy mobile adventure painting, fine brush texture, soft top-left sunlight, gentle top-down three-quarter camera approximately 35 degrees, visible roof tops and upper surfaces. One isolated object centred filling about 80% of canvas, entire silhouette uncut, consistent map-object detail scale. At most tiny tight grass tufts immediately at feet; no ground plane or island, no cast shadow outside object. NO text, letters, logos, people, tiger, scenery or frame. Keep transparent surroundings, not white/checkerboard painted background. Subject: one small pale grey stone Chinese garden lantern, capped pagoda-style stone roof, warm golden lantern window, squat square pedestal, minimal grass tufts.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 600954,
+        "sha256": "2a87f36d3b151b6a34f81883f868a5008c8cb36ae8ce8f3b66e5a47bad35ec1c",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-lantern.png",
+        "raw_generated_pixel_size": [
+          1254,
+          1254
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 76.93,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn."
+      },
+      {
+        "file": "deco-cherry.png",
+        "date": "2026-12-11",
+        "prompt": "Create a NEW isolated single-object game sprite: ONE round fluffy pink cherry-blossom tree, dense delicate pink blossoms, warm brown branching trunk. Reference image is ONLY for painting technique, saturation and lighting: replace the gate completely with the requested plant. Canvas 1024x1024 square, real TRANSPARENT alpha everywhere outside this SINGLE plant, object centred fills 80%, fully uncut. Same bright polished painterly Mầm Hán cozy adventure style, soft top-left sunlight, gentle top-down three-quarter ~35 degree camera. Only minuscule grass tufts at trunk base. Absolutely NO island, map, scenery, paths, sea, buildings, other plants, ground plane, cast background shadow, text, letters, people or tiger. One object only.",
+        "references": [
+          "assets/source/world/endless-kit-originals/deco-gate.png (direct generated style reference)",
+          "public/art/world/village-map.webp (original art direction)"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 1171005,
+        "sha256": "ea4596c7152e7336e86e39e3d7268efb60453e29cec6f9ca7572dae7ca22fc43",
+        "attempts": 2,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-cherry.png",
+        "raw_generated_pixel_size": [
+          1254,
+          1254
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 48.36,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn.",
+        "rejected_attempt_reason": "Initial output retained the reference island rather than one isolated object; regenerated using accepted gate sprite as the direct style reference."
+      },
+      {
+        "file": "deco-tree.png",
+        "date": "2026-12-11",
+        "prompt": "Create a NEW isolated single-object game sprite: ONE round lush green tree, rounded lime and mid-green leaf clusters, warm brown branching trunk. Reference image is ONLY for painting technique, saturation and lighting: replace the gate completely with the requested plant. Canvas 1024x1024 square, real TRANSPARENT alpha everywhere outside this SINGLE plant, object centred fills 80%, fully uncut. Same bright polished painterly Mầm Hán cozy adventure style, soft top-left sunlight, gentle top-down three-quarter ~35 degree camera. Only minuscule grass tufts at trunk base. Absolutely NO island, map, scenery, paths, sea, buildings, other plants, ground plane, cast background shadow, text, letters, people or tiger. One object only.",
+        "references": [
+          "assets/source/world/endless-kit-originals/deco-gate.png (direct generated style reference)",
+          "public/art/world/village-map.webp (original art direction)"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 906567,
+        "sha256": "faad4e826723eadb5649ee7319698e2e5d216a756e30b7a771a47424a591c727",
+        "attempts": 2,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-tree.png",
+        "raw_generated_pixel_size": [
+          1254,
+          1254
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 59.88,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn.",
+        "rejected_attempt_reason": "Initial output retained the reference island rather than one isolated object; regenerated using accepted gate sprite as the direct style reference."
+      },
+      {
+        "file": "deco-maple.png",
+        "date": "2026-12-11",
+        "prompt": "Create a NEW isolated single-object game sprite: ONE round golden-yellow maple tree, dense golden-yellow sunlit leaf clusters, warm brown branching trunk. Reference image is ONLY for painting technique, saturation and lighting: replace the gate completely with the requested plant. Canvas 1024x1024 square, real TRANSPARENT alpha everywhere outside this SINGLE plant, object centred fills 80%, fully uncut. Same bright polished painterly Mầm Hán cozy adventure style, soft top-left sunlight, gentle top-down three-quarter ~35 degree camera. Only minuscule grass tufts at trunk base. Absolutely NO island, map, scenery, paths, sea, buildings, other plants, ground plane, cast background shadow, text, letters, people or tiger. One object only.",
+        "references": [
+          "assets/source/world/endless-kit-originals/deco-gate.png (direct generated style reference)",
+          "public/art/world/village-map.webp (original art direction)"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 939641,
+        "sha256": "76d1cf93a643dbfb95b15e0a634e6f2f2cbacf96dc235e3a53f9bf5198cd4e7c",
+        "attempts": 2,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-maple.png",
+        "raw_generated_pixel_size": [
+          1254,
+          1254
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 61.2,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn.",
+        "rejected_attempt_reason": "Initial output retained the reference island rather than one isolated object; regenerated using accepted gate sprite as the direct style reference."
+      },
+      {
+        "file": "deco-rocks.png",
+        "date": "2026-12-11",
+        "prompt": "Create a NEW isolated single-object sprite: ONE small compact cluster of grey rounded rocks with warm pale sunlit facets and a few tiny grass tufts at base. Replace the gate in the reference entirely with rocks. Reference is for painting style, palette and light only. 1024x1024 square canvas, TRUE TRANSPARENT background, centred object filling about 80% width. Match polished painterly Mầm Hán cozy adventure map, fine brush texture, gentle top-down three-quarter camera 35 degrees, soft top-left sunlight. No island, map, sea, paths, trees, buildings, ground plane, cast shadow outside object, text, people or tiger. Only the small rock cluster with transparent space around it.",
+        "references": [
+          "assets/source/world/endless-kit-originals/deco-gate.png (direct generated style reference)",
+          "public/art/world/village-map.webp (original art direction)"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 694228,
+        "sha256": "069fc4c419c3aa728d595ce39da7b75df1bffb80c3385a66f37fcc2190d2afde",
+        "attempts": 2,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-rocks.png",
+        "raw_generated_pixel_size": [
+          1254,
+          1254
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 68.35,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn.",
+        "rejected_attempt_reason": "Initial output retained the reference island rather than one isolated object; regenerated using accepted gate sprite as the direct style reference."
+      },
+      {
+        "file": "deco-house.png",
+        "date": "2026-12-11",
+        "prompt": "undefineda small traditional Chinese village house with dark charcoal tiled upturned roof, cream plaster walls, red timber pillars, little stone front step, facing viewer at gentle three-quarter angle, no garden or surrounding trees.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 788612,
+        "sha256": "9a004d5aa2328e07145415e5271e2d858555094e867f56cb6428b7bfc2607793",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-house.png",
+        "raw_generated_pixel_size": [
+          1536,
+          1024
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 68.55,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn."
+      },
+      {
+        "file": "deco-teahouse.png",
+        "date": "2026-12-11",
+        "prompt": "undefineda small open traditional Chinese tea pavilion with dark charcoal tiled upturned roof, red timber pillars, warm hanging golden lanterns, a small tea table inside, compact wood platform, no garden or surrounding scenery.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 818619,
+        "sha256": "0a4c8033c49da54e2659ab36696b7a66f87374c2a523fb3ecc4dfe169464b1cb",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-teahouse.png",
+        "raw_generated_pixel_size": [
+          1536,
+          1024
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 67.74,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn."
+      },
+      {
+        "file": "deco-pagoda.png",
+        "date": "2026-12-11",
+        "prompt": "undefinedan elegant compact Chinese pagoda with exactly THREE stacked roof tiers, red timber structure, cream wall panels, dark charcoal tiled upturned roofs and small gold finial, low stone steps, no surrounding scenery.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 665981,
+        "sha256": "ea17023b0c9b6a2353a7354c544e3e45f315e72df67e9265b640d9279dcdd0c1",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-pagoda.png",
+        "raw_generated_pixel_size": [
+          1536,
+          1024
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 73.27,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn."
+      },
+      {
+        "file": "deco-pond.png",
+        "date": "2026-12-11",
+        "prompt": "undefineda small oval turquoise lily pond seen from above at the shared ~35 degree map camera, rounded grey stone rim, a few green lily pads and delicate pink lotus blossoms, tiny grass tufts outside rim only, no surrounding ground plane.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 488021,
+        "sha256": "7c922dccd2f4542c2e2075c7149f45b613d7960440dcc641037861a2cbe8a338",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-pond.png",
+        "raw_generated_pixel_size": [
+          1536,
+          1024
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 254,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 81.57,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn."
+      },
+      {
+        "file": "deco-paddy.png",
+        "date": "2026-12-11",
+        "prompt": "undefinedone small compact terraced rice-paddy patch with two or three shallow curved flooded terraces, bright green young rice rows, thin grassy earthen rims, entire patch isolated with transparent space outside, no surrounding landscape.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 800544,
+        "sha256": "6074a864821d3c43fe0020ace91c34aae5f3dbf12ffa463bc95be07edc22e1eb",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-paddy.png",
+        "raw_generated_pixel_size": [
+          1536,
+          1024
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 70.46,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn."
+      },
+      {
+        "file": "deco-flowers.png",
+        "date": "2026-12-11",
+        "prompt": "Create a NEW isolated single-object game sprite: ONE low flowering bush, small pink and white flowers, lush green foliage. Reference image is ONLY for painting technique, saturation and lighting: replace the gate completely with the requested plant. Canvas 1024x1024 square, real TRANSPARENT alpha everywhere outside this SINGLE plant, object centred fills 80%, fully uncut. Same bright polished painterly Mầm Hán cozy adventure style, soft top-left sunlight, gentle top-down three-quarter ~35 degree camera. Only minuscule grass tufts at trunk base. Absolutely NO island, map, scenery, paths, sea, buildings, other plants, ground plane, cast background shadow, text, letters, people or tiger. One object only.",
+        "references": [
+          "assets/source/world/endless-kit-originals/deco-gate.png (direct generated style reference)",
+          "public/art/world/village-map.webp (original art direction)"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 738071,
+        "sha256": "52dd226cb9366488351b3554771604466895830ae9eb68103bb7258b8666c31b",
+        "attempts": 2,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-flowers.png",
+        "raw_generated_pixel_size": [
+          1254,
+          1254
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 69.51,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn.",
+        "rejected_attempt_reason": "Initial output retained the reference island rather than one isolated object; regenerated using accepted gate sprite as the direct style reference."
+      },
+      {
+        "file": "deco-bridge.png",
+        "date": "2026-12-11",
+        "prompt": "undefinedone red arched Chinese wooden footbridge with golden post caps and warm wooden plank walkway, viewed from the south looking north at ~35 degrees top-down. CRITICAL ORIENTATION: bridge spans VERTICALLY ON SCREEN; its walkway runs from the BOTTOM CENTRE foreground to the TOP CENTRE background along the image's vertical y axis. Near and far entry at bottom and top, railings on LEFT and RIGHT, symmetrical central vanishing direction. This bridge crosses a horizontal left-right river but NO WATER may be drawn. Only isolated bridge, no land, no banks, no path, no stone approaches, no cast shadow. Show full vertical arch span, readable planks, red posts, entire bridge uncut.",
+        "references": [
+          "public/art/world/village-map.webp"
+        ],
+        "background_mode": "transparent",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 679711,
+        "sha256": "8434a9e26ec119d8292d363048ea6759a38e68cbbcd497782db82fae0d61bd47",
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/endless-kit-originals/deco-bridge.png",
+        "raw_generated_pixel_size": [
+          1024,
+          1536
+        ],
+        "alpha_validation": {
+          "real_alpha": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "corner_alpha": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fully_transparent_percent": 68.86,
+          "magenta_background": false
+        },
+        "processing": "Crop transparent margins using alpha >24 to determine bounds; preserve original generated alpha inside the crop; aspect-preserving Lanczos fit to maximum 819 px; centre on 1024x1024 transparent canvas. No art redrawn."
+      }
+    ],
+    "previews": [
+      {
+        "file": "ground-meadow-tiled-preview.png",
+        "pixel_size": [
+          2048,
+          2048
+        ],
+        "bytes": 2962000
+      },
+      {
+        "file": "world-kit-contact-sheet.png",
+        "pixel_size": [
+          3072,
+          2210
+        ],
+        "bytes": 6057189
+      },
+      {
+        "file": "endless-kit-checks/ground-meadow-offset-before.png",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 1429713
+      },
+      {
+        "file": "endless-kit-checks/ground-meadow-offset-check.png",
+        "pixel_size": [
+          1024,
+          1024
+        ],
+        "bytes": 1383322
+      },
+      {
+        "file": "endless-kit-checks/river-band-before.png",
+        "pixel_size": [
+          1536,
+          400
+        ],
+        "bytes": 834745
+      },
+      {
+        "file": "endless-kit-checks/river-band-offset-check.png",
+        "pixel_size": [
+          1536,
+          400
+        ],
+        "bytes": 746573
+      },
+      {
+        "file": "endless-kit-checks/river-band-tiled-preview.png",
+        "pixel_size": [
+          3072,
+          400
+        ],
+        "bytes": 794362
+      }
+    ],
+    "visual_review": {
+      "all_14_sprites_reviewed_on_meadow": true,
+      "shared_style_camera_lighting_passed": true,
+      "bridge_walkway_vertical": true,
+      "no_people_tiger_text_or_background_cast_shadows": true,
+      "ground_half_offset_and_2x2_repeat_passed": true,
+      "river_horizontal_half_offset_and_repeat_passed": true
+    },
+    "verification": "Python 3.14, Pillow and NumPy; exact dimensions, alpha ranges and transparent corners; visual inspection of offset checks, 2x2 ground preview and assembled contact sheet. Browser QA not applicable: source art only.",
+    "usage_documentation": "ENDLESS_KIT.md",
+    "file_report": "WORLD_KIT_FILES.md"
+  },
+  "endless_chunks": {
+    "date": "2026-12-11",
+    "mode": "built-in image_gen",
+    "use_case": "stylized-concept",
+    "scope": "Six painted source-map chunks only; no application source changes or integration.",
+    "style_references": [
+      "public/art/world/village-map.webp",
+      "public/art/world/deco-house.webp"
+    ],
+    "assets": [
+      {
+        "file": "chunk-start.png",
+        "date": "2026-12-11",
+        "prompt": "Edit this first journey map chunk preserving exact1536x1024 canvas, all painting style, depth, warm saturated colours and bottom exit. Correct composition: entire top 150px must be PLAIN MEADOW, no trail, no object or shadow. Move the whole red gate downward so its very highest gold finial is at y=160 and its feet at y=310, path begins THROUGH gate. Keep exactly three circular blank-sand stops below gate, centres (680,370),(900,570),(680,790). REDUCE all stop outer diameters to120px (8 percent of full image width), narrow worn stone rim, completely empty centres. No extra circles. Remove the pagoda and entire stream/pond/bridge on right and replace them with meadow, cherry blossom trees and flowering bushes. Keep the village house at left, stone lanterns, rich contact shadows and layered foliage. One continuous sandy path only from gate through all 3 circles to bottom centre, no branches. Bottom150px plain grass and straight vertical centred path only. No text, people, tiger.",
+        "prompt_history": [
+          "Use case: stylized-concept. Paint ONE continuous landscape game-map chunk, exact 1536x1024, for Mầm Hán Starting Village. Input reference village-map.webp and deco-house.webp: match their bright saturated premium cozy mobile adventure painting, lush lime meadow grass, Chinese red timber charcoal tile architecture, soft top-left sun, gentle top-down three-quarter 35 degree camera. Full rectangular meadow filling all edges, NOT an island, no sea border, no sky, no frame. Rich depth: contact shadows, ambient occlusion on grass/path boundaries, layered foliage and roofs overlapping trail edges, foreground bushes, softer smaller background elements. One continuous warm sandy dirt walking trail, physically painted with worn irregular edges, tiny stepping stones and creeping grass, no flat vector stroke. Geometry at 1536x1024: trail crosses top at x=768 and bottom at x=768, ~110 px wide, precisely straight vertical through first 130 and last 130 rows. Top y=0..130 and bottom y=894..1024 contain ONLY plain meadow grass and this straight trail: NO objects, flowers, water or shadows in these rows. Central trail gently winds in x=490..1046, never branches. Exactly THREE circular empty sand clearings ~120px diameter with thin worn stone rim, centres approximately (680,225),(865,510),(675,800) in top-to-bottom trail order. Plazas smoothly joined by path. Empty interiors with NO markings, stones or plants; no extra plaza. Scenery mainly to left/right, keep clearings fully unobscured. No text, lettering, signs with writing, numbers, logos, people, tiger, UI or watermark. SPECIAL FIRST CHUNK: Override top seam: top 130 rows ONLY plain meadow, NO trail at top edge. A beautiful red-pillared Chinese paifang gate near (768,185), its roof and pillars entirely below y=135. The trail BEGINS through the gate then visits exactly three EMPTY round sand plazas centred near (680,340),(865,560),(675,800). Cherry blossom trees, small red-timber village house on left, flower bushes and stone lanterns. Bottom seam standard centred straight trail. Keep gate separate from all clearings.",
+          "Edit this first journey map chunk preserving exact1536x1024 canvas, all painting style, depth, warm saturated colours and bottom exit. Correct composition: entire top 150px must be PLAIN MEADOW, no trail, no object or shadow. Move the whole red gate downward so its very highest gold finial is at y=160 and its feet at y=310, path begins THROUGH gate. Keep exactly three circular blank-sand stops below gate, centres (680,370),(900,570),(680,790). REDUCE all stop outer diameters to120px (8 percent of full image width), narrow worn stone rim, completely empty centres. No extra circles. Remove the pagoda and entire stream/pond/bridge on right and replace them with meadow, cherry blossom trees and flowering bushes. Keep the village house at left, stone lanterns, rich contact shadows and layered foliage. One continuous sandy path only from gate through all 3 circles to bottom centre, no branches. Bottom150px plain grass and straight vertical centred path only. No text, people, tiger."
+        ],
+        "references": [
+          "public/art/world/village-map.webp",
+          "public/art/world/deco-house.webp",
+          "assets/source/world/chunk-originals/chunk-start-draft.png (generated edit target)"
+        ],
+        "attempts": 2,
+        "selected_generated_original": "assets/source/world/chunk-originals/chunk-start.png",
+        "pixel_size": [
+          1536,
+          1024
+        ],
+        "bytes": 2988917,
+        "sha256": "c8872c48287c8c6ac75e958e597a41491d37fe3a8330a408c4171f0c559acb5e",
+        "stops": [
+          {
+            "x": 759,
+            "y": 398
+          },
+          {
+            "x": 905,
+            "y": 555
+          },
+          {
+            "x": 727,
+            "y": 747
+          }
+        ]
+      },
+      {
+        "file": "chunk-bamboo.png",
+        "date": "2026-12-11",
+        "prompt": "Edit this map precisely. Keep exact canvas 1536x1024, all bamboo, pond, lanterns, rocks, grass, lighting, painterly style and path. ONLY resize the THREE empty sand clearing circles: currently about 185px wide, shrink EACH to 120px OUTER diameter, that is 8 percent of full image width. Keep all 3 at same centres, all blank sand with narrow worn stone rims. Repaint reclaimed area as surrounding meadow and narrow sandy connector. Do NOT add new objects or circles. Top/bottom130 rows must stay plain meadow with straight centered 110px-wide sandy path only. No letters, people, tiger.",
+        "prompt_history": [
+          "Use case: stylized-concept. Paint ONE continuous landscape game-map chunk, exact 1536x1024, for Mầm Hán Starting Village. Input reference village-map.webp and deco-house.webp: match their bright saturated premium cozy mobile adventure painting, lush lime meadow grass, Chinese red timber charcoal tile architecture, soft top-left sun, gentle top-down three-quarter 35 degree camera. Full rectangular meadow filling all edges, NOT an island, no sea border, no sky, no frame. Rich depth: contact shadows, ambient occlusion on grass/path boundaries, layered foliage and roofs overlapping trail edges, foreground bushes, softer smaller background elements. One continuous warm sandy dirt walking trail, physically painted with worn irregular edges, tiny stepping stones and creeping grass, no flat vector stroke. Geometry at 1536x1024: trail crosses top at x=768 and bottom at x=768, ~110 px wide, precisely straight vertical through first 130 and last 130 rows. Top y=0..130 and bottom y=894..1024 contain ONLY plain meadow grass and this straight trail: NO objects, flowers, water or shadows in these rows. Central trail gently winds in x=490..1046, never branches. Exactly THREE circular empty sand clearings ~120px diameter with thin worn stone rim, centres approximately (680,225),(865,510),(675,800) in top-to-bottom trail order. Plazas smoothly joined by path. Empty interiors with NO markings, stones or plants; no extra plaza. Scenery mainly to left/right, keep clearings fully unobscured. No text, lettering, signs with writing, numbers, logos, people, tiger, UI or watermark. CHUNK BAMBOO: elegant dense layered bamboo groves on both sides, mossy grey rocks and stone lanterns beside the trail. A small turquoise lily pond with pink lotus entirely on left side around y=550, never crossing trail or seam bands. Preserve exactly the specified three clearings and edge geometry. Meadow has consistent green brightness everywhere, not darkened corners.",
+          "Use case: stylized-concept. Paint ONE continuous landscape game-map chunk, exact 1536x1024, for Mầm Hán Starting Village. Input reference village-map.webp and deco-house.webp: match their bright saturated premium cozy mobile adventure painting, lush lime meadow grass, Chinese red timber charcoal tile architecture, soft top-left sun, gentle top-down three-quarter 35 degree camera. Full rectangular meadow filling all edges, NOT an island, no sea border, no sky, no frame. Rich depth: contact shadows, ambient occlusion on grass/path boundaries, layered foliage and roofs overlapping trail edges, foreground bushes, softer smaller background elements. One continuous warm sandy dirt walking trail, physically painted with worn irregular edges, tiny stepping stones and creeping grass, no flat vector stroke. Geometry at 1536x1024: trail crosses top at x=768 and bottom at x=768, ~110 px wide, precisely straight vertical through first 130 and last 130 rows. Top y=0..130 and bottom y=894..1024 contain ONLY plain meadow grass and this straight trail: NO objects, flowers, water or shadows in these rows. Central trail gently winds in x=490..1046, never branches. Exactly THREE circular empty sand clearings ~120px diameter with thin worn stone rim, centres approximately (680,225),(865,510),(675,800) in top-to-bottom trail order. Plazas smoothly joined by path. Empty interiors with NO markings, stones or plants; no extra plaza. Scenery mainly to left/right, keep clearings fully unobscured. No text, lettering, signs with writing, numbers, logos, people, tiger, UI or watermark. IMPORTANT NEW COMPOSITION, use attached refs for STYLE ONLY. ONLY bamboo, stone lanterns, small left lily pond, rocks, grass and path. NO buildings whatsoever: NO gate, NO pavilion, NO pagoda, NO house, NO cherry trees. Dense bamboo groves left and right restricted to y=180..820. Exactly 3 SMALL 120px-wide EMPTY clearings at (680,225),(865,510),(675,800), no larger. Keep all objects out of both 130px border bands. Do not recreate composition of reference map; design the described new modular bamboo chunk.",
+          "Edit this map precisely. Keep exact canvas 1536x1024, all bamboo, pond, lanterns, rocks, grass, lighting, painterly style and path. ONLY resize the THREE empty sand clearing circles: currently about 185px wide, shrink EACH to 120px OUTER diameter, that is 8 percent of full image width. Keep all 3 at same centres, all blank sand with narrow worn stone rims. Repaint reclaimed area as surrounding meadow and narrow sandy connector. Do NOT add new objects or circles. Top/bottom130 rows must stay plain meadow with straight centered 110px-wide sandy path only. No letters, people, tiger."
+        ],
+        "references": [
+          "public/art/world/village-map.webp",
+          "public/art/world/deco-house.webp",
+          "assets/source/world/chunk-originals/chunk-bamboo-draft.png (generated edit target)"
+        ],
+        "attempts": 3,
+        "selected_generated_original": "assets/source/world/chunk-originals/chunk-bamboo.png",
+        "pixel_size": [
+          1536,
+          1024
+        ],
+        "bytes": 2927558,
+        "sha256": "12cb5f474ab76cda289796b9ca8e0e617a674e8781c32c482c289513a35b4201",
+        "stops": [
+          {
+            "x": 696,
+            "y": 257
+          },
+          {
+            "x": 884,
+            "y": 504
+          },
+          {
+            "x": 654,
+            "y": 750
+          }
+        ]
+      },
+      {
+        "file": "chunk-stream.png",
+        "date": "2026-12-11",
+        "prompt": "Edit this painted map while preserving exact 1536x1024 canvas, camera, painting style, meadow colour and top/bottom centred path positions. Make only these corrections: REMOVE all buildings (house, tea pavilion, pagoda and gate) and their little branch paths; replace them with meadow, bamboo, low rocks and flowering shrubs. KEEP the central red bridge crossing the turquoise left-right stream and rice paddies. Keep exactly THREE clearings at their existing centres but make their OUTER diameters exactly 120 pixels (only 8 percent of image width), much smaller than currently shown; surrounding area reclaimed by meadow, connecting sandy path remains. All three remain completely empty flat sand with narrow worn stone rim. Reserve entire top 150 and bottom 150 rows for plain meadow and ONE straight vertical path only, no scenery shadows in those rows. All scenery confined to y=160..850. No people, text, letters, tiger. Preserve single unbranched S-route through all 3 clearings and bridge. Painted objects have contact shadows. Style polished saturated cozy adventure game, not vector.",
+        "prompt_history": [
+          "Use case: stylized-concept. Paint ONE continuous landscape game-map chunk, exact 1536x1024, for Mầm Hán Starting Village. Input reference village-map.webp and deco-house.webp: match their bright saturated premium cozy mobile adventure painting, lush lime meadow grass, Chinese red timber charcoal tile architecture, soft top-left sun, gentle top-down three-quarter 35 degree camera. Full rectangular meadow filling all edges, NOT an island, no sea border, no sky, no frame. Rich depth: contact shadows, ambient occlusion on grass/path boundaries, layered foliage and roofs overlapping trail edges, foreground bushes, softer smaller background elements. One continuous warm sandy dirt walking trail, physically painted with worn irregular edges, tiny stepping stones and creeping grass, no flat vector stroke. Geometry at 1536x1024: trail crosses top at x=768 and bottom at x=768, ~110 px wide, precisely straight vertical through first 130 and last 130 rows. Top y=0..130 and bottom y=894..1024 contain ONLY plain meadow grass and this straight trail: NO objects, flowers, water or shadows in these rows. Central trail gently winds in x=490..1046, never branches. Exactly THREE circular empty sand clearings ~120px diameter with thin worn stone rim, centres approximately (680,225),(865,510),(675,800) in top-to-bottom trail order. Plazas smoothly joined by path. Empty interiors with NO markings, stones or plants; no extra plaza. Scenery mainly to left/right, keep clearings fully unobscured. No text, lettering, signs with writing, numbers, logos, people, tiger, UI or watermark. CHUNK STREAM: Calm turquoise stream crosses horizontally left edge to right edge across y=360..440, entirely outside seam bands. The ONE trail crosses it on a red arched wooden bridge whose walkway goes vertically on screen from y=335 to y=465, between first clearing (680,225) and second clearing (865,510). Both bridge ends visibly join the same sandy trail; NO bypass or branches. Rice paddies on left bank, cherry trees, layered rocks on banks. Third clearing (675,800).",
+          "Edit this painted map while preserving exact 1536x1024 canvas, camera, painting style, meadow colour and top/bottom centred path positions. Make only these corrections: REMOVE all buildings (house, tea pavilion, pagoda and gate) and their little branch paths; replace them with meadow, bamboo, low rocks and flowering shrubs. KEEP the central red bridge crossing the turquoise left-right stream and rice paddies. Keep exactly THREE clearings at their existing centres but make their OUTER diameters exactly 120 pixels (only 8 percent of image width), much smaller than currently shown; surrounding area reclaimed by meadow, connecting sandy path remains. All three remain completely empty flat sand with narrow worn stone rim. Reserve entire top 150 and bottom 150 rows for plain meadow and ONE straight vertical path only, no scenery shadows in those rows. All scenery confined to y=160..850. No people, text, letters, tiger. Preserve single unbranched S-route through all 3 clearings and bridge. Painted objects have contact shadows. Style polished saturated cozy adventure game, not vector."
+        ],
+        "references": [
+          "public/art/world/village-map.webp",
+          "public/art/world/deco-house.webp",
+          "assets/source/world/chunk-originals/chunk-stream-draft.png (generated edit target)"
+        ],
+        "attempts": 2,
+        "selected_generated_original": "assets/source/world/chunk-originals/chunk-stream.png",
+        "pixel_size": [
+          1536,
+          1024
+        ],
+        "bytes": 3024891,
+        "sha256": "4fe82b947a1ca0c9f397f133f5ed9c9565e2b03ebcd432b1e88aa5bca3412a34",
+        "stops": [
+          {
+            "x": 713,
+            "y": 246
+          },
+          {
+            "x": 907,
+            "y": 566
+          },
+          {
+            "x": 659,
+            "y": 769
+          }
+        ]
+      },
+      {
+        "file": "chunk-teahouse.png",
+        "date": "2026-12-11",
+        "prompt": "Edit ONLY the TOP-RIGHT golden maple tree whose canopy begins at y50. REMOVE this one tree completely, replace with plain meadow grass. Preserve the large golden maple on LEFT beside tea pavilion, and all other artwork exactly. Top200 pixels entire width must contain ONLY grass and existing straight centred path: also remove any little rocks/flowers/pink foliage in that band. Keep all3 small blank circles, pond, koi, pavilion, lanterns, depth, colours,1536x1024 dimensions and bottom exit unchanged. No text people tiger.",
+        "prompt_history": [
+          "Use case: stylized-concept. Paint ONE continuous landscape game-map chunk, exact 1536x1024, for Mầm Hán Starting Village. Input reference village-map.webp and deco-house.webp: match their bright saturated premium cozy mobile adventure painting, lush lime meadow grass, Chinese red timber charcoal tile architecture, soft top-left sun, gentle top-down three-quarter 35 degree camera. Full rectangular meadow filling all edges, NOT an island, no sea border, no sky, no frame. Rich depth: contact shadows, ambient occlusion on grass/path boundaries, layered foliage and roofs overlapping trail edges, foreground bushes, softer smaller background elements. One continuous warm sandy dirt walking trail, physically painted with worn irregular edges, tiny stepping stones and creeping grass, no flat vector stroke. Geometry at 1536x1024: trail crosses top at x=768 and bottom at x=768, ~110 px wide, precisely straight vertical through first 130 and last 130 rows. Top y=0..130 and bottom y=894..1024 contain ONLY plain meadow grass and this straight trail: NO objects, flowers, water or shadows in these rows. Central trail gently winds in x=490..1046, never branches. Exactly THREE circular empty sand clearings ~120px diameter with thin worn stone rim, centres approximately (680,225),(865,510),(675,800) in top-to-bottom trail order. Plazas smoothly joined by path. Empty interiors with NO markings, stones or plants; no extra plaza. Scenery mainly to left/right, keep clearings fully unobscured. No text, lettering, signs with writing, numbers, logos, people, tiger, UI or watermark. CHUNK TEAHOUSE: Cozy open Chinese tea house garden on left at y=370..650, red posts charcoal tiled upturned roof, warm hanging lanterns. A turquoise koi pond to right at y=500..720, small visible koi. Layered golden maple trees, flowering bushes, ornamental rocks, stone lanterns, all outside seam bands. Exactly three empty clearings at (680,225),(865,510),(675,800).",
+          "Edit this map at exact1536x1024. Preserve the cozy saturated painterly look, camera, depth, tea pavilion and golden maple tree on LEFT, warm lanterns and koi pond on RIGHT. REMOVE ALL other architecture: the upper-left pagoda, upper-right large house, lower-left gate, and lower-right red bridge. Replace them with meadow, golden maples, rocks and flower bushes; no new buildings, no bridge, no stream. Keep pond on right only. No extra side walking routes. Resize exactly THREE blank circular clearings to120px OUTER diameter each (8 percent of full canvas width), far smaller than currently shown; maintain same centres and narrow worn stone rims. Reclaim removed outer circle areas as grass with connecting sandy path. One continuous unbranched S trail through3 clearings, enters top x768 exits bottom x768, 110px wide. Entire first150 and last150 rows ONLY meadow grass and straight centre path, zero objects shadows or water. NO people tiger letters text logos. Preserve layered tree/roof foliage edges and contact shadows.",
+          "Edit ONLY the TOP-RIGHT golden maple tree whose canopy begins at y50. REMOVE this one tree completely, replace with plain meadow grass. Preserve the large golden maple on LEFT beside tea pavilion, and all other artwork exactly. Top200 pixels entire width must contain ONLY grass and existing straight centred path: also remove any little rocks/flowers/pink foliage in that band. Keep all3 small blank circles, pond, koi, pavilion, lanterns, depth, colours,1536x1024 dimensions and bottom exit unchanged. No text people tiger."
+        ],
+        "references": [
+          "public/art/world/village-map.webp",
+          "public/art/world/deco-house.webp",
+          "assets/source/world/chunk-originals/chunk-teahouse-edge-draft.png (final generated edit target)"
+        ],
+        "attempts": 3,
+        "selected_generated_original": "assets/source/world/chunk-originals/chunk-teahouse.png",
+        "pixel_size": [
+          1536,
+          1024
+        ],
+        "bytes": 2931124,
+        "sha256": "b87901030b37680cad95bb030f64322a0a794415450301970f74013e1433cd6a",
+        "stops": [
+          {
+            "x": 705,
+            "y": 227
+          },
+          {
+            "x": 875,
+            "y": 487
+          },
+          {
+            "x": 612,
+            "y": 740
+          }
+        ]
+      },
+      {
+        "file": "chunk-pagoda.png",
+        "date": "2026-12-11",
+        "prompt": "Edit this map, preserve exact1536x1024, painterly style colours camera contact shadows depth and right-side three-tier pagoda/hill/pine/cherry trees. REMOVE upper-left tea pavilion and huge left house; replace both with meadow, pine/cherry trees, grey rocks and low flowers. Exactly ONE building in final image: the existing three-tier pagoda on right. Keep same three empty round clearings at their centres but SHRINK all outer diameters to120pixels (8 percent of full canvas width), narrower worn stone rims, completely empty sand. Removed circle margins become meadow with connected narrow sandy trail. No extra clearings. Keep one unbranched S trail. Entire top150 and bottom150rows ONLY plain grass and straight centre trail, all trees foliage rocks flowers shadows confined to y160..850. No text letters logos people tiger. Maintain overlap at inner path edges and soft top-left lighting.",
+        "prompt_history": [
+          "Use case: stylized-concept. Paint ONE continuous landscape game-map chunk, exact 1536x1024, for Mầm Hán Starting Village. Input reference village-map.webp and deco-house.webp: match their bright saturated premium cozy mobile adventure painting, lush lime meadow grass, Chinese red timber charcoal tile architecture, soft top-left sun, gentle top-down three-quarter 35 degree camera. Full rectangular meadow filling all edges, NOT an island, no sea border, no sky, no frame. Rich depth: contact shadows, ambient occlusion on grass/path boundaries, layered foliage and roofs overlapping trail edges, foreground bushes, softer smaller background elements. One continuous warm sandy dirt walking trail, physically painted with worn irregular edges, tiny stepping stones and creeping grass, no flat vector stroke. Geometry at 1536x1024: trail crosses top at x=768 and bottom at x=768, ~110 px wide, precisely straight vertical through first 130 and last 130 rows. Top y=0..130 and bottom y=894..1024 contain ONLY plain meadow grass and this straight trail: NO objects, flowers, water or shadows in these rows. Central trail gently winds in x=490..1046, never branches. Exactly THREE circular empty sand clearings ~120px diameter with thin worn stone rim, centres approximately (680,225),(865,510),(675,800) in top-to-bottom trail order. Plazas smoothly joined by path. Empty interiors with NO markings, stones or plants; no extra plaza. Scenery mainly to left/right, keep clearings fully unobscured. No text, lettering, signs with writing, numbers, logos, people, tiger, UI or watermark. CHUNK PAGODA: Small grassy hill on right beside trail with elegant exactly THREE-tier Chinese pagoda, red timber cream walls charcoal tiled roofs golden finial, entirety within y=160..780. Pine trees and pink cherry trees, mossy rocks, foreground flowering bushes frame winding trail. Exactly three empty clearings at (680,225),(865,510),(675,800).",
+          "Edit this map, preserve exact1536x1024, painterly style colours camera contact shadows depth and right-side three-tier pagoda/hill/pine/cherry trees. REMOVE upper-left tea pavilion and huge left house; replace both with meadow, pine/cherry trees, grey rocks and low flowers. Exactly ONE building in final image: the existing three-tier pagoda on right. Keep same three empty round clearings at their centres but SHRINK all outer diameters to120pixels (8 percent of full canvas width), narrower worn stone rims, completely empty sand. Removed circle margins become meadow with connected narrow sandy trail. No extra clearings. Keep one unbranched S trail. Entire top150 and bottom150rows ONLY plain grass and straight centre trail, all trees foliage rocks flowers shadows confined to y160..850. No text letters logos people tiger. Maintain overlap at inner path edges and soft top-left lighting."
+        ],
+        "references": [
+          "public/art/world/village-map.webp",
+          "public/art/world/deco-house.webp",
+          "assets/source/world/chunk-originals/chunk-pagoda-draft.png (generated edit target)"
+        ],
+        "attempts": 2,
+        "selected_generated_original": "assets/source/world/chunk-originals/chunk-pagoda.png",
+        "pixel_size": [
+          1536,
+          1024
+        ],
+        "bytes": 3036534,
+        "sha256": "73cc4af87af40f69c4a0dc4e63f90fdfda5db6ce509b6a21fb282706686c9dfa",
+        "stops": [
+          {
+            "x": 716,
+            "y": 318
+          },
+          {
+            "x": 835,
+            "y": 516
+          },
+          {
+            "x": 675,
+            "y": 737
+          }
+        ]
+      },
+      {
+        "file": "chunk-mist.png",
+        "date": "2026-12-11",
+        "prompt": "Use case: stylized-concept. Paint ONE continuous landscape game-map chunk, exact 1536x1024, for Mầm Hán Starting Village. Input reference village-map.webp and deco-house.webp: match their bright saturated premium cozy mobile adventure painting, lush lime meadow grass, Chinese red timber charcoal tile architecture, soft top-left sun, gentle top-down three-quarter 35 degree camera. Full rectangular meadow filling all edges, NOT an island, no sea border, no sky, no frame. Rich depth: contact shadows, ambient occlusion on grass/path boundaries, layered foliage and roofs overlapping trail edges, foreground bushes, softer smaller background elements. One continuous warm sandy dirt walking trail, physically painted with worn irregular edges, tiny stepping stones and creeping grass, no flat vector stroke. Geometry at 1536x1024: trail crosses top at x=768 and bottom at x=768, ~110 px wide, precisely straight vertical through first 130 and last 130 rows. Top y=0..130 and bottom y=894..1024 contain ONLY plain meadow grass and this straight trail: NO objects, flowers, water or shadows in these rows. Central trail gently winds in x=490..1046, never branches. Exactly THREE circular empty sand clearings ~120px diameter with thin worn stone rim, centres approximately (680,225),(865,510),(675,800) in top-to-bottom trail order. Plazas smoothly joined by path. Empty interiors with NO markings, stones or plants; no extra plaza. Scenery mainly to left/right, keep clearings fully unobscured. No text, lettering, signs with writing, numbers, logos, people, tiger, UI or watermark. SPECIAL FINAL CHUNK: Override ALL clearing instructions: ZERO clearings, ZERO plazas, NO circles. Standard straight centred trail enters at top x=768 first 130px with plain meadow only on either side. Trail then curves gently down and disappears gradually into SOFT WHITE MORNING MIST filling bottom half and becoming opaque near bottom. Bottom has clouds and mist and NO trail. One small blank wooden signpost beside trail at (970,365), absolutely NO text or markings. Sparse bamboo, low bushes, mossy rocks at sides only in y=160..480. No large architecture. No shadows/objects/water in top 130px.",
+        "prompt_history": [
+          "Use case: stylized-concept. Paint ONE continuous landscape game-map chunk, exact 1536x1024, for Mầm Hán Starting Village. Input reference village-map.webp and deco-house.webp: match their bright saturated premium cozy mobile adventure painting, lush lime meadow grass, Chinese red timber charcoal tile architecture, soft top-left sun, gentle top-down three-quarter 35 degree camera. Full rectangular meadow filling all edges, NOT an island, no sea border, no sky, no frame. Rich depth: contact shadows, ambient occlusion on grass/path boundaries, layered foliage and roofs overlapping trail edges, foreground bushes, softer smaller background elements. One continuous warm sandy dirt walking trail, physically painted with worn irregular edges, tiny stepping stones and creeping grass, no flat vector stroke. Geometry at 1536x1024: trail crosses top at x=768 and bottom at x=768, ~110 px wide, precisely straight vertical through first 130 and last 130 rows. Top y=0..130 and bottom y=894..1024 contain ONLY plain meadow grass and this straight trail: NO objects, flowers, water or shadows in these rows. Central trail gently winds in x=490..1046, never branches. Exactly THREE circular empty sand clearings ~120px diameter with thin worn stone rim, centres approximately (680,225),(865,510),(675,800) in top-to-bottom trail order. Plazas smoothly joined by path. Empty interiors with NO markings, stones or plants; no extra plaza. Scenery mainly to left/right, keep clearings fully unobscured. No text, lettering, signs with writing, numbers, logos, people, tiger, UI or watermark. SPECIAL FINAL CHUNK: Override ALL clearing instructions: ZERO clearings, ZERO plazas, NO circles. Standard straight centred trail enters at top x=768 first 130px with plain meadow only on either side. Trail then curves gently down and disappears gradually into SOFT WHITE MORNING MIST filling bottom half and becoming opaque near bottom. Bottom has clouds and mist and NO trail. One small blank wooden signpost beside trail at (970,365), absolutely NO text or markings. Sparse bamboo, low bushes, mossy rocks at sides only in y=160..480. No large architecture. No shadows/objects/water in top 130px."
+        ],
+        "references": [
+          "public/art/world/village-map.webp",
+          "public/art/world/deco-house.webp"
+        ],
+        "attempts": 1,
+        "selected_generated_original": "assets/source/world/chunk-originals/chunk-mist.png",
+        "pixel_size": [
+          1536,
+          1024
+        ],
+        "bytes": 2102405,
+        "sha256": "81f77baa6493986265583f49bbd07f03b3ea4b5397a743ea98a92153fd03ba54",
+        "stops": []
+      }
+    ],
+    "coordinates": {
+      "file": "chunks.json",
+      "origin": "top-left",
+      "units": "pixels",
+      "order": "top-to-bottom along trail",
+      "measurement": "Inspected fifteen 220x180 full-resolution clearing crops and full images; approximate visual centres, typically within 3 pixels.",
+      "crops": "chunk-checks/clearing-crops.png"
+    },
+    "seam_processing": {
+      "tool": "Python 3.14 + Pillow + NumPy",
+      "shared_strip": "chunks-seam-strip.png",
+      "size": [
+        1536,
+        260
+      ],
+      "source": "chunk-originals/chunk-start-draft.png, rows 944..1023, existing AI-painted meadow and straight trail",
+      "method": "Resample each painted source row horizontally to align sandy trail centre at x768, with 96px sandy core and worn grass shoulders about110px total. Mirror-repeat clean source rows vertically. Every standard top130 rows is exactly strip rows130..259; every standard bottom130 rows is exactly strip rows0..129. Each joins the original interior with a110-row raised-cosine alpha ramp. Feathered protection mattes preserve clearing sand and rims within the transition area. No vector or code-drawn art.",
+      "exceptions": [
+        "chunk-start top left as generated: plain meadow, no entry trail",
+        "chunk-mist bottom left as generated: white morning mist"
+      ],
+      "validation_file": "chunk-checks/seam-validation.json",
+      "valid_ordered_pairs_checked": 25,
+      "visual_review": "All six preview joins reviewed in the seam contact sheet; full-resolution seam crop and final stack inspected. No visible boundary line. All fifteen clearing crops inspected; playable centres unchanged by processing."
+    },
+    "preview": {
+      "file": "chunks-stack-preview.png",
+      "size": [
+        768,
+        3584
+      ],
+      "order": [
+        "chunk-start",
+        "chunk-bamboo",
+        "chunk-stream",
+        "chunk-teahouse",
+        "chunk-pagoda",
+        "chunk-bamboo",
+        "chunk-mist"
+      ]
+    },
+    "usage_documentation": "ENDLESS_CHUNKS.md",
+    "verification": "Six1536x1024 PNGs decode;5x3 empty clearing centres, zero on mist; centres inside central gameplay band and y190..830; exact shared band comparisons for all25 valid ordered pairs; visual review for depth, empty centres, no text/people/tiger. Browser QA does not apply to source art only."
+  }
+}

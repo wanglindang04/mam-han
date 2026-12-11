@@ -1,0 +1,811 @@
+{
+  "date": "2026-12-11",
+  "mode": "built-in image_gen",
+  "references": [
+    "public/art/stickers/tiger-read.webp",
+    "public/art/scenes/hero-day-900.webp"
+  ],
+  "export_notes": "Generated raster artwork; export normalized to 1024x1024, centered at approximately 70% maximum silhouette extent, on exact solid RGB(255,0,255). No source code changes. Export processing: chroma background normalized to exact #FF00FF; generated originals remain preserved at generated_source paths.",
+  "outputs": [
+    {
+      "filename": "spot-lantern.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A glowing red ribbed paper lantern with gold fittings and gold tassel. Warm inner glow stays strictly inside lantern silhouette.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-36fb972f-621a-4061-968a-5955488bc0ba.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-lantern.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        299,
+        154,
+        425,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-seal.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A red Chinese seal stamp, square chop with a blank square stamping face, perched on a small round red ink pad. No engraved characters.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-d3b061de-8468-4e18-8581-a1e0d7f7caaa.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-seal.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        198,
+        154,
+        628,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-cards.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A small fanned stack of blank cream flashcards held by a jade-green clip.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-a1a99274-0e13-4c5c-9ef9-3092637663f5.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-cards.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        154,
+        157,
+        716,
+        709
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-map.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A half-unrolled parchment map showing only tiny painted green mountains and a blue river, no writing or symbols.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-6435dc97-5837-4a89-a7d6-ddc21b523f3e.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-map.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        154,
+        230,
+        716,
+        564
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-gate.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A small round gray stone moon gate, freestanding miniature stone ring, with a bronze padlock hanging on it. No scenery or ground.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-08d8cfa0-8984-4714-8124-dbb03bd6de69.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-gate.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        183,
+        154,
+        658,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-key.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: An ornate bronze key with a red tassel, decorative curved bow with no letter shapes.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-2b3e4fb6-984e-4dce-8639-948fc551ae0e.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-key.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        181,
+        154,
+        662,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-envelope.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A sealed cream envelope with a red wax seal, unmarked wax and blank paper.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-e4f715b5-0a12-415e-9e8c-8c38bc2aa604.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-envelope.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        154,
+        230,
+        716,
+        564
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-shield.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A round jade-green shield with a simple gold cloud motif.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-eadc4307-4d28-4463-b18f-99510d8a17c6.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-shield.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        176,
+        154,
+        672,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-book.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A closed thick red book with a gold bookmark ribbon and a small green sprout resting on top. Blank cover and spine.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-fcb9451b-a6c4-420c-9083-107d867748bb.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-book.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        154,
+        169,
+        716,
+        686
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-devices.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A small phone leaning on a small laptop as one tight group; screens show only a few simple blue, jade and gold geometric shapes. No text, keyboard letters or symbols.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-25478050-339f-4f32-a181-466068eb7dce.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-devices.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        154,
+        234,
+        716,
+        556
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-globe.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A small blue and green desk globe on a warm brass stand with a white empty speech bubble floating closely beside it. No geographic labels or writing.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-74264285-5d95-4b3a-ad06-8aa88db788fd.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-globe.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        169,
+        154,
+        686,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-brush.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A calligraphy brush resting diagonally on a black inkstone holding a little glossy black ink.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-6eac3437-8677-4dd5-a8f3-937fed1f85f3.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-brush.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        154,
+        209,
+        716,
+        606
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-hourglass.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A wooden hourglass with clear glass bulbs and golden sand. Correction to reference image: preserve the wooden hourglass, composition, gold sand, wood and lighting exactly. Replace ALL pink/lavender glass areas with opaque pale ice-blue and ivory painted glass. Glass must NOT transmit or reflect magenta background; pale blue interior, white highlights, warm gold sand. No pink, purple or magenta inside glass. Background stays flat #FF00FF.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-470e42c7-a84a-4580-bc86-9d7cd488bc87.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-hourglass.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        288,
+        154,
+        448,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-teacup.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A celadon teacup on a matching saucer with two gentle wisps of pale ivory steam. Steam confined close above cup, no haze on background. Correction to reference image: preserve cup and saucer exactly, including celadon glaze and tea. Replace both steam wisps with solid opaque ivory-white wisps with pale golden shading. NO pink in steam, no semi-transparent mixing with magenta background. Background stays flat #FF00FF.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-9c9fe714-8a46-4491-b0c9-b1409f0344fc.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-teacup.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        188,
+        154,
+        648,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-briefcase.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A tan leather briefcase with warm brass buckles and rounded handle.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-b4c713d9-232c-4277-8316-78f6520ad2e9.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-briefcase.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        154,
+        161,
+        716,
+        701
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-kite.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A colourful diamond kite with red, golden yellow, jade-green and sky-blue panels and a ribbon tail. No pink or purple.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-2638484a-1b2a-4430-906b-94f4d4b47b3a.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-kite.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        194,
+        154,
+        635,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-sprout.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A young bright green sprout with two leaves in a small terracotta pot.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-a2e4ab87-042b-4908-91d4-0ac72d790a7d.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-sprout.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        239,
+        154,
+        546,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-flag.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A small rocky mountain peak with a red flag on top. Tight miniature object, no surrounding scenery.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-e5b72a93-a45f-4a2c-aa47-3b2d3b933e21.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-flag.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        189,
+        154,
+        646,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-medal.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: A gold medal with a red ribbon, plain round embossed central disc with only a simple raised circle, no writing.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-d6727e50-bc70-4f53-acb2-ca361c62300a.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-medal.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        290,
+        154,
+        444,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    },
+    {
+      "filename": "spot-compass.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: stylized-concept. Original Mầm Hán UI spot illustration, one member of a consistent twenty-object family. Style reference: attached tiger-read sticker and hero-day scene ONLY for art direction, never include their tiger or scenery. Bright saturated polished stylized digital painting of a premium cozy mobile adventure game; chunky readable silhouette, soft painterly texture, dimensional warm materials, soft top-left lighting, cheerful daylight. NOT photorealistic, NOT vector, NOT flat icon, NOT glossy plastic 3D. Square canvas exactly 1024x1024. Single object or tight group in three-quarter view, centered, entire silhouette occupying about 70% of canvas with generous 15% padding. Background must be perfectly flat solid MAGENTA RGB(255,0,255) #FF00FF edge to edge, including all corners and around object. Absolutely NO contact shadow, cast shadow, floor, horizon, gradient, vignette, texture, glow or light spill on the background. Object shading within silhouette is allowed. NO magenta, pink or purple-pink anywhere in objects, reflections or edge fringes. Objects only: NO tiger, people, animals, characters, text, letters, digits, logos, watermarks or writing-like symbols. Paper, books, screens and cards blank except requested simple shapes. Consistent scale, lighting and detail throughout set. Primary request: An old brass compass, open hinged lid, cream dial with a red and dark teal needle and a few simple tick marks, absolutely no letters or numbers.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2632c-3106-7270-b04b-625ac18275a5\\exec-b4cff00b-92ae-4bf5-8efe-0c529ccbad21.png",
+      "path": "D:\\hsk\\assets\\source\\spots\\spot-compass.png",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "corner_rgb": {
+        "top_left": [
+          255,
+          0,
+          255
+        ],
+        "top_right": [
+          255,
+          0,
+          255
+        ],
+        "bottom_left": [
+          255,
+          0,
+          255
+        ],
+        "bottom_right": [
+          255,
+          0,
+          255
+        ]
+      },
+      "object_bounds": [
+        234,
+        154,
+        556,
+        716
+      ],
+      "consistency_note": "Matching saturated painterly game style, warm top-left light, centered 70% silhouette, flat magenta background without contact shadow."
+    }
+  ]
+}

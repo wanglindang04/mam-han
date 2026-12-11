@@ -28,7 +28,8 @@ export class HealthController {
            AND to_regclass('mam_han.guest_attempts') IS NOT NULL
            AND to_regclass('mam_han.account_challenges') IS NOT NULL
            AND to_regclass('mam_han.user_mfa') IS NOT NULL
-           AND to_regclass('mam_han.placement_attempts') IS NOT NULL AS ready
+           AND to_regclass('mam_han.placement_attempts') IS NOT NULL
+           AND to_regclass('mam_han.admin_content') IS NOT NULL AS ready
       `);
       if (health.ready) return { status: "ok" };
     } catch {

@@ -1,11 +1,22 @@
+import { PaintedIcon } from "@/components/art/PaintedIcon";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { Spot, type SpotName } from "@/components/art/Spot";
+import { Sticker } from "@/components/art/Sticker";
+import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { journeyCopy } from "./journey-copy";
 import { useLearner } from "./learner-context";
 import { LessonAction, LessonList } from "./LessonList";
 import type { LearningHome, LessonSummary } from "./types";
 
 export type JourneyPanel = "stop" | "dashboard";
+
+function stopSpot(state: LessonSummary["state"]): SpotName {
+  if (state === "completed") return "medal";
+  if (state === "locked") return "gate";
+  return "flag";
+}
 
 export function JourneySheet({ panel, home, active, pending, error, onClose, onStart }: {
   panel: JourneyPanel | undefined;
@@ -16,10 +27,16 @@ export function JourneySheet({ panel, home, active, pending, error, onClose, onS
   onClose: () => void;
   onStart: (lessonId: string) => void;
 }) {
-  const { copy, learner } = useLearner();
+  const { copy, learner, locale } = useLearner();
   const dialog = useRef<HTMLDialogElement>(null);
   const { lessons, xp, dueCount } = home;
   const done = lessons.filter(({ state }) => state === "completed").length;
+  // Trạm người học đang đứng: ưu tiên bài đang học dở, rồi bài sẵn sàng.
+  const current = lessons.find(({ state }) => state === "inProgress")
+    ?? lessons.find(({ state }) => state === "available");
+  const nextLocked = lessons.find(({ state }) => state === "locked");
+  const unlockAfter = nextLocked ? lessons[lessons.indexOf(nextLocked) - 1] ?? current : undefined;
+  const journey = journeyCopy(locale);
 
   useEffect(() => {
     const element = dialog.current;
@@ -51,27 +68,79 @@ export function JourneySheet({ panel, home, active, pending, error, onClose, onS
           </header>
           {error && <p className="academy-error" role="alert">{error}</p>}
           {panel === "stop" && active ? (
-            <div className="world-stop-detail">
-              <span className="world-stop-detail__status" data-state={active.state}>{copy.lessonState[active.state]}</span>
+            <div className="world-stop-detail" data-state={active.state}>
+              <div className="world-stop-detail__head">
+                <Spot name={stopSpot(active.state)} size="5.5rem" />
+                <span className="world-stop-detail__status" data-state={active.state}>{copy.lessonState[active.state]}</span>
+              </div>
               <p lang="vi">{active.summary}</p>
-              {active.bestScore !== null && <p className="academy-muted">{copy.bestScore(active.bestScore)}</p>}
+              {active.bestScore !== null && <p className="world-stop-detail__score">{copy.bestScore(active.bestScore)}</p>}
               <LessonAction lesson={active} pending={pending} onStart={onStart} />
             </div>
           ) : (
             <div className="world-dashboard">
-              <div>
-                <h3>{copy.hello(learner.displayName)}</h3>
-                <Link className="world-goal" to="/onboarding" onClick={() => dialog.current?.close()}>
-                  <Icon name="clock" size={17} />
-                  {learner.learningProfile ? copy.dailyGoal(learner.learningProfile.dailyMinutes) : copy.onboarding}
+              <section className="dash-hero tile" data-tone="primary">
+                <Sticker pose="map" tint="sun" size="5.5rem" bob className="dash-hero__sticker" />
+                <div className="dash-hero__text">
+                  <h3>{copy.hello(learner.displayName)}</h3>
+                  <Link className="world-goal" to="/onboarding" onClick={() => dialog.current?.close()}>
+                    <PaintedIcon name="time" size={20} />
+                    {learner.learningProfile ? copy.dailyGoal(learner.learningProfile.dailyMinutes) : copy.onboarding}
+                  </Link>
+                  <span className="world-stat world-stat--xp"><PaintedIcon name="xp" size={20} />{xp} XP</span>
+                </div>
+              </section>
+
+              {current ? (
+                <section className="dash-here raised" aria-labelledby="dash-here">
+                  <Spot name="map" size="5.5rem" className="dash-here__spot" />
+                  <span className="dash-label" id="dash-here">{journey.whereAmI}</span>
+                  <strong className="dash-here__title" lang="vi">{current.title}</strong>
+                  <p lang="vi">{current.summary}</p>
+                  <Button
+                    type="button"
+                    className="dash-continue"
+                    loading={pending === current.id}
+                    disabled={!!pending}
+                    aria-label={`${journey.continueLearning} · ${current.title}`}
+                    onClick={() => onStart(current.id)}
+                  >
+                    <Icon name="play" size={20} />
+                    {journey.continueLearning}
+                  </Button>
+                </section>
+              ) : (
+                <section className="dash-here raised">
+                  <Spot name="medal" size="5rem" className="dash-here__spot" />
+                  <span className="dash-label">{journey.whatNext}</span>
+                  <p>{lessons.length > 0 ? journey.allDone : copy.noLessons}</p>
+                </section>
+              )}
+
+              <div className="dash-rows">
+                <Link className="dash-row dash-row--review" to="/review" onClick={() => dialog.current?.close()}>
+                  <Spot name="cards" size="3.6rem" />
+                  <span className="dash-row__text">
+                    <span className="dash-label">{journey.toReview}</span>
+                    <strong>{dueCount > 0 ? copy.dueCount(dueCount) : journey.nothingToReview}</strong>
+                  </span>
                 </Link>
+                <div className="dash-row">
+                  <Spot name="gate" size="3.6rem" />
+                  <span className="dash-row__text">
+                    <span className="dash-label">{journey.unlocksNext}</span>
+                    {nextLocked ? (
+                      <>
+                        <strong lang="vi">{nextLocked.title}</strong>
+                        <small>{journey.unlockHint(unlockAfter?.title ?? "")}</small>
+                      </>
+                    ) : (
+                      <strong>{journey.noMoreStops}</strong>
+                    )}
+                  </span>
+                </div>
               </div>
-              <div className="world-stats">
-                <span className="world-stat world-stat--xp"><Icon name="spark" size={18} />{xp} XP</span>
-                <Link className="world-stat" to="/review" onClick={() => dialog.current?.close()}>
-                  <Icon name="cards" size={19} />{copy.dueCount(dueCount)}
-                </Link>
-              </div>
+
               {lessons.length > 0 && (
                 <div className="world-progress">
                   <span>{copy.stopsCompleted(done, lessons.length)}</span>

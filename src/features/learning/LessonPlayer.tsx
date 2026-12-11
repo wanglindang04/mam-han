@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Sticker } from "@/components/art/Sticker";
 import { Button } from "@/components/ui/Button";
 import { api, messageFor } from "./api";
 import { ExerciseStep } from "./ExerciseStep";
@@ -13,7 +14,7 @@ export function LessonPlayer({ attempt }: { attempt: Attempt }) {
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
-  const { locale, copy } = useLearner();
+  const { locale, copy, learner } = useLearner();
   const exercises = attempt.exercises.filter((exercise) => exercise.answer === null);
   const current = exercises[index];
   const answered = attempt.exercises.length - exercises.length + index;
@@ -35,9 +36,11 @@ export function LessonPlayer({ attempt }: { attempt: Attempt }) {
   return (
     <section className="academy-player">
       {!isJourneyAttempt(pathname, state) && <Link to="/learn">{copy.backToJourney}</Link>}
-      <h1 lang="vi">{attempt.title}</h1>
-      <p id="lesson-progress">{copy.answered(answered, attempt.exercises.length)}</p>
-      <progress value={answered} max={attempt.exercises.length} aria-labelledby="lesson-progress" />
+      <header className="player-top">
+        <h1 lang="vi">{attempt.title}</h1>
+        <progress value={answered} max={attempt.exercises.length} aria-labelledby="lesson-progress" />
+        <p id="lesson-progress">{copy.answered(answered, attempt.exercises.length)}</p>
+      </header>
       {current ? (
         <ExerciseStep
           key={current.id}
@@ -50,7 +53,8 @@ export function LessonPlayer({ attempt }: { attempt: Attempt }) {
           onNext={() => setIndex(index + 1)}
         />
       ) : (
-        <div className="academy-panel academy-form">
+        <div className="academy-panel academy-form player-finish">
+          <Sticker pose="cheer" tint="sun" size="8rem" bob />
           <h2>{copy.allAnswered}</h2>
           <p>{copy.submitHelp}</p>
           {error && <p role="alert" className="academy-error">{error}</p>}

@@ -9,7 +9,7 @@ const envSchema = z.object({
     .union([z.url({ protocol: /^postgres(ql)?$/ }), z.literal("")])
     .optional(),
   WEB_ORIGIN: z.url({ protocol: /^https?$/ }).default("http://127.0.0.1:57100"),
-  PORT: z.coerce.number().int().min(1).max(65535).default(3001),
+  PORT: z.coerce.number().int().min(1).max(65535).default(57200),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
   SMTP_URL: z

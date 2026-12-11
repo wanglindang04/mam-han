@@ -5,6 +5,7 @@ import { exerciseColumns } from "../learning/attempt.repository";
 import { grade, scoreAttempt, shuffleOptions, type ExerciseRow, type GradableExercise } from "../learning/grading";
 import { trialDurationMs } from "./trial-cookie";
 import { lockGuestAttempt } from "./trial.repository";
+import { RuntimeSettingsService } from '../settings/runtime-settings.module';
 
 interface TrialExercise extends ExerciseRow {
   attemptId: string;
@@ -17,9 +18,10 @@ interface TrialExercise extends ExerciseRow {
 
 @Injectable()
 export class TrialService {
-  constructor(private readonly db: DatabaseService) {}
+  constructor(private readonly db: DatabaseService,private readonly settings:RuntimeSettingsService) {}
 
   async start(token: string | undefined) {
+    await this.settings.assertEnabled('trialEnabled');
     const existing = await this.snapshot(token);
     if (existing) return { snapshot: existing };
 

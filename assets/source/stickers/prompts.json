@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-11",
+  "mode": "built-in image_gen",
+  "references": [
+    "D:/hsk/public/art/landing/tiger-wave.webp",
+    "D:/hsk/public/art/painted/hero-tiger.webp"
+  ],
+  "outputs": [
+    {
+      "folder": "stickers",
+      "filename": "tiger-read.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Square canvas EXACTLY 1024x1024 pixels. Single full-body tiger centered with generous padding at least 12% on all sides; all ears, feet, tail and props inside canvas. Clean sticker-like silhouette. Perfectly flat solid pure green RGB(0,255,0), #00FF00 background edge to edge, with absolutely no shadows on background, no gradient, texture, scenery, floor line or green spill. No chroma green anywhere on character or props. Preserve required moss-green satchel and jade props in muted olive/jade tones very distinct from pure chroma green. Primary request: Sitting cross-legged, reading an open blank red book, focused and content.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-52b980e7-4257-4a8c-bd23-7b6cec4ebe2c.png",
+      "fidelity_note": "Reference face, round ears, scarf and satchel retained; seated reading pose with blank pages in a red book.",
+      "pixel_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "folder": "stickers",
+      "filename": "tiger-cheer.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Square canvas EXACTLY 1024x1024 pixels. Single full-body tiger centered with generous padding at least 12% on all sides; all ears, feet, tail and props inside canvas. Clean sticker-like silhouette. Perfectly flat solid pure green RGB(0,255,0), #00FF00 background edge to edge, with absolutely no shadows on background, no gradient, texture, scenery, floor line or green spill. No chroma green anywhere on character or props. Preserve required moss-green satchel and jade props in muted olive/jade tones very distinct from pure chroma green. Primary request: Jumping with both arms up, eyes closed with a huge happy smile, celebrating. No confetti, symbols or extra props.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-da9e4b9a-0358-40d6-af4f-6bdfb26ccee4.png",
+      "fidelity_note": "Reference identity retained; airborne celebration, raised paws, closed eyes and broad smile.",
+      "pixel_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "folder": "stickers",
+      "filename": "tiger-think.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Square canvas EXACTLY 1024x1024 pixels. Single full-body tiger centered with generous padding at least 12% on all sides; all ears, feet, tail and props inside canvas. Clean sticker-like silhouette. Perfectly flat solid pure green RGB(0,255,0), #00FF00 background edge to edge, with absolutely no shadows on background, no gradient, texture, scenery, floor line or green spill. No chroma green anywhere on character or props. Preserve required moss-green satchel and jade props in muted olive/jade tones very distinct from pure chroma green. Primary request: Standing, one paw on chin, head tilted, curious puzzled expression. Pose alone; no question mark, no wisp, no symbols.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-b843718b-3a73-42c3-a1f5-5a0240a9ee8e.png",
+      "fidelity_note": "Reference identity retained; tilted head and paw on chin, with no question mark or wisp.",
+      "pixel_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "folder": "stickers",
+      "filename": "tiger-sleep.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Square canvas EXACTLY 1024x1024 pixels. Single full-body tiger centered with generous padding at least 12% on all sides; all ears, feet, tail and props inside canvas. Clean sticker-like silhouette. Perfectly flat solid pure green RGB(0,255,0), #00FF00 background edge to edge, with absolutely no shadows on background, no gradient, texture, scenery, floor line or green spill. No chroma green anywhere on character or props. Preserve required moss-green satchel and jade props in muted olive/jade tones very distinct from pure chroma green. Primary request: Curled up asleep on a round muted jade-green cushion, peaceful. Scarf and moss satchel remain visible.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-d512e428-822d-4f40-87a1-6386e16605bb.png",
+      "fidelity_note": "Reference identity retained; asleep curled on a muted jade cushion with scarf and satchel visible.",
+      "pixel_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "folder": "stickers",
+      "filename": "tiger-write.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Square canvas EXACTLY 1024x1024 pixels. Single full-body tiger centered with generous padding at least 12% on all sides; all ears, feet, tail and props inside canvas. Clean sticker-like silhouette. Perfectly flat solid pure green RGB(0,255,0), #00FF00 background edge to edge, with absolutely no shadows on background, no gradient, texture, scenery, floor line or green spill. No chroma green anywhere on character or props. Preserve required moss-green satchel and jade props in muted olive/jade tones very distinct from pure chroma green. Primary request: Holding a large calligraphy brush with both paws, painting a single bold black non-letter ink stroke on a blank sheet of rice paper on the floor. No other marks. No visible floor except paper.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-a6c3d8b8-2374-4c58-8c81-48d4696e6a94.png",
+      "fidelity_note": "Reference identity retained; both paws hold brush over one black ink stroke on otherwise blank paper.",
+      "pixel_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "folder": "stickers",
+      "filename": "tiger-map.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Square canvas EXACTLY 1024x1024 pixels. Single full-body tiger centered with generous padding at least 12% on all sides; all ears, feet, tail and props inside canvas. Clean sticker-like silhouette. Perfectly flat solid pure green RGB(0,255,0), #00FF00 background edge to edge, with absolutely no shadows on background, no gradient, texture, scenery, floor line or green spill. No chroma green anywhere on character or props. Preserve required moss-green satchel and jade props in muted olive/jade tones very distinct from pure chroma green. Primary request: Standing, holding open a large unrolled parchment map showing only drawn mountains and rivers, no writing or symbols, excited.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-05b2860e-c53b-4749-b5c9-879823aefbcf.png",
+      "fidelity_note": "Reference identity retained; open parchment shows mountains and river with no writing.",
+      "pixel_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "folder": "stickers",
+      "filename": "tiger-shield.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Square canvas EXACTLY 1024x1024 pixels. Single full-body tiger centered with generous padding at least 12% on all sides; all ears, feet, tail and props inside canvas. Clean sticker-like silhouette. Perfectly flat solid pure green RGB(0,255,0), #00FF00 background edge to edge, with absolutely no shadows on background, no gradient, texture, scenery, floor line or green spill. No chroma green anywhere on character or props. Preserve required moss-green satchel and jade props in muted olive/jade tones very distinct from pure chroma green. Primary request: Standing proudly holding a small round muted jade shield with a simple cloud motif, protective and kind.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-86b35b45-87d4-4ab5-b945-09f0249c0ebd.png",
+      "fidelity_note": "Reference identity retained; jade round shield bears a cloud motif.",
+      "pixel_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "folder": "stickers",
+      "filename": "tiger-lantern.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Square canvas EXACTLY 1024x1024 pixels. Single full-body tiger centered with generous padding at least 12% on all sides; all ears, feet, tail and props inside canvas. Clean sticker-like silhouette. Perfectly flat solid pure green RGB(0,255,0), #00FF00 background edge to edge, with absolutely no shadows on background, no gradient, texture, scenery, floor line or green spill. No chroma green anywhere on character or props. Preserve required moss-green satchel and jade props in muted olive/jade tones very distinct from pure chroma green. Primary request: Walking happily carrying a small glowing plain red paper lantern on a short stick. No marks on lantern, no light spill onto green background.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-55e9b1ee-9b74-47e2-9f22-67d43f292de3.png",
+      "fidelity_note": "Reference identity retained; walking pose carries an unmarked glowing red lantern.",
+      "pixel_size": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "notes": "Raw generated PNGs preserved. Generator returned 1254x1254 instead of requested 1024x1024, with near-green background rather than exact #00FF00; current padding is narrower than requested. Exact export processing is awaiting user response. Muted moss/jade greens retained to preserve character and required props."
+}

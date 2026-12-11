@@ -1,3 +1,5 @@
+import { Spot } from "@/components/art/Spot";
+import { PaintedIcon } from "@/components/art/PaintedIcon";
 import { useState } from "react";
 import { vocabulary } from "@/data/vocabulary";
 import { VocabularyCard } from "../learning/VocabularyCard";
@@ -56,15 +58,15 @@ export function Practice() {
           />
           <div className="practice-instructions">
             <span>
-              <Icon name="cards" />
+              <PaintedIcon name="review" size={26} />
               Chạm vào thẻ để xem nghĩa
             </span>
             <span>
-              <Icon name="sound" />
+              <PaintedIcon name="sound" size={26} />
               Nghe và đọc thành tiếng
             </span>
             <span>
-              <Icon name="leaf" />
+              <Spot name="sprout" size="1.7rem" />
               Ôn lại, để kiến thức bén rễ
             </span>
           </div>

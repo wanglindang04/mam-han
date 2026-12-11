@@ -1,0 +1,4 @@
+{
+  "prompt": "Precise background-extraction edit of this cherry branch sprite. Remove all the pale white/ivory haze and white backdrop BETWEEN twigs and blossoms. Those gaps must be entirely alpha transparent, not white fog. Retain only the brown branch, pink blossoms and tiny leaves with their own gently soft-focus edges. Preserve the existing branch placement entering top-left, exact composition, size, square canvas and softly painted Mầm Hán art. Keep mildly out of focus but no broad white halo around silhouette. Bottom-right stays fully transparent. No text, letters, symbols or extra objects. Output real transparent alpha PNG.",
+  "source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a2635b-0afb-7490-bf12-6cd98795c9a4\\exec-43974663-24cf-4ad9-bb9e-9b7551e0e0fb.png"
+}

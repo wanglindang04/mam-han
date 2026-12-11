@@ -1,14 +1,16 @@
+import { PaintedIcon } from "@/components/art/PaintedIcon";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Icon } from "@/components/ui/Icon";
+import { Link, useNavigate } from "react-router-dom";
 import { api, messageFor } from "./api";
 import { JourneySheet, type JourneyPanel } from "./JourneySheet";
+import { journeyCopy } from "./journey-copy";
 import { useLearner } from "./learner-context";
 import type { LearningHome } from "./types";
 import { WorldMap } from "./WorldMap";
 
 export function JourneyWorkspace({ home }: { home: LearningHome }) {
   const { copy, locale } = useLearner();
+  const journey = journeyCopy(locale);
   const navigate = useNavigate();
   const [panel, setPanel] = useState<JourneyPanel>();
   const [selection, setSelection] = useState<string>();
@@ -45,11 +47,22 @@ export function JourneyWorkspace({ home }: { home: LearningHome }) {
         setError("");
         setPanel("stop");
       }} />
-      <button type="button" className="world-dashboard-trigger" aria-haspopup="dialog" onClick={() => {
+      <div className="world-hud" role="group" aria-label={journey.xpTotal}>
+        <span className="world-hud__chip world-hud__chip--xp">
+          <PaintedIcon name="xp" size={24} />
+          <b>{home.xp}</b>
+          <small>XP</small>
+        </span>
+        <Link className="world-hud__chip world-hud__chip--due" to="/review" aria-label={copy.dueCount(home.dueCount)}>
+          <PaintedIcon name="review" size={24} />
+          <b>{home.dueCount}</b>
+        </Link>
+      </div>
+      <button type="button" className="button button-primary button-md world-dashboard-trigger" aria-haspopup="dialog" onClick={() => {
         setError("");
         setPanel("dashboard");
       }}>
-        <Icon name="list" size={19} />
+        <PaintedIcon name="progress" size={24} />
         {copy.dashboard}
       </button>
       <JourneySheet

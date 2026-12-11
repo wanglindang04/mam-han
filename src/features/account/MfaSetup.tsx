@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { FormInput } from "@/components/ui/FormInput";
 import { api, messageFor } from "@/features/learning/api";
+import { AccountSection } from "./AccountSection";
 import type { AccountSecurity } from "./types";
 
 export function MfaSetup({
@@ -61,8 +62,12 @@ export function MfaSetup({
     }
   }
   return (
-    <section className="academy-panel academy-form">
-      <h2>{english ? "Two-step verification" : "Xác thực hai bước"}</h2>
+    <AccountSection spot="shield" title={english ? "Two-step verification" : "Xác thực hai bước"}>
+      <p>
+        <span className={`status-chip ${enabled ? "status-chip--on" : "status-chip--off"}`} aria-hidden="true">
+          {enabled ? (english ? "MFA on" : "Đang bật") : english ? "MFA off" : "Đang tắt"}
+        </span>
+      </p>
       <p>
         {enabled
           ? english
@@ -167,6 +172,6 @@ export function MfaSetup({
           )}
         </form>
       )}
-    </section>
+    </AccountSection>
   );
 }

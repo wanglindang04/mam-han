@@ -1,3 +1,4 @@
+import { PaintedIcon } from "@/components/art/PaintedIcon";
 import { useEffect, useState } from "react";
 import {
   Navigate,
@@ -6,7 +7,6 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import { Button } from "@/components/ui/Button";
 import { AcademyBrand } from "./AcademyBrand";
 import { ApiError, api, messageFor } from "./api";
 import { learnerCopy } from "./learner-copy";
@@ -17,6 +17,11 @@ import { ResourceNotice } from "./ResourceNotice";
 import type { Learner } from "./types";
 import { useApiResource } from "./useApiResource";
 import "@/styles/world-map.css";
+
+// Chữ cái đầu của tên hiển thị, dùng làm avatar tròn.
+function avatarInitial(displayName: string) {
+  return Array.from(displayName.trim())[0]?.toUpperCase() ?? "?";
+}
 
 export function LearnerShell() {
   const session = useApiResource<Learner>("/me");
@@ -65,25 +70,49 @@ export function LearnerShell() {
 
   return (
     <div className={mapVisible ? "academy academy--journey" : "academy"}>
-      <header className="academy-header">
+      {/* Cùng kiểu thanh viên thuốc của trang chủ (SiteHeader); mobile chuyển thành thanh tab dưới đáy. */}
+      <header className="academy-header academy-header--learner">
         <AcademyBrand />
         {learner && (
           <>
-            <nav aria-label={copy.navigation}>
-              <NavLink to="/learn">{copy.journey}</NavLink>
-              <NavLink to="/review">{copy.review}</NavLink>
-              <NavLink to="/settings">{copy.settings}</NavLink>
-              <NavLink to="/account">{copy.account}</NavLink>
+            <nav aria-label={copy.navigation} className="learner-nav">
+              <NavLink to="/learn">
+                <PaintedIcon name="journey" size={26} />
+                {copy.journey}
+              </NavLink>
+              <NavLink to="/review">
+                <PaintedIcon name="review" size={26} />
+                {copy.review}
+              </NavLink>
+              <NavLink to="/settings">
+                <PaintedIcon name="settings" size={26} />
+                {copy.settings}
+              </NavLink>
+              <NavLink to="/account">
+                <PaintedIcon name="account" size={26} />
+                {copy.account}
+              </NavLink>
+              {learner.permissions.includes("Admin.Access") && (
+                <NavLink to="/admin">
+                  <PaintedIcon name="village" size={26} />
+                  {locale === "en-US" ? "Admin" : "Quản trị"}
+                </NavLink>
+              )}
             </nav>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              loading={leaving}
-              onClick={logout}
-            >
-              {copy.logout}
-            </Button>
+            <div className="learner-user">
+              <span className="learner-avatar" aria-hidden="true">
+                {avatarInitial(learner.displayName)}
+              </span>
+              <button
+                type="button"
+                className="learner-logout"
+                disabled={leaving}
+                aria-busy={leaving}
+                onClick={logout}
+              >
+                {copy.logout}
+              </button>
+            </div>
           </>
         )}
       </header>

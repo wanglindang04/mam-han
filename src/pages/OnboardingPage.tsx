@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
-import { FormSelect } from "@/components/ui/FormSelect";
+import { Sticker } from "@/components/art/Sticker";
+import { ChoiceCards, type ChoiceCardOption } from "@/features/onboarding/ChoiceCards";
+import type { SpotName } from "@/components/art/Spot";
 import { api, messageFor } from "@/features/learning/api";
 import { useLearner } from "@/features/learning/learner-context";
 import {
@@ -12,10 +14,36 @@ import type { LearningProfile } from "@/features/learning/learner-settings";
 
 const durations = [5, 10, 15, 25] as const;
 
+// #region Tranh spot cho từng lựa chọn
+const goalSpots: Record<string, SpotName> = {
+  hsk: "flag",
+  conversation: "teacup",
+  work: "briefcase",
+  writing: "brush",
+  curiosity: "kite",
+};
+const levelSpots: Record<string, SpotName> = {
+  new: "sprout",
+  beginner: "book",
+  returning: "compass",
+};
+
+function toOptions(labels: Record<string, string>, spots: Record<string, SpotName>): ChoiceCardOption[] {
+  return Object.entries(labels).map(([value, label]) => ({
+    value,
+    label,
+    spot: spots[value] ?? "lantern",
+  }));
+}
+// #endregion
+
 export default function OnboardingPage() {
   const { learner, locale, copy, setLearningProfile } = useLearner();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [goal, setGoal] = useState<string>(learner.learningProfile?.goal ?? "conversation");
+  const [level, setLevel] = useState<string>(learner.learningProfile?.level ?? "new");
+  const [minutes, setMinutes] = useState<string>(String(learner.learningProfile?.dailyMinutes ?? 10));
   const navigate = useNavigate();
   const location = useLocation();
   const profile = learner.learningProfile;
@@ -47,47 +75,43 @@ export default function OnboardingPage() {
   }
 
   return (
-    <section className="academy-onboarding">
+    <section className="academy-onboarding onboarding-screen">
       <div className="academy-settings">
-        <h1>{copy.onboarding}</h1>
-        <p>{copy.onboardingIntro}</p>
-        <form className="academy-panel academy-form" onSubmit={submit}>
-          <FormSelect
-            label={copy.goal}
+        <div className="onboarding-welcome">
+          <Sticker pose="map" size="6.5rem" tint="sun" bob />
+          <div>
+            <h1>{copy.onboarding}</h1>
+            <p>{copy.onboardingIntro}</p>
+          </div>
+        </div>
+        <form className="academy-form onboarding-form" onSubmit={submit}>
+          <ChoiceCards
+            step={1}
+            legend={copy.goal}
             name="goal"
+            options={toOptions(copy.goals, goalSpots)}
+            value={goal}
             disabled={saving}
-            defaultValue={profile?.goal ?? "conversation"}
-          >
-            {Object.entries(copy.goals).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </FormSelect>
-          <FormSelect
-            label={copy.level}
+            onChange={setGoal}
+          />
+          <ChoiceCards
+            step={2}
+            legend={copy.level}
             name="level"
+            options={toOptions(copy.levels, levelSpots)}
+            value={level}
             disabled={saving}
-            defaultValue={profile?.level ?? "new"}
-          >
-            {Object.entries(copy.levels).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </FormSelect>
-          <FormSelect
-            label={copy.dailyMinutes}
+            onChange={setLevel}
+          />
+          <ChoiceCards
+            step={3}
+            legend={copy.dailyMinutes}
             name="dailyMinutes"
+            options={durations.map((value) => ({ value: String(value), label: copy.minutes(value) }))}
+            value={minutes}
             disabled={saving}
-            defaultValue={profile?.dailyMinutes ?? 10}
-          >
-            {durations.map((value) => (
-              <option key={value} value={value}>
-                {copy.minutes(value)}
-              </option>
-            ))}
-          </FormSelect>
+            onChange={setMinutes}
+          />
           {error && (
             <p className="academy-error" role="alert">
               {error}

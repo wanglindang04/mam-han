@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, Req } from "@nestjs/common";
+import { Body, Controller, Get, Header, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, Req } from "@nestjs/common";
 import { ApiCookieAuth, ApiTags } from "@nestjs/swagger";
 import { RequirePermissions } from "../identity/access.guard";
 import type { SessionRequest } from "../identity/session";
@@ -21,6 +21,12 @@ export class LearningController {
   @Get("learning/home")
   home(@Req() request: SessionRequest) {
     return this.learning.home(request.principal.id);
+  }
+
+  @Get("learning/input-lexicon")
+  @Header("Cache-Control", "private, max-age=3600")
+  inputLexicon() {
+    return this.learning.inputLexicon();
   }
 
   @Get("review/queue")

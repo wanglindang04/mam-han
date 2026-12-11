@@ -16,26 +16,13 @@ import {
   VocabularyCard,
   StudyProvider,
   useStudy,
-  Method,
-  Practice,
-  CTA,
   Reveal,
   type IconName,
 } from "@/components";
+import { ColorAndTypeGallery, ComponentGallery, StickerGallery } from "./showcase/DesignGallery";
+import { AcademyBrand } from "@/features/learning/AcademyBrand";
 import { chapters, type Level } from "@/data/curriculum";
 import { vocabulary } from "@/data/vocabulary";
-const colors = [
-  ["Ink", "#34424c"],
-  ["Muted", "#657783"],
-  ["Jade", "#278b83"],
-  ["Jade dark", "#206f69"],
-  ["Mint", "#e6f3ef"],
-  ["Paper", "#fbfcfe"],
-  ["Peach", "#fae5d4"],
-  ["Terracotta", "#b95639"],
-  ["Border", "#e2e9ee"],
-  ["White", "#ffffff"],
-];
 const icons: IconName[] = [
   "leaf",
   "sound",
@@ -62,19 +49,14 @@ function ShowcaseContent() {
   return (
     <>
       <header className="container pt-7 flex items-center justify-between gap-4">
-        <Link className="brand" to="/">
-          <span className="brand-symbol">
-            <Icon name="leaf" />
-          </span>
-          Mầm Hán
-        </Link>
+        <AcademyBrand />
         <Link className="text-link" to="/">
           Về trang chủ
         </Link>
       </header>
-      <main id="main" className="container">
+      <main id="main" className="container showcase-v2">
         <div className="showcase-intro">
-          <p className="eyebrow">MẦM HÁN · COMPONENT LIBRARY</p>
+          <p className="eyebrow">MẦM HÁN · DESIGN SYSTEM V2.1</p>
           <h1>Những mảnh ghép nhỏ.</h1>
           <p>
             Đồ họa nguyên bản, tương tác có chủ đích. Một không gian để thử từng
@@ -84,9 +66,9 @@ function ShowcaseContent() {
             {[
               ["tokens", "Design tokens"],
               ["controls", "Controls"],
+              ["components", "Bề mặt & spot"],
               ["graphics", "Đồ họa"],
               ["learning", "Học tập"],
-              ["compositions", "Compositions"],
             ].map(([id, label]) => (
               <a key={id} href={`#${id}`}>
                 {label}
@@ -96,28 +78,8 @@ function ShowcaseContent() {
         </div>
         <section id="tokens" className="showcase-section">
           <h2>Màu sắc & typography</h2>
-          <p>CSS tokens dùng chung cho Tailwind và stylesheet component.</p>
-          <div className="token-grid">
-            {colors.map(([name, hex]) => (
-              <div className="token-swatch" key={name}>
-                <div style={{ background: hex }} />
-                {name}
-                <code>{hex}</code>
-              </div>
-            ))}
-          </div>
-          <div className="showcase-row">
-            <span className="text-4xl font-bold tracking-tight">
-              Mỗi ngày một chút.
-            </span>
-            <span className="text-4xl font-hanzi" lang="zh-CN">
-              每天进步一点点
-            </span>
-          </div>
-          <p>
-            Body 16px · font hệ thống · chữ Hán có font stack riêng · không phụ
-            thuộc font CDN.
-          </p>
+          <p>Design System V2 · nền sáng lạnh, màu riêng cho từng vùng đất.</p>
+          <ColorAndTypeGallery />
           <SectionHeading
             eyebrow="SECTION HEADING"
             title="Học để hiểu, nhớ để dùng."
@@ -193,8 +155,16 @@ function ShowcaseContent() {
             <ProgressBar value={progress} label="Tiến độ minh họa" />
           </div>
         </section>
+        <section id="components" className="showcase-section">
+          <h2>Tag, bề mặt, spot và trạng thái</h2>
+          <p>Những khối dựng sẵn của hệ thiết kế V2.1: nút đặc, thẻ nổi, tile tô màu, tranh spot, khung giọt nước, tiến độ và phản hồi.</p>
+          <ComponentGallery />
+        </section>
         <section id="graphics" className="showcase-section">
           <h2>Đồ họa nguyên bản</h2>
+          <h3 className="gallery-subtitle">Tiểu Hổ · 9 sticker</h3>
+          <StickerGallery />
+          <h3 className="gallery-subtitle">Tranh vùng đất</h3>
           <p>
             Tranh cho từng vùng học, linh vật tiểu hổ và SVG. Tài nguyên tạo
             riêng cho dự án; không ảnh lấy từ MaruMori.
@@ -267,18 +237,7 @@ function ShowcaseContent() {
             </div>
           </div>
         </section>
-        <section id="compositions" className="showcase-section">
-          <h2>Kết hợp thành giao diện</h2>
-          <p>
-            Method, Practice và CTA dùng cùng component với trang chính. Header,
-            Hero, Journey và Footer được kiểm tra trong ngữ cảnh đầy đủ tại
-            trang chủ.
-          </p>
-          <Method />
-          <Practice />
-          <CTA />
-        </section>
-      </main>
+        </main>
       <footer className="container pb-8 text-center text-xs text-muted">
         Mầm Hán · Thư viện React component · React / Vite / TypeScript /
         Tailwind / Motion

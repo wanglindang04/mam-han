@@ -1,20 +1,57 @@
-@theme {
-  --color-ink: #34424c;
-  --color-muted: #657783;
-  --color-jade: #278b83;
-  --color-jade-dark: #206f69;
-  --color-mint: #e6f3ef;
-  --color-paper: #fbfcfe;
-  --color-peach: #fae5d4;
-  --color-terracotta: #b95639;
-  --color-line: #e2e9ee;
+/* Design System V2 — "Đảo phiêu lưu". Xem docs/DESIGN_SYSTEM_V2.md */
+@theme static {
+  /* #region Màu nền và chữ */
+  --color-paper: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-ink: #2f3a45;
+  --color-muted: #7d8896;
+  --color-faint: #a9b3c1;
+  --color-line: #e4e9f0;
+  /* #endregion */
+
+  /* #region Màu hành động */
+  --color-primary: #2f80ed;
+  --color-primary-2: #5aa9f0;
+  --color-primary-dark: #1f66c9;
+  --color-primary-soft: #e8f2fe;
+  /* #endregion */
+
+  /* #region Màu vùng đất và trạng thái */
+  --color-sun: #ffb938;
+  --color-sun-soft: #fff4dc;
+  --color-leaf: #3fbf7f;
+  --color-leaf-soft: #e3f7ec;
+  --color-sea: #22b5b0;
+  --color-sea-soft: #def6f5;
+  --color-plum: #8b6cf0;
+  --color-plum-soft: #eee9fe;
+  --color-coral: #ff6b5e;
+  --color-coral-soft: #ffe9e6;
+  --color-rose: #f06292;
+  --color-rose-soft: #fde7ef;
+  /* #endregion */
+
+  /* #region Tên cũ — trỏ sang màu mới để màn hình cũ đổi theo. Code mới dùng tên ở trên. */
+  --color-jade: #2f80ed;
+  --color-jade-dark: #1f66c9;
+  --color-mint: #e8f2fe;
+  --color-peach: #fff4dc;
+  --color-terracotta: #ff6b5e;
+  /* #endregion */
+
+  /* #region Chữ */
   --font-sans: "Nunito Variable", "Segoe UI", sans-serif;
-  --font-hanzi: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
-  --radius-control: 0.75rem;
-  --radius-card: 1.5rem;
-  --radius-panel: 2rem;
-  --shadow-card: 0 12px 36px #193d350a;
-  --shadow-float: 0 12px 28px #193d3510;
+  --font-display: "M PLUS Rounded 1c", "Nunito Variable", "Segoe UI", sans-serif;
+  --font-hanzi: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  /* #endregion */
+
+  /* #region Hình khối */
+  --radius-control: 0.7rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
+  --shadow-card: 0 8px 24px rgb(31 56 92 / 0.08);
+  --shadow-float: 0 16px 40px rgb(31 56 92 / 0.14);
+  /* #endregion */
 }
 :root {
   --space-1: 0.25rem;
@@ -30,4 +67,6 @@
   --motion-fast: 160ms;
   --motion-normal: 240ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --blob-shape: 62% 38% 55% 45% / 48% 58% 42% 52%;
+  --blob-shape-alt: 42% 58% 38% 62% / 55% 42% 58% 45%;
 }

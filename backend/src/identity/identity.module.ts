@@ -7,13 +7,14 @@ import { LearnerProfileService } from "./learner-profile.service";
 import { AccountMailService } from "./account-mail.service";
 import { AccountSecurityService } from "./account-security.service";
 import { MfaService } from "./mfa.service";
+import { RuntimeSettingsModule } from '../settings/runtime-settings.module';
 import {
   AccountSecurityController,
   RecoveryController,
 } from "./security.controller";
 
 @Module({
-  imports: [DatabaseModule, TrialModule],
+  imports: [DatabaseModule, TrialModule,RuntimeSettingsModule],
   controllers: [
     AuthController,
     ProfileController,

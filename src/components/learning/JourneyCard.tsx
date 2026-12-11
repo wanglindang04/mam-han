@@ -1,3 +1,4 @@
+import { PaintedIcon } from "@/components/art/PaintedIcon";
 import type { Chapter } from "@/data/curriculum";
 import { PaintedScene } from "../art/PaintedScene";
 import { Icon } from "../ui/Icon";
@@ -22,11 +23,11 @@ export function JourneyCard({
         <p>{chapter.description}</p>
         <div className="journey-meta">
           <span>
-            <Icon name="book" size={16} />
+            <PaintedIcon name="lesson" size={20} />
             {chapter.lessons} bài học mẫu
           </span>
           <span>
-            <Icon name="clock" size={16} />
+            <PaintedIcon name="time" size={20} />
             {chapter.minutes} phút / bài
           </span>
         </div>

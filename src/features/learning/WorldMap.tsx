@@ -1,86 +1,188 @@
-import { useMemo, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { PaintedIcon } from "@/components/art/PaintedIcon";
+import { layoutJourney, type JourneyLayout } from "./journey-path";
 import { useLearner } from "./learner-context";
 import type { LessonSummary } from "./types";
-import { useMapViewport } from "./useMapViewport";
-import { WorldRouteLayer } from "./WorldRouteLayer";
-import { WorldScenery } from "./WorldScenery";
-import layout from "./world-map-layout.json";
 
-export function WorldMap({ lessons, selectedId, onSelect }: {
+// #region Ảnh node theo trạng thái
+const platformByState: Record<LessonSummary["state"], string> = {
+  available: "node-open",
+  inProgress: "node-open",
+  completed: "node-done",
+  locked: "node-locked",
+};
+
+function isCurrent(lesson: LessonSummary) {
+  return lesson.state === "inProgress" || lesson.state === "available";
+}
+// #endregion
+
+// #region Lớp tranh nền: các khúc bản đồ vẽ liền + bãi dừng còn trống
+function JourneyTiles({ layout }: { layout: JourneyLayout }) {
+  return (
+    <>
+      {layout.tiles.map((tile, order) => (
+        <img
+          key={tile.key}
+          className="journey-tile"
+          data-mirrored={tile.mirrored || undefined}
+          src={`/art/world/${tile.chunk}.webp`}
+          alt=""
+          draggable={false}
+          loading={order < 2 ? "eager" : "lazy"}
+          decoding="async"
+          style={{ left: tile.left, top: tile.top, width: tile.width, height: tile.height, "--seam": `${tile.overlap}px` } as CSSProperties}
+        />
+      ))}
+      {layout.emptySlots.map((slot) => (
+        <img
+          key={slot.key}
+          className="journey-slot"
+          src="/art/world/node-locked.webp"
+          alt=""
+          draggable={false}
+          style={{ left: slot.x, top: slot.y }}
+        />
+      ))}
+    </>
+  );
+}
+// #endregion
+
+// #region Tiền cảnh: cành đào trôi chậm hơn bản đồ (parallax)
+function JourneyForeground({ scroll }: { scroll: number }) {
+  return (
+    <div className="journey-foreground" aria-hidden="true" style={{ "--journey-scroll": scroll } as CSSProperties}>
+      <img className="journey-foreground__branch" src="/art/world/fg-branch.webp" alt="" />
+    </div>
+  );
+}
+// #endregion
+
+export function WorldMap({
+  lessons,
+  selectedId,
+  onSelect,
+}: {
   lessons: LessonSummary[];
   selectedId: string | undefined;
   onSelect: (id: string) => void;
 }) {
   const { copy } = useLearner();
-  const { pins, routes } = useMemo(() => {
-    const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
-    const pins = layout.pins.flatMap((pin) => {
-      const lesson = byId.get(pin.lessonId);
-      return lesson ? [{ ...pin, lesson }] : [];
-    });
-    const points = new Map(pins.map((pin) => [pin.lessonId, pin]));
-    const routes = layout.routes.flatMap(({ from, to, control1, control2 }) => {
-      const start = points.get(from);
-      const end = points.get(to);
-      return start && end ? [{ from: start, to: end, control1, control2, locked: end.lesson.state === "locked" }] : [];
-    });
-    return { pins, routes };
-  }, [lessons]);
-  const selectedPoint = pins.find((pin) => pin.lessonId === selectedId) ?? layout.overview;
-  const wide = window.matchMedia("(min-width: 60rem)").matches;
-  const map = useMapViewport(wide ? layout.overview : selectedPoint);
-  const { width, height } = layout.size;
+  const viewport = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  const [scroll, setScroll] = useState(0);
+  const layout = useMemo(() => (width ? layoutJourney(lessons, width) : undefined), [lessons, width]);
+  const currentStop = layout?.stops.find(({ lesson }) => isCurrent(lesson)) ?? layout?.stops[0];
+  const selectedStop = layout?.stops.find(({ lesson }) => lesson.id === selectedId) ?? currentStop;
+
+  // Bề ngang khung nhìn quyết định cỡ khúc tranh.
+  useLayoutEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  function scrollToStop(stop = selectedStop, behavior: ScrollBehavior = "smooth") {
+    const element = viewport.current;
+    if (!element || !stop) return;
+    element.scrollTo({ top: stop.y - element.clientHeight / 2, behavior });
+  }
+
+  // Mở bản đồ tại trạm đang học.
+  const scrolledOnce = useRef(false);
+  useLayoutEffect(() => {
+    if (!layout || scrolledOnce.current) return;
+    scrolledOnce.current = true;
+    scrollToStop(currentStop, "instant");
+  });
+
+  // Vị trí cuộn cho lớp tiền cảnh, gom theo khung hình.
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setScroll(element.scrollTop));
+    };
+    element.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      element.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
     <div className="world-map">
       <div
-        ref={map.viewport}
+        ref={viewport}
         className="world-map__viewport"
-        data-dragging={map.isDragging}
         tabIndex={0}
         role="region"
         aria-label={copy.mapViewport}
         aria-describedby="world-map-hint"
-        onPointerDown={map.beginDrag}
-        onPointerMove={map.moveDrag}
-        onPointerUp={map.endDrag}
-        onPointerCancel={map.endDrag}
-        onLostPointerCapture={map.endDrag}
       >
-        <div ref={map.scene} className="world-map__scene" style={{ "--world-zoom": map.zoom } as CSSProperties}>
-          <WorldScenery />
-          <WorldRouteLayer routes={routes} width={width} height={height} />
-          {pins.map(({ x, y, lesson }) => (
-            <button
-              key={lesson.id}
-              type="button"
-              className="world-pin"
-              data-state={lesson.state}
-              style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
-              aria-label={`${copy.selectStop(lesson.title)} · ${copy.lessonState[lesson.state]}`}
-              aria-pressed={lesson.id === selectedId}
-              aria-haspopup="dialog"
-              onClick={() => onSelect(lesson.id)}
-            >
-              <span className="world-pin__icon">
-                <Icon name={lesson.state === "completed" ? "check" : lesson.state === "locked" ? "lock" : "book"} size={23} />
-              </span>
-              <span className="world-pin__title" lang="vi">{lesson.title}</span>
-            </button>
-          ))}
-        </div>
+        {layout && (
+          <div
+            className="journey-scene"
+            style={{ height: layout.height, "--node-size": `${Math.round(layout.chunkWidth * 0.085)}px` } as CSSProperties}
+          >
+            <JourneyTiles layout={layout} />
+            {layout.stops.map(({ x, y, lesson }) => {
+              const current = isCurrent(lesson);
+              return (
+                <button
+                  key={lesson.id}
+                  type="button"
+                  className="world-pin"
+                  data-state={lesson.state}
+                  data-current={current || undefined}
+                  style={{ left: x, top: y }}
+                  aria-label={`${copy.selectStop(lesson.title)} · ${copy.lessonState[lesson.state]}`}
+                  aria-pressed={lesson.id === selectedId}
+                  aria-haspopup="dialog"
+                  onClick={() => onSelect(lesson.id)}
+                >
+                  {current && <img className="world-pin__glow" src="/art/world/node-glow.webp" alt="" />}
+                  <img className="world-pin__platform" src={`/art/world/${platformByState[lesson.state]}.webp`} alt="" />
+                  {lesson.state !== "locked" && (
+                    <span className="world-pin__icon">
+                      <PaintedIcon name={lesson.state === "completed" ? "done" : "lesson"} size={46} />
+                    </span>
+                  )}
+                  {current && (
+                    <img className="world-pin__guide" src="/art/stickers/tiger-map.webp" alt="" />
+                  )}
+                  <span className="world-pin__title" lang="vi">
+                    {lesson.title}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
-      <span className="world-map__place"><Icon name="mountain" size={19} />{copy.village}</span>
-      <span className="world-map__gesture" aria-hidden="true">{copy.swipeMap}</span>
-      <p id="world-map-hint" className="sr-only">{copy.mapHint}</p>
-      <div className="world-map__controls" role="group" aria-label={copy.mapControls}>
-        <button type="button" title={copy.zoomIn} aria-label={copy.zoomIn} disabled={!map.canZoomIn} onClick={() => map.zoomBy(1)}>+</button>
-        <button type="button" title={copy.zoomOut} aria-label={copy.zoomOut} disabled={!map.canZoomOut} onClick={() => map.zoomBy(-1)}>−</button>
-        <button type="button" title={copy.centerMap} aria-label={copy.centerMap} onClick={() => map.recenter(selectedPoint)}>
-          <Icon name="locate" size={19} />
-        </button>
-      </div>
+      <JourneyForeground scroll={scroll} />
+      <span className="world-map__place">
+        <PaintedIcon name="village" size={24} />
+        {copy.village}
+      </span>
+      <p id="world-map-hint" className="sr-only">
+        {copy.mapHint}
+      </p>
+      <button
+        type="button"
+        className="world-map__recenter"
+        title={copy.centerMap}
+        aria-label={copy.centerMap}
+        onClick={() => scrollToStop()}
+      >
+        <Icon name="locate" size={22} />
+      </button>
     </div>
   );
 }

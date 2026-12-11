@@ -1,0 +1,742 @@
+/*
+ * Landing "Đảo phiêu lưu" — sáng, tươi, nhiều màu vùng đất (Design System V2).
+ * Quy tắc nằm dưới .site-v2.landing-island để thắng adventure.css
+ * (file này được nạp trước nó trong bundle) và không lan ra trang khác.
+ */
+
+/* #region Nền trang */
+.site-v2.landing-island {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+.site-v2.landing-island :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.site-v2.landing-island .section-heading .eyebrow {
+  color: var(--color-primary);
+}
+.site-v2.landing-island .section-heading h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  letter-spacing: -0.01em;
+}
+.site-v2.landing-island .section-description {
+  color: var(--color-faint);
+  font-weight: 600;
+}
+/* #endregion */
+
+/* #region Header */
+.site-v2.landing-island .site-header {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 40;
+  padding-top: 0.75rem;
+}
+.site-v2.landing-island .nav-shell {
+  width: min(52rem, calc(100% - 2rem));
+  min-height: 4.4rem;
+  border: 0;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 10px 30px rgb(31 56 92 / 0.1);
+}
+.site-v2.landing-island .brand {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+}
+.site-v2.landing-island .nav-desktop a,
+.site-v2.landing-island .nav-account-link {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+.site-v2.landing-island .nav-desktop a:hover,
+.site-v2.landing-island .nav-account-link:hover,
+.site-v2.landing-island .nav-desktop a[aria-current="location"] {
+  color: var(--color-primary);
+  background: transparent;
+}
+.site-v2.landing-island .nav-actions > .button {
+  background: var(--color-primary);
+  border: 0;
+  color: white;
+  box-shadow: 0 3px 0 var(--color-primary-dark);
+}
+/* #endregion */
+
+/* #region Hero */
+.island-hero {
+  position: relative;
+  min-height: min(52rem, 100svh);
+  display: grid;
+  align-items: center;
+  margin-top: -5.2rem;
+  padding-top: 5.2rem;
+}
+.site-v2.landing-island .island-hero-art {
+  --blob-color: var(--color-primary-2);
+  position: absolute;
+  top: -2rem;
+  right: -3vw;
+  width: min(58vw, 56rem);
+  aspect-ratio: 1;
+}
+.site-v2.landing-island .island-hero-art > img {
+  border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%;
+  object-position: 100% 50%;
+}
+.site-v2.landing-island .island-hero-art::before {
+  border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%;
+  transform: translate(-16px, 14px) rotate(-3deg);
+}
+.hero-cloud {
+  position: absolute;
+  width: 7rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 1.6rem -0.9rem 0 0.2rem white, 3.4rem 0 0 -0.1rem white;
+  opacity: 0.95;
+  animation: cloud-drift 14s ease-in-out infinite alternate;
+}
+.cloud-a { left: 6%; top: 70%; }
+.cloud-b { left: 30%; top: 8%; transform: scale(0.7); animation-delay: -6s; }
+.island-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: 4rem 6rem;
+}
+.island-hero-copy {
+  max-width: 38rem;
+}
+.island-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+  color: var(--color-muted);
+  font-weight: 700;
+}
+.island-hero-kicker span {
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.45rem;
+  background: var(--color-coral);
+  color: white;
+  font-size: 0.95rem;
+}
+.island-hero h1 {
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+.island-hero-topic {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.72em;
+  color: var(--color-ink);
+}
+.typing-word {
+  color: var(--color-primary-2);
+  white-space: nowrap;
+}
+.typing-caret {
+  display: inline-block;
+  width: 0.12em;
+  height: 0.95em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  border-radius: 2px;
+  background: var(--color-primary-2);
+  animation: caret-blink 1s steps(1) infinite;
+}
+.island-hero .hero-actions,
+.final-cta .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+  margin-top: 2.2rem;
+}
+.site-v2.landing-island .hero-start {
+  min-height: 3.4rem;
+  padding-inline: 1.6rem;
+  font-size: 1.05rem;
+}
+.site-v2.landing-island .hero-explore {
+  color: var(--color-primary);
+  font-weight: 800;
+}
+.site-v2.landing-island .hero-explore:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.island-hero-signin {
+  margin-top: 1.4rem;
+  color: var(--color-faint);
+  font-weight: 700;
+}
+.island-hero-signin a {
+  color: var(--color-primary);
+}
+
+/* Chữ Hán bay quanh tranh: chip trắng, chạm để xem nghĩa */
+.hanzi-sky {
+  position: absolute;
+  z-index: 3;
+  top: 6rem;
+  right: 2vw;
+  width: min(52vw, 50rem);
+  height: min(42rem, 80%);
+  pointer-events: none;
+}
+.hanzi-lantern {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 0;
+  border-radius: 1.1rem;
+  background: white;
+  box-shadow: 0 12px 26px rgb(31 56 92 / 0.18);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: chip-float 6s ease-in-out infinite;
+}
+.hanzi-lantern:nth-child(5n + 1) { --chip: var(--color-coral); }
+.hanzi-lantern:nth-child(5n + 2) { --chip: var(--color-primary); }
+.hanzi-lantern:nth-child(5n + 3) { --chip: var(--color-leaf); }
+.hanzi-lantern:nth-child(5n + 4) { --chip: var(--color-plum); }
+.hanzi-lantern:nth-child(5n + 5) { --chip: var(--color-sun); }
+.hanzi-lantern-glyph {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--chip);
+}
+.hanzi-lantern-tip {
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  left: 50%;
+  white-space: nowrap;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.55rem;
+  background: var(--color-ink);
+  color: white;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition: opacity var(--motion-normal), transform var(--motion-normal) var(--ease-out);
+  pointer-events: none;
+}
+.hanzi-lantern-tip b {
+  color: var(--color-sun);
+}
+.hanzi-lantern:hover .hanzi-lantern-tip,
+.hanzi-lantern:focus-visible .hanzi-lantern-tip,
+.hanzi-lantern.is-open .hanzi-lantern-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.hanzi-lantern.is-open .hanzi-lantern-glyph {
+  color: white;
+}
+.hanzi-lantern.is-open {
+  animation-play-state: paused;
+  background: var(--chip);
+  box-shadow: 0 14px 30px rgb(31 56 92 / 0.22);
+}
+/* #endregion */
+
+/* #region Cách học — accordion kiểu số tròn */
+.site-v2.landing-island .discovery-method {
+  padding-block: 6rem 4rem;
+}
+.site-v2.landing-island .discovery-method-list {
+  max-width: 54rem;
+  margin: 2.5rem auto 0;
+}
+.site-v2.landing-island .discovery-detail {
+  border-bottom: 1px solid var(--color-line);
+}
+.site-v2.landing-island .discovery-detail summary {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--color-ink);
+}
+.site-v2.landing-island .discovery-detail .method-step {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #e9eef5;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.site-v2.landing-island .discovery-detail[open] .method-step {
+  background: var(--color-primary-2);
+  color: white;
+}
+.site-v2.landing-island .method-detail-text p {
+  color: var(--color-muted);
+}
+.site-v2.landing-island .method-detail-note {
+  color: var(--color-primary);
+  font-weight: 800;
+}
+.site-v2.landing-island .method-lesson-preview {
+  background: white;
+  border: 0;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-float);
+}
+.site-v2.landing-island .method-lesson-preview .preview-caption {
+  color: var(--color-faint);
+}
+.site-v2.landing-island .tone-example span:first-child,
+.site-v2.landing-island .hanzi-equation span,
+.site-v2.landing-island .mini-review span:first-child {
+  color: var(--color-ink);
+}
+.site-v2.landing-island .tone-example span:last-child {
+  color: var(--color-primary);
+}
+.site-v2.landing-island .tone-chart span:nth-child(1) path { stroke: var(--color-coral); }
+.site-v2.landing-island .tone-chart span:nth-child(2) path { stroke: var(--color-sun); }
+.site-v2.landing-island .tone-chart span:nth-child(3) path { stroke: var(--color-leaf); }
+.site-v2.landing-island .tone-chart span:nth-child(4) path { stroke: var(--color-primary); }
+/* #endregion */
+
+/* #region Banner bắt đầu */
+.start-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) 1.4fr;
+  min-height: 15rem;
+  margin-block: 2rem 4rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--color-primary-soft);
+}
+.start-banner-copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.9rem;
+  padding: 2rem 2.2rem;
+}
+.start-banner-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+.start-banner-title span {
+  display: block;
+  color: var(--color-primary);
+}
+.start-banner-note {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+.start-banner-art {
+  position: absolute;
+  inset: 0 0 0 28%;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+  clip-path: path("M60 0 C10 60 70 120 20 180 C-10 230 40 300 40 400 L2000 400 L2000 0 Z");
+}
+/* #endregion */
+
+/* #region Hành trình — tranh trong khung giọt nước */
+.site-v2.landing-island .realm-section {
+  padding-block: 5rem;
+  background: transparent;
+}
+.site-v2.landing-island .realm-section .section-heading h2 {
+  color: var(--color-ink);
+}
+.site-v2.landing-island .level-picker {
+  background: white;
+  border: 0;
+  box-shadow: var(--shadow-raised);
+}
+.site-v2.landing-island .level-option span {
+  color: var(--color-muted);
+  font-weight: 800;
+}
+.site-v2.landing-island .level-option.is-selected span,
+.site-v2.landing-island .level-option:has(input:checked) span {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: 0 3px 0 var(--color-primary-dark);
+}
+.site-v2.landing-island .level-description {
+  color: var(--color-faint);
+  font-weight: 700;
+}
+.site-v2.landing-island .realm-row {
+  align-items: center;
+}
+.site-v2.landing-island .realm-valley { --realm: var(--color-leaf); }
+.site-v2.landing-island .realm-river { --realm: var(--color-sea); }
+.site-v2.landing-island .realm-mountain { --realm: var(--color-plum); }
+.site-v2.landing-island .realm-picture {
+  --blob-color: var(--realm);
+  width: min(100%, 27rem);
+  justify-self: center;
+}
+.site-v2.landing-island .realm-picture .painted-scene {
+  aspect-ratio: 1;
+  border: 0;
+  outline: 0;
+}
+.site-v2.landing-island .realm-reversed .realm-picture .painted-scene {
+  border-radius: var(--blob-shape-alt);
+}
+.site-v2.landing-island .realm-picture .painted-scene img {
+  transition: transform 1.2s var(--ease-out);
+}
+.site-v2.landing-island .realm-row:hover .painted-scene img {
+  transform: scale(1.05);
+}
+.site-v2.landing-island .realm-seal {
+  right: 8%;
+  bottom: 8%;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.8rem;
+  background: var(--realm);
+  color: white;
+  font-size: 1.4rem;
+  box-shadow: 0 0 0 4px white, var(--shadow-card);
+}
+.site-v2.landing-island .realm-tag {
+  --tag-color: var(--realm);
+}
+.site-v2.landing-island .realm-copy h3 {
+  margin-top: 0.8rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+}
+.site-v2.landing-island .realm-subtitle {
+  margin-top: 0.2rem;
+  color: var(--color-faint);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.site-v2.landing-island .realm-subtitle span {
+  color: var(--realm);
+}
+.site-v2.landing-island .realm-story {
+  margin-top: 0.9rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+.site-v2.landing-island .realm-meta {
+  color: var(--color-faint);
+  font-weight: 700;
+}
+/* #endregion */
+
+/* #region Động lực mỗi ngày — một khối chính + hai dòng phụ */
+.loop-section {
+  padding-block: 5rem;
+}
+.loop-intro {
+  max-width: 34rem;
+}
+.loop-intro h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  line-height: 1.2;
+}
+.loop-intro > p:last-child {
+  margin-top: 0.8rem;
+  color: var(--color-muted);
+  font-weight: 600;
+  line-height: 1.7;
+}
+.loop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-top: 2.5rem;
+}
+.loop-streak-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-panel);
+  overflow: visible;
+}
+.loop-streak-card h3 {
+  margin-top: 0.4rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.2;
+}
+.loop-streak-copy > p:not(.tile-label) {
+  margin-top: 0.6rem;
+  max-width: 24rem;
+  color: #6b5a3a;
+  line-height: 1.6;
+}
+.loop-streak-sticker {
+  margin: -5rem -1.5rem -1rem 0;
+}
+.loop-streak-sticker::before {
+  display: none;
+}
+.loop-streak {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+.loop-streak span {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+.loop-streak i {
+  width: 1.9rem;
+  height: 2.3rem;
+  border-radius: 46% 46% 40% 40% / 50% 50% 44% 44%;
+  background: rgb(163 106 0 / 0.14);
+}
+.loop-streak .is-lit i {
+  background: radial-gradient(circle at 50% 40%, #fff3c4, var(--color-sun) 55%, #ff8a3d);
+  box-shadow: 0 0 14px rgb(255 185 56 / 0.55);
+}
+.loop-streak small {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #a36a00;
+}
+.loop-rows {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  list-style: none;
+}
+.loop-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  padding-block: 1.4rem;
+}
+.loop-row + .loop-row {
+  border-top: 1px solid var(--color-line);
+}
+.loop-row h3 {
+  font-size: 1.2rem;
+}
+.loop-row p {
+  margin-top: 0.35rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+.loop-seals {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+.loop-seals span {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.5rem;
+  background: #eef2f7;
+  color: var(--color-faint);
+  font-size: 1.1rem;
+}
+.loop-seals .is-earned {
+  background: #e0483b;
+  color: white;
+  transform: rotate(-5deg);
+}
+.site-v2.landing-island .loop-review {
+  margin-top: 0.7rem;
+  color: var(--color-plum);
+  font-weight: 800;
+}
+.loop-review b {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+/* #endregion */
+
+/* #region Góc luyện tập */
+.site-v2.landing-island .practice-section {
+  background: linear-gradient(180deg, transparent, var(--color-primary-soft) 20%, var(--color-primary-soft) 80%, transparent);
+}
+.site-v2.landing-island .practice-copy h2 {
+  color: var(--color-ink);
+}
+.site-v2.landing-island .practice-demo {
+  background: white;
+  border: 0;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-float);
+}
+/* Thẻ từ là vùng lõm trong khối luyện tập, không phải thẻ lồng thẻ. */
+.site-v2.landing-island .vocabulary-card {
+  background: var(--color-paper);
+  border: 0;
+  box-shadow: inset 0 2px 6px rgb(31 56 92 / 0.06);
+}
+.site-v2.landing-island .vocabulary-hanzi {
+  color: var(--color-ink);
+}
+.site-v2.landing-island .vocabulary-pinyin {
+  color: var(--color-primary);
+  font-weight: 800;
+}
+/* #endregion */
+
+/* #region Lời mời cuối trang */
+.final-cta {
+  display: grid;
+  justify-items: center;
+  padding-block: 5rem 6rem;
+  text-align: center;
+}
+.final-cta-sticker {
+  margin-bottom: 0.5rem;
+}
+.final-cta h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.final-cta-note {
+  margin-top: 0.6rem;
+  color: var(--color-faint);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.final-cta .hero-actions {
+  justify-content: center;
+}
+/* #endregion */
+
+/* #region Footer */
+.site-v2.landing-island .site-footer {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 3.5rem max(1.25rem, calc((100% - var(--container)) / 2)) 2rem;
+  border-radius: 2.5rem 2.5rem 0 0;
+  background: var(--color-ink);
+  color: rgb(255 255 255 / 0.7);
+}
+.site-v2.landing-island .site-footer :is(a, .brand) {
+  color: white;
+}
+.site-v2.landing-island .site-footer a:hover {
+  color: var(--color-sun);
+}
+.site-v2.landing-island .footer-bottom {
+  border-color: rgb(255 255 255 / 0.12);
+  color: rgb(255 255 255 / 0.5);
+}
+/* #endregion */
+
+/* #region Keyframes */
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+@keyframes cloud-drift {
+  from { translate: 0 0; }
+  to { translate: 40px 0; }
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+/* #endregion */
+
+/* #region Responsive */
+@media (max-width: 980px) {
+  .loop-layout {
+    grid-template-columns: 1fr;
+  }
+  .start-banner {
+    grid-template-columns: 1fr;
+  }
+  .start-banner-art {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 12rem;
+    clip-path: none;
+  }
+}
+@media (max-width: 900px) {
+  .island-hero {
+    display: block;
+    min-height: 0;
+  }
+  .site-v2.landing-island .island-hero-art {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(100%, 34rem);
+    margin: 1.5rem auto 0;
+  }
+  .hanzi-sky {
+    top: 7rem;
+    left: 50%;
+    right: auto;
+    width: min(100%, 34rem);
+    height: min(90vw, 30rem);
+    transform: translateX(-50%);
+  }
+  .island-hero-inner {
+    padding-block: 2rem 3rem;
+  }
+}
+@media (max-width: 600px) {
+  .loop-streak-card {
+    grid-template-columns: 1fr;
+  }
+  .loop-streak-sticker {
+    position: absolute;
+    right: 0.5rem;
+    top: -3.5rem;
+    margin: 0;
+    --sticker-size: 7rem !important;
+  }
+}
+@media (max-width: 760px) {
+  .hanzi-lantern {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+  .hanzi-lantern-glyph {
+    font-size: 1.6rem;
+  }
+  .start-banner-copy {
+    padding: 1.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-v2.landing-island *,
+  .site-v2.landing-island *::before,
+  .site-v2.landing-island *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* #endregion */

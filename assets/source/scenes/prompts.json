@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "mode": "built-in image_gen",
+  "references": [
+    "D:/hsk/public/art/landing/tiger-wave.webp",
+    "D:/hsk/public/art/painted/hero-tiger.webp"
+  ],
+  "outputs": [
+    {
+      "folder": "scenes",
+      "filename": "hero-day.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Primary request: Landscape 3:2, EXACTLY 1536x1024 pixels. Bright sunny daytime fantasy world of small floating islands in a clear sky-blue sky with fluffy white clouds. Each island has its own color zone: sunny yellow-green bamboo valley island with a little red pavilion, turquoise river island with an arched stone bridge, lush forest island with a pagoda, violet mountain island with a waterfall. A path of floating stepping stones links the islands. Tiểu Hổ stands on the nearest island in the lower RIGHT, waving towards the viewer. Keep LEFT 40% lighter and calmer, mostly sky and soft clouds, for a future headline; do not draw text. Palette: sky blue #5aa9f0, sunny yellow #ffc845, leaf green #5cc178, turquoise #2fb7b0, violet #8b6cf0, coral red accents #ff6b5e.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-5d51c8f1-0324-4f06-98b6-8f1b35af5254.png",
+      "fidelity_note": "Reference mascot waves at lower right; four colored island zones and stepping stones, calm sky at left.",
+      "pixel_size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "folder": "scenes",
+      "filename": "cta-banner.png",
+      "date": "2026-12-11",
+      "prompt": "Use case: illustration-story. Original Mầm Hán illustration. Input images are CHARACTER REFERENCES ONLY: preserve Tiểu Hổ's identical face and cub proportions in both references: golden-orange fur, dark chocolate stripes including three small forehead stripes, short ROUND ears with dark backs, cream muzzle and cheeks, small dark triangular nose, kind brown eyes, short rounded paws, striped tail, rust-red scarf and moss-green satchel. Preserve exact outfit and colors. NEW ART DIRECTION: brighter and more saturated than the references, polished stylized digital painting like a premium cozy mobile adventure game, clean readable shapes, soft painterly texture, cheerful daylight colors. Not photorealistic, not plastic 3D. No text, letters, numbers, logos, watermarks or typographic symbols anywhere. Books and paper blank except explicitly requested drawing/ink stroke. Primary request: Wide landscape 2:1, EXACTLY 1536x768 pixels. Tiểu Hổ on a little wooden boat sailing on a bright turquoise sea between small islands with a lighthouse-like pagoda, seagull-like birds, sunny. Tiger and boat on the RIGHT. Keep left 45% plain bright sky/sea for future text; draw no text. Same bright saturated sunny colors as hero: sky blue #5aa9f0, sunny yellow #ffc845, leaf green #5cc178, turquoise #2fb7b0, violet #8b6cf0, coral red accents #ff6b5e.",
+      "generated_source": "C:\\Users\\ADMIN\\.codex\\generated_images\\01a26319-b676-7b20-8843-52aee981b275\\exec-d2f8b23a-4a22-47ec-b3ac-6029e899b86d.png",
+      "fidelity_note": "Reference mascot rides wooden boat at right; turquoise sea, pagoda beacon and birds, open left sky/sea.",
+      "pixel_size": [
+        1774,
+        887
+      ]
+    }
+  ],
+  "notes": "Raw generated PNGs preserved. Hero meets requested dimensions; banner is 1774x887 instead of 1536x768. Both have requested composition and no visible writing."
+}

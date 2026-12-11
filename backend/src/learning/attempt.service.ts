@@ -19,7 +19,7 @@ export class AttemptService {
         (l.prerequisite_id IS NULL OR COALESCE(p.passed, false)) AS available
       FROM mam_han.lessons l
       LEFT JOIN mam_han.lesson_progress p ON p.lesson_id = l.prerequisite_id AND p.user_id = $1
-      WHERE l.id = $2 AND NOT l.guest_trial
+      WHERE l.id = $2 AND NOT l.guest_trial AND (l.retired_at IS NULL OR EXISTS(SELECT 1 FROM mam_han.attempts a WHERE a.user_id=$1 AND a.lesson_id=l.id AND a.submitted_at IS NULL))
     `, [userId, lessonId]);
     if (!lesson) throw new NotFoundException("Lesson not found.");
     if (!lesson.available) {
@@ -38,10 +38,11 @@ export class AttemptService {
       lessonId: string; lessonVersion: number; title: string; shuffleSeed: string; submittedAt: Date | null;
     }>(`
       SELECT a.lesson_id AS "lessonId", a.lesson_version AS "lessonVersion", a.submitted_at AS "submittedAt",
-        a.shuffle_seed AS "shuffleSeed", l.title, ${exerciseColumns}, x.value, x.correct,
+        a.shuffle_seed AS "shuffleSeed", COALESCE(v.title,l.title) AS title, ${exerciseColumns}, x.value, x.correct,
         CASE WHEN x.exercise_id IS NOT NULL THEN e.private_rubric->>'feedback' END AS feedback
       FROM mam_han.attempts a
       JOIN mam_han.lessons l ON l.id = a.lesson_id
+      JOIN mam_han.lesson_versions v ON(v.lesson_id,v.version)=(a.lesson_id,a.lesson_version)
       JOIN mam_han.exercises e ON (e.lesson_id, e.lesson_version) = (a.lesson_id, a.lesson_version)
       LEFT JOIN mam_han.answers x ON x.attempt_id = a.id AND x.exercise_id = e.id
       WHERE a.id = $1 AND a.user_id = $2 ORDER BY e.position

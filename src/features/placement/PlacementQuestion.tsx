@@ -32,7 +32,7 @@ export function PlacementQuestion({
   }
   return (
     <form
-      className="academy-panel academy-form academy-question"
+      className="academy-form academy-question raised"
       onSubmit={submit}
     >
       <h2 ref={heading} tabIndex={-1} lang="vi">

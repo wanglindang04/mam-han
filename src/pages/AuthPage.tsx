@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Sticker } from "@/components/art/Sticker";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { FormInput } from "@/components/ui/FormInput";
@@ -52,6 +53,16 @@ export default function AuthPage({ register = false }: { register?: boolean }) {
       </header>
       <main id="main" className="academy-auth-main">
         <section className="academy-panel academy-auth-panel">
+          <Sticker
+            pose={register ? "map" : "wave"}
+            tint={register ? "sun" : "primary"}
+            size="6.5rem"
+            bob
+            className="auth-greeting"
+          />
+          <p className="auth-kicker">
+            {register ? "Bắt đầu hành trình nào!" : "Chào mừng trở lại!"}
+          </p>
           <h1>{title}</h1>
           <form className="academy-form" onSubmit={submit}>
             {register && (
@@ -136,7 +147,7 @@ export default function AuthPage({ register = false }: { register?: boolean }) {
           </p>
         </section>
         <div
-          className={`academy-side-art ${register ? "academy-register-art" : "academy-login-art"}`}
+          className={`academy-side-art auth-art ${register ? "academy-register-art auth-art-sun" : "academy-login-art"}`}
           aria-hidden="true"
         />
       </main>

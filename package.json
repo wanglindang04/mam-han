@@ -12,20 +12,21 @@
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/m-plus-rounded-1c": "^5.3.1",
     "motion": "15.0.2",
-    "react-router-dom": "7.18.7",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
-    "@vitejs/plugin-react": "6.3.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "tailwindcss": "4.3.5",
-    "vite": "8.4.2",
+    "@vitejs/plugin-react": "6.3.1",
     "sharp": "0.35.6",
-    "typescript": "^5.9.0"
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.0",
+    "vite": "8.4.2"
   }
 }

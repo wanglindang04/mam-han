@@ -1,3 +1,4 @@
+import { PaintedIcon } from "@/components/art/PaintedIcon";
 import type { Vocabulary } from "@/data/vocabulary";
 import { Icon } from "../ui/Icon";
 export function VocabularyCard({
@@ -20,7 +21,7 @@ export function VocabularyCard({
     >
       <span className="vocabulary-top">
         <span>HSK {word.level} · TỪ VỰNG</span>
-        <Icon name="cards" size={18} />
+        <PaintedIcon name="review" size={22} />
       </span>
       <span className="vocabulary-hanzi" lang="zh-CN">
         {word.hanzi}
