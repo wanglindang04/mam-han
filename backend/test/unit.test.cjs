@@ -1,11 +1,83 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { grade, normalizePinyin, scoreAttempt, shuffleOptions } = require("../dist/learning/grading.js");
-const { hashPassword, verifyPassword } = require("../dist/identity/credentials.js");
+const {
+  grade,
+  normalizePinyin,
+  scoreAttempt,
+  shuffleOptions,
+} = require("../dist/learning/grading.js");
+const {
+  hashPassword,
+  verifyPassword,
+} = require("../dist/identity/credentials.js");
+const {
+  encryptSecret,
+  decryptSecret,
+} = require("../dist/identity/security-crypto.js");
+const {
+  placementBank,
+  nextPlacementQuestion,
+  placementResult,
+} = require("../dist/placement/placement-bank.js");
+
+test("MFA encryption authenticates ciphertext and uses a fresh IV", () => {
+  process.env.AUTH_ENCRYPTION_KEY = Buffer.alloc(32, 17).toString("base64");
+  const encrypted = encryptSecret("a private MFA seed");
+  assert.equal(decryptSecret(encrypted), "a private MFA seed");
+  assert.notEqual(encrypted, encryptSecret("a private MFA seed"));
+  const parts = encrypted.split(".");
+  parts[2] = Buffer.alloc(18, 9).toString("base64url");
+  assert.throws(() => decryptSecret(parts.join(".")));
+});
+
+test("Placement branches within each skill and never repeats an answered question", () => {
+  const answers = [
+    {
+      questionId: "p1",
+      skill: "pinyin",
+      difficulty: 1,
+      correct: true,
+      value: "ni3",
+    },
+    {
+      questionId: "r1",
+      skill: "recognition",
+      difficulty: 1,
+      correct: false,
+      value: "b",
+    },
+    {
+      questionId: "m1",
+      skill: "meaning",
+      difficulty: 1,
+      correct: true,
+      value: "a",
+    },
+    {
+      questionId: "g1",
+      skill: "grammar",
+      difficulty: 1,
+      correct: true,
+      value: "a",
+    },
+  ];
+  const next = nextPlacementQuestion(placementBank, answers);
+  assert.equal(next.skill, "pinyin");
+  assert.equal(next.difficulty, 2);
+  assert.notEqual(next.id, "p1");
+  const result = placementResult(answers);
+  assert.equal(result.confidence, "limited");
+  assert.equal(result.skills.recognition.correct, 0);
+});
 
 test("AC16 — Pinyin respects tone and accepts marks, numbers and Unicode variants", () => {
   const exercise = { type: "pinyin", schemaVersion: 1, expected: "xuéxí" };
-  for (const value of ["xue2 xi2", "XUÉ XÍ", "xue2xi2", "xuéxí".normalize("NFD")]) {
+  for (const value of [
+    "xue2 xi2",
+    "XUÉ XÍ",
+    "xue2xi2",
+    "xuéxí".normalize("NFD"),
+  ]) {
     assert.equal(grade(exercise, value), true, value);
   }
   for (const value of ["xue1 xi2", "xue xi", "xue2 xi3", "xue2 xi20"]) {
@@ -16,9 +88,21 @@ test("AC16 — Pinyin respects tone and accepts marks, numbers and Unicode varia
 });
 
 test("AC10–11 — passing threshold and perfect-score bonus use server policy", () => {
-  assert.deepEqual(scoreAttempt(80, 100, 80), { score: 80, passed: true, firstPassXp: 30 });
-  assert.deepEqual(scoreAttempt(79, 100, 80), { score: 79, passed: false, firstPassXp: 30 });
-  assert.deepEqual(scoreAttempt(19, 20, 80), { score: 95, passed: true, firstPassXp: 40 });
+  assert.deepEqual(scoreAttempt(80, 100, 80), {
+    score: 80,
+    passed: true,
+    firstPassXp: 30,
+  });
+  assert.deepEqual(scoreAttempt(79, 100, 80), {
+    score: 79,
+    passed: false,
+    firstPassXp: 30,
+  });
+  assert.deepEqual(scoreAttempt(19, 20, 80), {
+    score: 95,
+    passed: true,
+    firstPassXp: 40,
+  });
 });
 
 test("AC13 — option shuffle is reproducible and preserves option IDs", () => {

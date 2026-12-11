@@ -47,6 +47,7 @@ async (page) => {
   await page.getByLabel("Tên hiển thị").fill("Khách QA");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Mật khẩu").fill("qa guest temporary passphrase 123");
+  await page.getByRole("checkbox", { name: /Tôi đồng ý lưu dữ liệu/ }).check();
   await button("Tạo tài khoản").click();
   await heading("Mục tiêu học").waitFor();
   await page.getByRole("link", { name: "Để sau", exact: true }).click();

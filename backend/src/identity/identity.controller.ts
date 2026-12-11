@@ -1,13 +1,33 @@
-import { Body, Controller, Get, HttpCode, Patch, Post, Put, Req, Res } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Patch,
+  Post,
+  Put,
+  Req,
+  Res,
+} from "@nestjs/common";
 import { ApiCookieAuth, ApiTags } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
 import type { Request, Response } from "express";
 import { getTrialToken } from "../trial/trial-cookie";
-import { PublicRoute } from "./access.guard";
-import { LearningProfileDto, LoginDto, PreferencesDto, RegisterDto } from "./identity.dto";
+import { AccountSetupRoute, PublicRoute } from "./access.guard";
+import {
+  LearningProfileDto,
+  LoginDto,
+  PreferencesDto,
+  RegisterDto,
+} from "./identity.dto";
 import { IdentityService } from "./identity.service";
 import { LearnerProfileService } from "./learner-profile.service";
-import { clearSessionCookie, getSessionToken, setSessionCookie, type SessionRequest } from "./session";
+import {
+  clearSessionCookie,
+  getSessionToken,
+  setSessionCookie,
+  type SessionRequest,
+} from "./session";
 
 @ApiTags("Identity")
 @Controller("auth")
@@ -17,8 +37,15 @@ export class AuthController {
   @PublicRoute()
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post("register")
-  async register(@Body() input: RegisterDto, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
-    const { token, expiresAt } = await this.identity.register(input, getTrialToken(request));
+  async register(
+    @Body() input: RegisterDto,
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const { token, expiresAt } = await this.identity.register(
+      input,
+      getTrialToken(request),
+    );
     setSessionCookie(response, token, expiresAt);
     return { expiresAt };
   }
@@ -27,8 +54,15 @@ export class AuthController {
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post("login")
   @HttpCode(200)
-  async login(@Body() input: LoginDto, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
-    const { token, expiresAt } = await this.identity.login(input, getTrialToken(request));
+  async login(
+    @Body() input: LoginDto,
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const { token, expiresAt } = await this.identity.login(
+      input,
+      getTrialToken(request),
+    );
     setSessionCookie(response, token, expiresAt);
     return { expiresAt };
   }
@@ -36,7 +70,10 @@ export class AuthController {
   @PublicRoute()
   @Post("logout")
   @HttpCode(204)
-  async logout(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
+  async logout(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ) {
     await this.identity.logout(getSessionToken(request));
     clearSessionCookie(response);
   }
@@ -45,6 +82,7 @@ export class AuthController {
 @ApiTags("Identity")
 @ApiCookieAuth()
 @Controller("me")
+@AccountSetupRoute()
 export class ProfileController {
   constructor(private readonly profile: LearnerProfileService) {}
 
@@ -60,12 +98,18 @@ export class ProfileController {
   }
 
   @Patch("preferences")
-  updatePreferences(@Req() request: SessionRequest, @Body() input: PreferencesDto) {
+  updatePreferences(
+    @Req() request: SessionRequest,
+    @Body() input: PreferencesDto,
+  ) {
     return this.profile.updatePreferences(request.principal.id, input);
   }
 
   @Put("learning-profile")
-  saveLearningProfile(@Req() request: SessionRequest, @Body() input: LearningProfileDto) {
+  saveLearningProfile(
+    @Req() request: SessionRequest,
+    @Body() input: LearningProfileDto,
+  ) {
     return this.profile.saveLearningProfile(request.principal.id, input);
   }
 }

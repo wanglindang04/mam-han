@@ -17,6 +17,12 @@ Mở terminal khác chạy `npm run dev`. Vào `http://127.0.0.1:3000/learn` đ�
 
 Mục **Học thử 3 câu** trên landing dẫn tới `/trial`. Trình duyệt giữ phiên học thử trong 24 giờ. Đăng ký hoặc đăng nhập trên cùng trình duyệt sẽ lưu bài thử đã hoàn tất vào tài khoản.
 
+Sau onboarding có thể chọn **Kiểm tra điểm bắt đầu** (`/placement`): 12 câu thích ứng, tự lưu và đưa gợi ý nội bộ; không phải đánh giá HSK hoặc tự mở khóa bài. Mục **Tài khoản** (`/account`) có MFA, mã dự phòng dùng một lần, email/xác minh, consent và đăng xuất các phiên khác.
+
+Để bật MFA, tạo một khóa ngẫu nhiên 32 byte base64 rồi đặt vào `AUTH_ENCRYPTION_KEY` trong `backend/.env.local`; giữ khóa ổn định và không commit. Để gửi email, cấu hình `SMTP_URL` và `MAIL_FROM`. Khi chưa cấu hình, trang quên mật khẩu và gửi xác minh báo chưa sẵn sàng. `AUTH_REQUIRE_VERIFIED_EMAIL` và `CONSENT_REQUIRED` mặc định true trong production nếu không cấu hình rõ false; `ADMIN_MFA_REQUIRED` mặc định true. Tài khoản quản trị phải thiết lập MFA và có session đã xác thực trước khi vào nghiệp vụ. Các giá trị false trong `.env.example` dành cho local demo, cần rà lại trước production.
+
+API vẫn dùng auth Nest hiện có. Chưa chuyển sang Neon Managed Auth; connection string PostgreSQL không thay thế cấu hình dịch vụ auth. Xem [trạng thái thực tế và phần còn mở](docs/PROGRESS.md).
+
 Production phục vụ `dist/` từ static host, proxy `/api/` tới NestJS trên cùng origin và cấu hình fallback các đường dẫn SPA về `index.html`. Đặt `WEB_ORIGIN` theo HTTPS origin công khai và chạy migration trong bước phát hành. Landing và showcase cũng chạy độc lập trên static hosting.
 
 - [Checklist và tiến độ](docs/PROGRESS.md)

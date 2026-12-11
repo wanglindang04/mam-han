@@ -1,8 +1,19 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { Transform } from "class-transformer";
-import { IsEmail, IsIn, IsString, Length, MaxLength, ValidateIf } from "class-validator";
+import {
+  Equals,
+  IsEmail,
+  IsIn,
+  IsString,
+  Length,
+  Matches,
+  MaxLength,
+  ValidateIf,
+} from "class-validator";
 
-const trimmed = Transform(({ value }) => typeof value === "string" ? value.trim() : value);
+const trimmed = Transform(({ value }) =>
+  typeof value === "string" ? value.trim() : value,
+);
 const provided = ValidateIf((_object, value) => value !== undefined);
 
 export class LoginDto {
@@ -16,6 +27,12 @@ export class LoginDto {
   @IsString()
   @Length(1, 128)
   password!: string;
+
+  @ApiPropertyOptional()
+  @provided
+  @IsString()
+  @Matches(/^(\d{6}|R-[A-Za-z0-9_-]{16})$/)
+  otp?: string;
 }
 
 export class RegisterDto extends LoginDto {
@@ -28,6 +45,11 @@ export class RegisterDto extends LoginDto {
   @IsString()
   @Length(2, 60)
   displayName!: string;
+
+  @ApiPropertyOptional()
+  @provided
+  @Equals(true)
+  acceptPolicy?: boolean;
 }
 
 export class PreferencesDto {
@@ -59,7 +81,9 @@ export class PreferencesDto {
 }
 
 export class LearningProfileDto {
-  @ApiProperty({ enum: ["hsk", "conversation", "work", "writing", "curiosity"] })
+  @ApiProperty({
+    enum: ["hsk", "conversation", "work", "writing", "curiosity"],
+  })
   @IsIn(["hsk", "conversation", "work", "writing", "curiosity"])
   goal!: string;
 

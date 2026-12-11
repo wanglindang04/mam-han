@@ -8,6 +8,10 @@ export interface Principal {
   id: string;
   displayName: string;
   permissions: string[];
+  emailVerified: boolean;
+  consentGranted: boolean;
+  mfaEnabled: boolean;
+  mfaAuthenticated: boolean;
 }
 
 export interface SessionRequest extends Request {
@@ -19,7 +23,9 @@ export function getSessionToken(request: Request) {
 }
 
 export function readCookieToken(request: Request, name: string) {
-  const token = request.get("Cookie")?.split(";")
+  const token = request
+    .get("Cookie")
+    ?.split(";")
     .map((part) => part.trim())
     .find((part) => part.startsWith(`${name}=`))
     ?.slice(name.length + 1);
@@ -36,10 +42,19 @@ export function newSession(durationMs = sessionDurationMs) {
 }
 
 export function sessionCookieOptions() {
-  return { httpOnly: true, sameSite: "lax" as const, secure: process.env.NODE_ENV === "production", path: "/api/v1" };
+  return {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    secure: process.env.NODE_ENV === "production",
+    path: "/api/v1",
+  };
 }
 
-export function setSessionCookie(response: Response, token: string, expires: Date) {
+export function setSessionCookie(
+  response: Response,
+  token: string,
+  expires: Date,
+) {
   response.cookie(cookieName, token, { ...sessionCookieOptions(), expires });
 }
 

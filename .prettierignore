@@ -2,6 +2,10 @@
 scripts/inspect-*.js
 scripts/qa-browser.js
 scripts/qa-spa.js
+scripts/qa-learning.js
+scripts/qa-trial.js
+scripts/qa-world.js
+scripts/qa-account.js
 evidence/
 public/art/
 package-lock.json

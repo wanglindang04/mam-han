@@ -13,6 +13,7 @@ async (page) => {
   await page.getByLabel("Tên hiển thị").fill("Học viên Bản đồ");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Mật khẩu").fill("world map temporary passphrase 123");
+  await page.getByRole("checkbox", { name: /Tôi đồng ý lưu dữ liệu/ }).check();
   await button("Tạo tài khoản").click();
   await page.getByRole("link", { name: "Để sau" }).click();
   await map.waitFor();

@@ -7,12 +7,14 @@ import { HealthController } from "./health.controller";
 import { AccessGuard } from "./identity/access.guard";
 import { IdentityModule } from "./identity/identity.module";
 import { LearningModule } from "./learning/learning.module";
+import { PlacementModule } from "./placement/placement.module";
 
 @Module({
   imports: [
     DatabaseModule,
     IdentityModule,
     LearningModule,
+    PlacementModule,
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 180 }]),
   ],
   controllers: [HealthController],

@@ -15,9 +15,12 @@
 - [x] LANG-01, NFR-03 — Cài đặt giao diện Việt/Anh cho lớp học, múi giờ, nghĩa Việt/Anh, giản/phồn và Pinyin trên thẻ ôn. Đổi UI giữ nguyên tiến độ và đề đang học (AC03).
 - [x] ONB-01 — Sau đăng ký, chọn hoặc bỏ qua mục tiêu học, trình độ tự đánh giá và thời lượng. Lưu chính chủ, hiển thị ở hành trình, sửa lại được.
 - [ ] LANG-01, HAN-01/02 — Glyph và nét theo biến thể trong Hanzi Lab, tách chứng cứ viết giản/phồn (AC04).
-- [ ] ONB-01, PRIV-01 — Xác minh email, khôi phục mật khẩu, MFA quản trị và consent theo môi trường.
+- [x] ONB-01, SEC-01/02 — API/UI xác minh email và khôi phục bằng liên kết băm, hết hạn, dùng một lần; reset thu hồi toàn bộ session, request khôi phục có phản hồi chung. Kiểm thử gửi vào bộ nhận thư nội bộ, không gửi thư bên ngoài.
+- [x] SEC-01, RBAC-01 — MFA TOTP, secret mã hóa AES-GCM, chống dùng lại mã, 8 mã dự phòng băm dùng một lần. Bật MFA thu hồi phiên khác, quản trị cần session đã xác thực MFA; không cho quản trị tắt MFA khi policy đang bật.
+- [x] ONB-01, PRIV-01 (phạm vi consent) — Đăng ký có chấp nhận thông báo dữ liệu, lưu version/thời gian ở server; trang tài khoản hiển thị consent, email và session, có thao tác thu hồi phiên khác. Chính sách privacy đầy đủ/export/delete ở M5.
+- [ ] ONB-01 — Cấu hình SMTP và kiểm tra gửi/nhận email thật trước production. Người dùng xác nhận chưa có SMTP, giữ trạng thái chưa sẵn sàng. Chính sách xác minh và consent mặc định được ép trong production nếu không tắt rõ ràng.
 - [x] ONB-01 — Học thử 3 câu, lưu từng đáp án, chấm trên server và gộp phiên đã hoàn tất vào tài khoản. Retry hoặc claim đồng thời không nhân bản attempt hay XP (AC01–02).
-- [ ] ONB-01 — Kiểm tra đầu vào và gợi ý điểm bắt đầu.
+- [x] ONB-01 — Bài đầu vào 12 câu điều chỉnh theo kỹ năng, bank snapshot 24 câu original-demo, đáp án chấm ở server; resume, ownership và retry an toàn. Gợi ý nền tảng/ôn nền tảng với confidence hạn chế, chỉ rõ chưa đánh giá nghe/nói/viết; không gán cấp HSK, mở khóa hoặc thưởng XP.
 
 ## Lát cắt đầu tiên — Tự giới thiệu
 
@@ -64,6 +67,21 @@
 - [ ] M8 — HAN-05, PVP-01, SOC-01, CLASS-01, BIZ-01, E36, E41–42, E50; speech/tutor nâng cao (AC57–59).
 
 ## Kết quả kiểm chứng
+
+**11/12/2026.** Đã pull `3f8c93e` từ `origin/main`, triển khai thêm vòng đời tài khoản và placement theo các mục M0 còn mở. Đã áp dụng migration 005 lên Neon người dùng cung cấp, không sửa migration cũ. Các suite tạo dữ liệu QA riêng; backend integration tự dọn tài khoản test. Secret DB và khóa mã hóa nằm trong `backend/.env.local` bị Git bỏ qua.
+
+| Kiểm tra lượt 11/12 | Kết quả |
+|---|---|
+| Frontend + backend build | Thành công, gồm TypeScript |
+| `npm test --prefix backend` | 6 unit tests đạt, gồm AEAD tamper và chọn câu placement |
+| `npm run test:integration --prefix backend` | 14 tests đạt trên Neon (2 suite cha + 12 nhóm con); email dùng test double trong tiến trình, không SMTP thật |
+| `scripts/qa-account.js` | 13 kiểm tra Edge đạt: consent, placement đủ 12 câu/reload/360px, MFA, mã dự phòng, logout khi tắt MFA, trạng thái email unavailable và link thiếu token |
+| `scripts/qa-learning.js` | 24 kiểm tra hồi quy đạt |
+| `scripts/qa-trial.js` | 8 kiểm tra hồi quy đạt |
+| `scripts/qa-world.js` | 17 kiểm tra hồi quy đạt |
+| `scripts/qa-browser.js` và `scripts/qa-spa.js` | 43 UI + 8 SPA đạt |
+
+Không coi toàn bộ M0–M8 là hoàn tất. Hanzi/glyph, CMS/publish, mở rộng player, SRS đầy đủ, daily plan, exam và hardening vẫn giữ trạng thái mở bên trên, theo thứ tự trong kế hoạch. Chưa có SMTP hoặc báo cáo audit/privacy/load production; học liệu placement là nội dung demo chưa được giáo viên duyệt. Không thay auth Nest hiện tại sang Neon Auth khi chưa có cấu hình dịch vụ tương ứng.
 
 **10/12/2026.** Base và lát cắt đầu tiên đã chạy trên Neon PostgreSQL. Gate M0 còn các mục mở nêu trên. Các hệ thống M1–M8 theo thứ tự trong [kế hoạch](IMPLEMENTATION_PLAN.md).
 

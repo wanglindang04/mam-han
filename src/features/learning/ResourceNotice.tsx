@@ -4,7 +4,13 @@ import { ApiError, messageFor } from "./api";
 import type { LearnerContext } from "./learner-context";
 import { learnerCopy } from "./learner-copy";
 
-export function ResourceNotice({ error, retry }: { error?: Error; retry: () => void }) {
+export function ResourceNotice({
+  error,
+  retry,
+}: {
+  error?: Error;
+  retry: () => void;
+}) {
   const context = useOutletContext<LearnerContext | null>();
   const locale = context?.learner.preferences.uiLocale ?? "vi-VN";
   const copy = learnerCopy(locale);
@@ -14,8 +20,17 @@ export function ResourceNotice({ error, retry }: { error?: Error; retry: () => v
       <p>{messageFor(error, locale)}</p>
       {error instanceof ApiError && error.status === 401 ? (
         <Link to="/login">{copy.login}</Link>
+      ) : error instanceof ApiError &&
+        [
+          "EMAIL_VERIFICATION_REQUIRED",
+          "MFA_SETUP_REQUIRED",
+          "CONSENT_REQUIRED",
+        ].includes(error.code) ? (
+        <Link to="/account">{copy.account}</Link>
       ) : (
-        <Button type="button" variant="secondary" onClick={retry}>{copy.retry}</Button>
+        <Button type="button" variant="secondary" onClick={retry}>
+          {copy.retry}
+        </Button>
       )}
     </div>
   );

@@ -19,11 +19,16 @@ export class HealthController {
   @Get("ready")
   async ready() {
     try {
-      const { rows: [health] } = await this.db.query<{ ready: boolean }>(`
+      const {
+        rows: [health],
+      } = await this.db.query<{ ready: boolean }>(`
         SELECT to_regclass('mam_han.sessions') IS NOT NULL
            AND to_regclass('mam_han.attempts') IS NOT NULL
            AND to_regclass('mam_han.learning_profiles') IS NOT NULL
-           AND to_regclass('mam_han.guest_attempts') IS NOT NULL AS ready
+           AND to_regclass('mam_han.guest_attempts') IS NOT NULL
+           AND to_regclass('mam_han.account_challenges') IS NOT NULL
+           AND to_regclass('mam_han.user_mfa') IS NOT NULL
+           AND to_regclass('mam_han.placement_attempts') IS NOT NULL AS ready
       `);
       if (health.ready) return { status: "ok" };
     } catch {

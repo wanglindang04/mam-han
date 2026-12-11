@@ -22,6 +22,7 @@ async (page) => {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Mật khẩu").fill("qa demo temporary password 123");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Register fits at 360px");
+  await page.getByRole("checkbox", { name: /Tôi đồng ý lưu dữ liệu/ }).check();
   await button("Tạo tài khoản").click();
   await heading("Mục tiêu học").waitFor();
   await page.getByLabel("Bạn học tiếng Trung để làm gì?").selectOption("conversation");

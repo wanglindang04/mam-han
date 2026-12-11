@@ -6,6 +6,7 @@ import "@fontsource-variable/nunito";
 import "./styles/globals.css";
 import "./styles/adventure.css";
 import "./styles/academy.css";
+import "./styles/account.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

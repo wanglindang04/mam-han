@@ -1,0 +1,84 @@
+.account-recovery {
+  width: min(36rem, calc(100% - 2rem));
+  margin: 3rem auto;
+}
+.account-recovery .academy-panel {
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+}
+.account-page,
+.placement-page {
+  display: grid;
+  gap: 1.5rem;
+  margin-inline: auto;
+  max-width: 54rem;
+}
+.account-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.account-consent input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-jade);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+.security-codes {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-paper);
+  padding: 1rem;
+  color: var(--color-ink);
+  font: 1rem/1.7 monospace;
+}
+.security-sessions,
+.placement-results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.security-sessions li,
+.placement-results li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.security-sessions li span {
+  color: var(--color-muted);
+}
+.placement-page ol {
+  padding-inline-start: 1.3rem;
+}
+.security-link {
+  overflow-wrap: anywhere;
+}
+.account-page h2 {
+  font-size: 1.5rem;
+}
+@media (max-width: 639px) {
+  .account-recovery {
+    margin-block: 1.5rem;
+  }
+  .account-page,
+  .placement-page {
+    gap: 1.2rem;
+  }
+  .security-sessions li {
+    flex-direction: column;
+  }
+  .account-page .button {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .account-page .academy-panel {
+    padding: 1.15rem;
+  }
+}

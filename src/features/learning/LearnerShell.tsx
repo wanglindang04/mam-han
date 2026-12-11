@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { Navigate, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import {
+  Navigate,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { AcademyBrand } from "./AcademyBrand";
 import { ApiError, api, messageFor } from "./api";
@@ -28,12 +34,15 @@ export function LearnerShell() {
   const locale = learner?.preferences?.uiLocale ?? "vi-VN";
   const copy = learnerCopy(locale);
   const page = protectedPage(location.pathname);
-  const mapVisible = page === "journey" || isJourneyAttempt(location.pathname, location.state);
+  const mapVisible =
+    page === "journey" || isJourneyAttempt(location.pathname, location.state);
 
   useEffect(() => {
     document.documentElement.lang = locale;
     if (page) document.title = `${copy[page]} — Mầm Hán`;
-    return () => { document.documentElement.lang = "vi"; };
+    return () => {
+      document.documentElement.lang = "vi";
+    };
   }, [locale, copy, page]);
 
   async function logout() {
@@ -49,29 +58,63 @@ export function LearnerShell() {
   }
 
   if (session.error instanceof ApiError && session.error.status === 401) {
-    return <Navigate to="/login" replace state={{ returnTo: location.pathname }} />;
+    return (
+      <Navigate to="/login" replace state={{ returnTo: location.pathname }} />
+    );
   }
 
   return (
     <div className={mapVisible ? "academy academy--journey" : "academy"}>
       <header className="academy-header">
         <AcademyBrand />
-        {learner && <>
-          <nav aria-label={copy.navigation}>
-            <NavLink to="/learn">{copy.journey}</NavLink>
-            <NavLink to="/review">{copy.review}</NavLink>
-            <NavLink to="/settings">{copy.settings}</NavLink>
-          </nav>
-          <Button type="button" variant="ghost" size="sm" loading={leaving} onClick={logout}>{copy.logout}</Button>
-        </>}
+        {learner && (
+          <>
+            <nav aria-label={copy.navigation}>
+              <NavLink to="/learn">{copy.journey}</NavLink>
+              <NavLink to="/review">{copy.review}</NavLink>
+              <NavLink to="/settings">{copy.settings}</NavLink>
+              <NavLink to="/account">{copy.account}</NavLink>
+            </nav>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              loading={leaving}
+              onClick={logout}
+            >
+              {copy.logout}
+            </Button>
+          </>
+        )}
       </header>
       <main id="main" className="academy-main">
-        {logoutError && <p role="alert" className={mapVisible ? "academy-error world-shell-error" : "academy-error"}>{logoutError}</p>}
-        {learner
-          ? <Outlet context={{ learner, setPreferences, setLearningProfile } satisfies LearnerContext} />
-          : mapVisible
-            ? <div className="world-loading"><ResourceNotice error={session.error} retry={session.reload} /></div>
-            : <ResourceNotice error={session.error} retry={session.reload} />}
+        {logoutError && (
+          <p
+            role="alert"
+            className={
+              mapVisible ? "academy-error world-shell-error" : "academy-error"
+            }
+          >
+            {logoutError}
+          </p>
+        )}
+        {learner ? (
+          <Outlet
+            context={
+              {
+                learner,
+                setPreferences,
+                setLearningProfile,
+              } satisfies LearnerContext
+            }
+          />
+        ) : mapVisible ? (
+          <div className="world-loading">
+            <ResourceNotice error={session.error} retry={session.reload} />
+          </div>
+        ) : (
+          <ResourceNotice error={session.error} retry={session.reload} />
+        )}
       </main>
     </div>
   );
