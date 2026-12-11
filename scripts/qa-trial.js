@@ -6,7 +6,7 @@ async (page) => {
   };
   const heading = (name) => page.getByRole("heading", { name, exact: true });
   const button = (name) => page.getByRole("button", { name, exact: true });
-  const base = "http://127.0.0.1:3000";
+  const base = "http://127.0.0.1:57100";
 
   await page.goto(base);
   const email = await page.evaluate(() => sessionStorage.getItem("mam-han-qa-email")) ?? `trial-qa-${Date.now()}@example.com`;

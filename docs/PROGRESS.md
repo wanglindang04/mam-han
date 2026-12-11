@@ -68,6 +68,8 @@
 
 ## Kết quả kiểm chứng
 
+**11/12/2026 — cổng local.** Frontend dev và preview dùng `57100` (khai báo chung trong `vite.config.ts`, strict port). API vẫn ở `3001`; `WEB_ORIGIN` mặc định, `.env.example`, cấu hình local, URL README và các script QA đã đổi đồng bộ để session/CSRF/CORS hoạt động trên origin mới.
+
 **11/12/2026.** Đã pull `3f8c93e` từ `origin/main`, triển khai thêm vòng đời tài khoản và placement theo các mục M0 còn mở. Đã áp dụng migration 005 lên Neon người dùng cung cấp, không sửa migration cũ. Các suite tạo dữ liệu QA riêng; backend integration tự dọn tài khoản test. Secret DB và khóa mã hóa nằm trong `backend/.env.local` bị Git bỏ qua.
 
 | Kiểm tra lượt 11/12 | Kết quả |

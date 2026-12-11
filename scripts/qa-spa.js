@@ -1,7 +1,7 @@
 async (page) => {
   const checks=[];
   const assert=(condition,message)=>{if(!condition)throw new Error(message);checks.push(message);};
-  const origin='http://127.0.0.1:3000';
+  const origin='http://127.0.0.1:57100';
   await page.goto(origin);
   await page.getByRole('heading',{level:1}).waitFor();
   await page.evaluate(()=>{window.__spaNavigationMarker='preserved-across-routes';});

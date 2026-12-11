@@ -6,7 +6,7 @@ async (page) => {
   };
   const button = (name) => page.getByRole("button", { name, exact: true });
   const map = page.getByRole("region", { name: "Bản đồ Làng Khởi Nguyên" });
-  const base = "http://127.0.0.1:3000";
+  const base = "http://127.0.0.1:57100";
   await page.goto(base + "/register");
   const email = await page.evaluate(() => sessionStorage.getItem("mam-han-qa-email")) ?? `world-qa-${Date.now()}@example.com`;
   await page.setViewportSize({ width: 1440, height: 1000 });

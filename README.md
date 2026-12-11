@@ -13,7 +13,7 @@ npm run db:seed --prefix backend
 npm start --prefix backend
 ```
 
-Mở terminal khác chạy `npm run dev`. Vào `http://127.0.0.1:3000/learn` để tạo tài khoản, chọn mục tiêu mỗi ngày và học bài **Tự giới thiệu**. Mục **Cài đặt** cho phép đổi ngôn ngữ lớp học và cách hiển thị thẻ ôn. Các câu được chấm trên server, kết quả và XP lưu trong PostgreSQL. API chạy ở cổng 3001, tài liệu OpenAPI ở `http://127.0.0.1:3001/docs/openapi.json`.
+Mở terminal khác chạy `npm run dev`. Vào `http://127.0.0.1:57100/learn` để tạo tài khoản, chọn mục tiêu mỗi ngày và học bài **Tự giới thiệu**. Mục **Cài đặt** cho phép đổi ngôn ngữ lớp học và cách hiển thị thẻ ôn. Các câu được chấm trên server, kết quả và XP lưu trong PostgreSQL. API chạy ở cổng 3001, tài liệu OpenAPI ở `http://127.0.0.1:3001/docs/openapi.json`.
 
 Mục **Học thử 3 câu** trên landing dẫn tới `/trial`. Trình duyệt giữ phiên học thử trong 24 giờ. Đăng ký hoặc đăng nhập trên cùng trình duyệt sẽ lưu bài thử đã hoàn tất vào tài khoản.
 
@@ -42,8 +42,8 @@ npm install
 npm run dev
 ```
 
-- Trang trải nghiệm: http://127.0.0.1:3000
-- Showcase tương tác: http://127.0.0.1:3000/showcase
+- Trang trải nghiệm: http://127.0.0.1:57100
+- Showcase tương tác: http://127.0.0.1:57100/showcase
 - Build tĩnh: `npm run build` → `dist/`
 - Xem thử build: `npm run preview` (hoặc `npm run start`)
 - TypeScript: `npm run typecheck`
@@ -107,10 +107,10 @@ Khi chuyển sang project khác, mang theo `src/styles/tokens.css`, `src/styles/
 
 ## Kiểm thử trình duyệt
 
-Với bản build tĩnh được phục vụ ở port 3000 (`npm run preview` hoặc HTTP server tĩnh) và Playwright CLI đã cài:
+Với bản build tĩnh được phục vụ ở port 57100 (`npm run preview` hoặc HTTP server tĩnh) và Playwright CLI đã cài:
 
 ```powershell
-playwright-cli -s=mam open http://127.0.0.1:3000 --browser msedge
+playwright-cli -s=mam open http://127.0.0.1:57100 --browser msedge
 playwright-cli -s=mam run-code --filename scripts/qa-browser.js --raw
 ```
 

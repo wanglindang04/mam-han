@@ -1,7 +1,7 @@
 async (page) => {
   const checks=[];const errors=[];page.on('pageerror',error=>errors.push(error.message));
   const assert=(condition,message)=>{if(!condition)throw new Error(message);checks.push(message);};
-  const base='http://127.0.0.1:3000';
+  const base='http://127.0.0.1:57100';
   const email=`account-browser-${Date.now()}@example.com`,password='browser account private passphrase 123';
   const button=name=>page.getByRole('button',{name,exact:true});
   const heading=name=>page.getByRole('heading',{name,exact:true});

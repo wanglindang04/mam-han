@@ -7,7 +7,7 @@ const { createApp } = require("../dist/app.js");
 const { createPool } = require("../dist/database/pool.js");
 
 test("Identity and first lesson run against PostgreSQL", { timeout: 120_000 }, async (t) => {
-  const origin = process.env.WEB_ORIGIN ?? "http://127.0.0.1:3000";
+  const origin = process.env.WEB_ORIGIN ?? "http://127.0.0.1:57100";
   const app = await createApp();
   const db = createPool(process.env.DATABASE_URL, 2);
   const suffix = randomUUID();

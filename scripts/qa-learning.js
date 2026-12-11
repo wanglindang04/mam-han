@@ -12,7 +12,7 @@ async (page) => {
   const email = smokeEmail ?? `browser-${Date.now()}@example.com`;
 
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("http://127.0.0.1:3000/");
+  await page.goto("http://127.0.0.1:57100/");
   await page.getByRole("navigation", { name: "Điều hướng chính" }).getByRole("link", { name: "Vào lớp" }).click();
   await heading("Đăng nhập").waitFor();
   assert(page.url().endsWith("/login"), "Guest redirected to sign in");

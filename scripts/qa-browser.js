@@ -6,7 +6,7 @@ async (page) => {
     if (!condition) throw new Error(message);
     results.push(message);
   };
-  await page.goto("http://127.0.0.1:3000");
+  await page.goto("http://127.0.0.1:57100");
   await page.evaluate(() => localStorage.removeItem("mam-han-study-v1"));
   await page.reload();
   await page.getByRole("heading", { level: 1 }).waitFor();
@@ -191,7 +191,7 @@ async (page) => {
     .first()
     .evaluate((e) => getComputedStyle(e).animationName);
   assert(floating === "none", "Reduced motion tắt chuyển động lá");
-  await page.goto("http://127.0.0.1:3000/showcase");
+  await page.goto("http://127.0.0.1:57100/showcase");
   await page.getByRole("heading", { name: "Những mảnh ghép nhỏ." }).waitFor();
   await page.evaluate(async () => { await Promise.all([...document.images].map(async img => { img.loading='eager'; await img.decode(); })); });
   for (const [name, width, height] of [
@@ -241,6 +241,6 @@ async (page) => {
   assert(errors.length === 0, "Không có JavaScript runtime error");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("http://127.0.0.1:3000");
+  await page.goto("http://127.0.0.1:57100");
   return { passed: results.length, results, errors };
 }
