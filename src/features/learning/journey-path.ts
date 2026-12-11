@@ -20,7 +20,20 @@ type ChunkData = {
   stops: { x: number; y: number }[];
   trail: number[][];
   stopIndexes: number[];
+  /** Lòng cát của bãi tròn vẽ sẵn ở từng bãi dừng (đo bằng scripts/build-journey-trails.mjs). */
+  clearings?: Clearing[];
 };
+
+/** Hình elip của bãi dừng: tâm và bán kính theo hai trục. */
+export interface Clearing {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+}
+
+/** Cỡ bãi khi admin dời trạm tới chỗ tranh không vẽ bãi tròn (trung vị các bãi đã đo). */
+const DEFAULT_CLEARING = { rx: 50, ry: 43 };
 
 /** Khúc mở đầu, các khúc lặp vòng ở giữa, khúc sương "còn tiếp" ở cuối. */
 const START_CHUNK: ChunkName = "chunk-start";
@@ -60,6 +73,9 @@ export interface JourneyStop {
   lesson: LessonSummary;
   x: number;
   y: number;
+  /** Bán kính bãi dừng (px hiển thị), để node ôm khít bãi trong tranh. */
+  rx: number;
+  ry: number;
   /** Vị trí của bãi dừng trên `trail`. */
   trailIndex: number;
 }
@@ -74,6 +90,8 @@ export interface JourneySlot {
   key: string;
   x: number;
   y: number;
+  rx: number;
+  ry: number;
   trailIndex: number;
 }
 
@@ -168,6 +186,13 @@ export function layoutJourney(
             })),
           }
         : original;
+    // Trạm đúng bãi vẽ sẵn thì dùng kích thước đã đo; trạm admin dời đi thì dùng cỡ mặc định tại chỗ mới.
+    const clearingOf = (slotIndex: number): Clearing => {
+      const paintedIndex = original.stopIndexes.indexOf(entry.stopIndexes[slotIndex]);
+      const painted = original.clearings?.[paintedIndex];
+      return painted ?? { ...entry.stops[slotIndex], ...DEFAULT_CLEARING };
+    };
+    const scale = chunkWidth / sourceWidth;
     const minY = order === 0 ? -1 : SEAM_OVERLAP / 2;
     const maxY =
       order === sequence.length - 1
@@ -181,15 +206,18 @@ export function layoutJourney(
       trail.push(toScreen(x, y));
     });
 
-    entry.stops.forEach((point, slotIndex) => {
-      const { x, y } = toScreen(point.x, point.y);
+    entry.stops.forEach((_, slotIndex) => {
+      const clearing = clearingOf(slotIndex);
+      const { x, y } = toScreen(clearing.x, clearing.y);
+      const rx = clearing.rx * scale;
+      const ry = clearing.ry * scale;
       const trailIndex = trailIndexOf.get(entry.stopIndexes[slotIndex]) ?? 0;
       const lesson = lessons[lessonIndex];
       if (lesson) {
-        stops.push({ lesson, x, y, trailIndex });
+        stops.push({ lesson, x, y, rx, ry, trailIndex });
         lessonIndex += 1;
       } else {
-        emptySlots.push({ key: `${order}-${slotIndex}`, x, y, trailIndex });
+        emptySlots.push({ key: `${order}-${slotIndex}`, x, y, rx, ry, trailIndex });
       }
     });
   });

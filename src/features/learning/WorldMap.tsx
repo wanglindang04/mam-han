@@ -19,13 +19,18 @@ import { useLearner } from "./learner-context";
 import { TigerGuide } from "./TigerGuide";
 import type { LessonSummary } from "./types";
 
-// #region Ảnh node theo trạng thái
-const platformByState: Record<LessonSummary["state"], string> = {
-  available: "node-open",
-  inProgress: "node-open",
-  completed: "node-done",
-  locked: "node-locked",
+// #region Node: dùng chính bãi tròn vẽ trong tranh, trạng thái thể hiện bằng hiệu ứng ôm khít bãi
+const markerByState: Record<LessonSummary["state"], "lesson" | "done" | "lock"> = {
+  available: "lesson",
+  inProgress: "lesson",
+  completed: "done",
+  locked: "lock",
 };
+
+/** Biến CSS cho hình elip bãi dừng (px hiển thị). */
+function clearingStyle(x: number, y: number, rx: number, ry: number) {
+  return { left: x, top: y, "--rx": `${rx}px`, "--ry": `${ry}px`, zIndex: depthOf(y) } as CSSProperties;
+}
 
 function isCurrent(lesson: LessonSummary) {
   return lesson.state === "inProgress" || lesson.state === "available";
@@ -58,13 +63,11 @@ function JourneyTiles({ layout }: { layout: JourneyLayout }) {
         />
       ))}
       {layout.emptySlots.map((slot) => (
-        <img
+        <span
           key={slot.key}
           className="journey-slot"
-          src="/art/world/node-locked.webp"
-          alt=""
-          draggable={false}
-          style={{ left: slot.x, top: slot.y }}
+          aria-hidden="true"
+          style={clearingStyle(slot.x, slot.y, slot.rx, slot.ry)}
         />
       ))}
     </>
@@ -175,12 +178,7 @@ export function WorldMap({
         {layout && (
           <div
             className="journey-scene"
-            style={
-              {
-                height: layout.height,
-                "--node-size": `${Math.round(layout.chunkWidth * 0.085)}px`,
-              } as CSSProperties
-            }
+            style={{ height: layout.height }}
           >
             <JourneyTiles layout={layout} />
             {currentStop && (
@@ -191,7 +189,7 @@ export function WorldMap({
                 centerX={layout.width / 2}
               />
             )}
-            {layout.stops.map(({ x, y, lesson }) => {
+            {layout.stops.map(({ x, y, rx, ry, lesson }) => {
               const current = isCurrent(lesson);
               return (
                 <button
@@ -200,32 +198,16 @@ export function WorldMap({
                   className="world-pin"
                   data-state={lesson.state}
                   data-current={current || undefined}
-                  style={{ left: x, top: y, zIndex: depthOf(y) }}
+                  style={clearingStyle(x, y, rx, ry)}
                   aria-label={`${copy.selectStop(lesson.title)} · ${copy.lessonState[lesson.state]}`}
                   aria-pressed={lesson.id === selectedId}
                   aria-haspopup="dialog"
                   onClick={() => onSelect(lesson.id)}
                 >
-                  {current && (
-                    <img
-                      className="world-pin__glow"
-                      src="/art/world/node-glow.webp"
-                      alt=""
-                    />
-                  )}
-                  <img
-                    className="world-pin__platform"
-                    src={`/art/world/${platformByState[lesson.state]}.webp`}
-                    alt=""
-                  />
-                  {lesson.state !== "locked" && (
-                    <span className="world-pin__icon">
-                      <PaintedIcon
-                        name={lesson.state === "completed" ? "done" : "lesson"}
-                        size={46}
-                      />
-                    </span>
-                  )}
+                  <span className="world-pin__clearing" />
+                  <span className="world-pin__marker">
+                    <PaintedIcon name={markerByState[lesson.state]} size={Math.round(rx * 1.15)} />
+                  </span>
                   <span className="world-pin__title" lang="vi">
                     {lesson.title}
                   </span>

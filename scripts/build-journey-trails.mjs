@@ -126,6 +126,44 @@ function thin(points, gap = 18) {
 }
 // #endregion
 
+// #region Đo bãi dừng vẽ sẵn: bắn tia từ tâm tới khi hết cát (gặp vành đá), lấy trung vị từng phía
+// để bỏ qua các tia lọt ra ngoài qua chỗ lối đi nối vào bãi.
+const median = (values) => {
+  const sorted = [...values].sort((left, right) => left - right);
+  return sorted[Math.floor(sorted.length / 2)];
+};
+
+async function measureClearings(chunk, stops) {
+  const { data, info } = await sharp(`assets/source/world/${chunk}.png`).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const sandAt = (x, y) => {
+    if (x < 0 || y < 0 || x >= info.width || y >= info.height) return false;
+    const index = (Math.round(y) * info.width + Math.round(x)) * 3;
+    return isSand(data[index], data[index + 1], data[index + 2]);
+  };
+  const rayLength = (x, y, angle) => {
+    let length = 0;
+    while (length < 220 && sandAt(x + Math.cos(angle) * length, y + Math.sin(angle) * length)) length += 1;
+    return length;
+  };
+  const sideRadius = (x, y, centerAngle) => median(
+    [-20, -10, 0, 10, 20].map((offset) => rayLength(x, y, centerAngle + (offset * Math.PI) / 180)),
+  );
+
+  return stops.map((stop) => {
+    const right = sideRadius(stop.x, stop.y, 0);
+    const left = sideRadius(stop.x, stop.y, Math.PI);
+    const down = sideRadius(stop.x, stop.y, Math.PI / 2);
+    const up = sideRadius(stop.x, stop.y, -Math.PI / 2);
+    // Một phía trùng lối đi thì tia dài bất thường: dùng phía đối diện cho cả hai.
+    const rx = Math.min(right, left) * 1.0 + Math.min(Math.abs(right - left), Math.min(right, left) * 0.25) / 2;
+    const ry = Math.min(up, down) * 1.0 + Math.min(Math.abs(up - down), Math.min(up, down) * 0.25) / 2;
+    const x = stop.x + (Math.min(right, rx * 1.25) - Math.min(left, rx * 1.25)) / 2;
+    const y = stop.y + (Math.min(down, ry * 1.25) - Math.min(up, ry * 1.25)) / 2;
+    return { x: Math.round(x), y: Math.round(y), rx: Math.round(rx), ry: Math.round(ry) };
+  });
+}
+// #endregion
+
 async function buildTrail(chunk, stops) {
   const grid = await loadCostGrid(chunk);
   const toGrid = (point) => ({
@@ -157,7 +195,8 @@ for (const [chunk, entry] of Object.entries(source.chunks)) {
   const { trail, stopIndexes } = await buildTrail(chunk, entry.stops);
   entry.trail = trail;
   entry.stopIndexes = stopIndexes;
-  console.log(`${chunk}: ${trail.length} điểm, bãi dừng ở ${stopIndexes.join(", ") || "—"}`);
+  entry.clearings = await measureClearings(chunk, entry.stops);
+  console.log(`${chunk}: ${trail.length} điểm, bãi dừng ở ${stopIndexes.join(", ") || "—"}`, JSON.stringify(entry.clearings));
 }
 writeFileSync(sourceFile, `${JSON.stringify(source, null, 2)}\n`);
 writeFileSync(appFile, `${JSON.stringify(source, null, 2)}\n`);

@@ -44,10 +44,20 @@ async (page) => {
       const scale = image.naturalWidth / image.offsetWidth;
       let px = (x - image.offsetLeft) * scale;
       if (image.dataset.mirrored !== undefined) px = image.naturalWidth - px;
-      const [r, g, b] = context.getImageData(Math.round(px), Math.round((y - image.offsetTop) * scale), 1, 1).data;
-      return r > 180 && g > 140 && b < 200 && r > b + 30;
+      const rx = parseFloat(pin.style.getPropertyValue("--rx")) * scale;
+      const ry = parseFloat(pin.style.getPropertyValue("--ry")) * scale;
+      const py = (y - image.offsetTop) * scale;
+      const sandAt = (dx, dy) => {
+        const sx = image.dataset.mirrored !== undefined ? px - dx : px + dx;
+        const [r, g, b] = context.getImageData(Math.round(sx), Math.round(py + dy), 1, 1).data;
+        return r > 180 && g > 140 && b < 200 && r > b + 30;
+      };
+      // Tâm và mép trong của elip là cát; ngay ngoài vành đá (ít nhất một bên ngang) không còn là cát.
+      const inside = [[0, 0], [rx * 0.85, 0], [-rx * 0.85, 0], [0, ry * 0.8], [0, -ry * 0.8]].every(([dx, dy]) => sandAt(dx, dy));
+      const rimOutside = !sandAt(rx * 1.3, 0) || !sandAt(-rx * 1.3, 0);
+      return inside && rimOutside;
     });
-  }), "Every lesson node sits on a painted clearing of its chunk");
+  }), "Every lesson node hugs the painted clearing of its chunk");
   const desktop = await map.boundingBox();
   assert(desktop.width === 1440 && desktop.height === 1000, "Desktop map fills the viewport behind the navigation");
   assert(!(await page.getByRole("dialog").isVisible()), "Map opens with the dashboard closed");

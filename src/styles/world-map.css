@@ -99,16 +99,6 @@
 }
 .journey-tile[data-mirrored] { transform: scaleX(-1); }
 
-/* Bãi dừng còn trống ở khúc cuối: bệ đá mờ, chưa tương tác. */
-.journey-slot {
-  position: absolute;
-  width: var(--node-size);
-  transform: translate(-50%, -50%);
-  opacity: 0.55;
-  filter: saturate(0.5);
-  pointer-events: none;
-}
-
 /* Tiền cảnh mờ trôi chậm hơn bản đồ: tạo cảm giác nhìn xuyên qua cành cây. */
 .journey-foreground {
   position: absolute;
@@ -207,69 +197,99 @@
 .academy a.world-hud__chip:hover { filter: brightness(1.06); text-decoration: none; }
 /* #endregion */
 
-/* #region Nút trạm: bệ đá vẽ tay đặt trên bãi đất của tranh */
-.world-pin {
+/* #region Nút trạm: chính bãi tròn vẽ sẵn trong tranh, trạng thái là hiệu ứng ôm khít bãi */
+/* (left, top) là tâm lòng cát; --rx/--ry là bán kính đo từ tranh. Vành đá rộng thêm ~18%. */
+.world-pin,
+.journey-slot {
   position: absolute;
-  z-index: 2;
-  display: grid;
-  justify-items: center;
-  width: var(--node-size);
+  width: calc(var(--rx) * 2.36);
+  height: calc(var(--ry) * 2.36);
+  transform: translate(-50%, -50%);
+}
+.world-pin {
   padding: 0;
   border: 0;
+  border-radius: 50%;
   background: none;
-  /* ảnh bệ đá tỉ lệ 320×228, mặt đá ở khoảng 62% chiều cao: đặt mặt đá đúng tâm bãi đất */
-  transform: translate(-50%, calc(var(--node-size) * -0.44));
   cursor: pointer;
 }
 
-.world-pin__platform {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  transition: transform 160ms ease, filter 160ms ease;
+.world-pin__clearing,
+.journey-slot {
+  border-radius: 50%;
+  pointer-events: none;
 }
-.world-pin:hover .world-pin__platform { transform: translateY(-3px); filter: brightness(1.06); }
-.world-pin:active .world-pin__platform { transform: translateY(2px); filter: brightness(0.97); }
-.world-pin[data-state="locked"] { cursor: pointer; }
-
-/* Icon nằm trong mặt lõm của bệ đá */
-.world-pin__icon {
+.world-pin__clearing {
   position: absolute;
-  z-index: 2;
-  /* đứng trên mặt bệ đá (mặt đá ở ~62% chiều cao ảnh bệ) */
-  top: calc(var(--node-size) * 0.71 * 0.62);
+  inset: 0;
+  transition: box-shadow 200ms ease, filter 200ms ease;
+}
+
+/* Trạm đang học: ánh vàng hắt lên từ lòng cát và viền sáng trên vành đá, thở chậm. */
+.world-pin[data-current] .world-pin__clearing {
+  background: radial-gradient(closest-side, rgb(255 236 150 / 0.7), rgb(255 214 90 / 0.35) 72%, transparent 100%);
+  box-shadow:
+    inset 0 0 0 calc(var(--rx) * 0.07) rgb(255 222 110 / 0.9),
+    0 0 calc(var(--rx) * 0.5) calc(var(--rx) * 0.06) rgb(255 205 60 / 0.6);
+  mix-blend-mode: screen;
+  animation: world-pin-breathe 2.4s ease-in-out infinite;
+}
+@keyframes world-pin-breathe { 50% { opacity: 0.6; } }
+
+/* Đã xong: lòng cát và vành đá ngả màu ngọc, giữ nguyên nét vẽ bên dưới. */
+.world-pin[data-state="completed"] .world-pin__clearing {
+  background: radial-gradient(closest-side, rgb(70 196 140 / 0.75), rgb(70 196 140 / 0.6) 84%, transparent 100%);
+  mix-blend-mode: color;
+}
+
+/* Chưa mở (và bãi còn trống): làm xám đúng phần tranh bên dưới. */
+.world-pin[data-state="locked"] .world-pin__clearing,
+.journey-slot {
+  -webkit-backdrop-filter: grayscale(0.9) brightness(0.92);
+  backdrop-filter: grayscale(0.9) brightness(0.92);
+}
+.journey-slot { opacity: 0.85; }
+
+.world-pin:hover .world-pin__clearing { filter: brightness(1.12); }
+.world-pin:hover:not([data-current]) .world-pin__clearing {
+  box-shadow: inset 0 0 0 calc(var(--rx) * 0.06) rgb(255 255 255 / 0.55);
+}
+
+/* Vật đánh dấu đứng trên lòng bãi, có bóng tiếp đất; nhấc lên khi rê chuột. */
+.world-pin__marker {
+  position: absolute;
   left: 50%;
+  top: 50%;
   display: grid;
   place-items: center;
-  transform: translate(-50%, -78%);
-  filter: drop-shadow(0 4px 3px rgb(60 40 10 / 0.3));
+  transform: translate(-50%, -72%);
   pointer-events: none;
   transition: transform 160ms ease;
 }
-.world-pin:hover .world-pin__icon { transform: translate(-50%, calc(-78% - 3px)); }
-
-/* Vầng sáng vàng dưới trạm hiện tại, thở chậm */
-.world-pin__glow {
+.world-pin__marker::before {
   position: absolute;
-  z-index: 0;
-  top: 50%;
-  left: 50%;
-  width: 170%;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  animation: world-pin-breathe 2.4s ease-in-out infinite;
-  pointer-events: none;
+  bottom: -6%;
+  left: 18%;
+  right: 18%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(80 50 10 / 0.38), transparent);
+  content: "";
+  transition: transform 160ms ease, opacity 160ms ease;
 }
-@keyframes world-pin-breathe {
-  50% { opacity: 0.55; transform: translate(-50%, -50%) scale(1.08); }
-}
+.world-pin__marker .painted-icon { position: relative; }
+.world-pin[data-current] .world-pin__marker { animation: world-pin-bob 2.4s ease-in-out infinite; }
+.world-pin:hover .world-pin__marker { transform: translate(-50%, calc(-72% - 4px)); }
+.world-pin:hover .world-pin__marker::before { transform: translateY(4px) scale(0.85); opacity: 0.7; }
+.world-pin:active .world-pin__marker { transform: translate(-50%, calc(-72% + 1px)); }
+.world-pin[data-state="locked"] .world-pin__marker { filter: saturate(0.5); opacity: 0.9; }
+@keyframes world-pin-bob { 50% { transform: translate(-50%, calc(-72% - 5px)); } }
 
-/* Tên bài trên biển gỗ vẽ tay; phần giữa biển giãn theo độ dài chữ */
+/* Tên bài trên biển gỗ vẽ tay, đặt ngay dưới vành bãi */
 .world-pin__title {
-  position: relative;
-  z-index: 2;
-  margin-top: -0.35rem;
+  position: absolute;
+  top: calc(100% - 0.5rem);
+  left: 50%;
   padding: 0.35rem 0.4rem 0.45rem;
   border-style: solid;
   border-width: 0 1.4rem;
@@ -282,10 +302,11 @@
   white-space: nowrap;
   text-shadow: 0 1px 0 rgb(255 240 210 / 0.7);
   filter: drop-shadow(0 4px 3px rgb(60 40 10 / 0.25));
+  transform: translateX(-50%);
 }
 .world-pin[data-state="locked"] .world-pin__title { filter: saturate(0.4) drop-shadow(0 4px 3px rgb(60 40 10 / 0.2)); color: #6b5a48; }
 
-.world-pin:focus-visible { outline: none; }
+.world-pin:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 .world-pin:focus-visible .world-pin__title {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
@@ -608,7 +629,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .world-pin__glow,
+  .world-pin__clearing,
+  .world-pin__marker,
   .world-sheet[open],
   .world-lesson-dialog[open] { animation: none; }
 }
